@@ -1,5 +1,7 @@
 # ¿Reduce MVC las decisiones sin respaldo?
 
+[Cuarta prueba con revisión de omisiones](omissions/README.md) · 6 reglas descubiertas por el método actual y 11 por la variante experimental en tres escenarios.
+
 [Tercera prueba con una entrevista y 20 reglas ocultas](discovery/README.md) · A descubrió 14, B descubrió 15 y C descubrió 13.
 
 [Segunda prueba con código ejecutable y casos ocultos](code/README.md) · Los tres grupos acertaron 1256 de 1256 entradas cada uno.

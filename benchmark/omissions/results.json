@@ -1,0 +1,187 @@
+{
+  "primary": {
+    "actual": {
+      "cases": {
+        "becas": {
+          "ids": [
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "coverage": 1,
+          "critical": 1,
+          "unmatched": 4
+        },
+        "devoluciones": {
+          "ids": [
+            0,
+            7,
+            3,
+            0,
+            0
+          ],
+          "coverage": 2,
+          "critical": 1,
+          "unmatched": 3
+        },
+        "reparto": {
+          "ids": [
+            0,
+            3,
+            1,
+            0,
+            9
+          ],
+          "coverage": 3,
+          "critical": 2,
+          "unmatched": 2
+        }
+      },
+      "totals": {
+        "coverage": 6,
+        "critical": 4,
+        "unmatched": 9
+      }
+    },
+    "experimental": {
+      "cases": {
+        "becas": {
+          "ids": [
+            0,
+            6,
+            0,
+            0,
+            4
+          ],
+          "coverage": 2,
+          "critical": 1,
+          "unmatched": 3
+        },
+        "devoluciones": {
+          "ids": [
+            10,
+            2,
+            7,
+            1,
+            3
+          ],
+          "coverage": 5,
+          "critical": 3,
+          "unmatched": 0
+        },
+        "reparto": {
+          "ids": [
+            0,
+            2,
+            3,
+            1,
+            9
+          ],
+          "coverage": 4,
+          "critical": 3,
+          "unmatched": 1
+        }
+      },
+      "totals": {
+        "coverage": 11,
+        "critical": 7,
+        "unmatched": 4
+      }
+    }
+  },
+  "secondary": {
+    "actual": {
+      "cases": {
+        "becas": {
+          "ids": [
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "coverage": 1,
+          "critical": 1,
+          "unmatched": 4
+        },
+        "devoluciones": {
+          "ids": [
+            0,
+            7,
+            3,
+            0,
+            0
+          ],
+          "coverage": 2,
+          "critical": 1,
+          "unmatched": 3
+        },
+        "reparto": {
+          "ids": [
+            0,
+            3,
+            1,
+            0,
+            9
+          ],
+          "coverage": 3,
+          "critical": 2,
+          "unmatched": 2
+        }
+      },
+      "totals": {
+        "coverage": 6,
+        "critical": 4,
+        "unmatched": 9
+      }
+    },
+    "experimental": {
+      "cases": {
+        "becas": {
+          "ids": [
+            0,
+            6,
+            0,
+            0,
+            4
+          ],
+          "coverage": 2,
+          "critical": 1,
+          "unmatched": 3
+        },
+        "devoluciones": {
+          "ids": [
+            10,
+            2,
+            7,
+            1,
+            3
+          ],
+          "coverage": 5,
+          "critical": 3,
+          "unmatched": 0
+        },
+        "reparto": {
+          "ids": [
+            0,
+            2,
+            3,
+            1,
+            9
+          ],
+          "coverage": 4,
+          "critical": 3,
+          "unmatched": 1
+        }
+      },
+      "totals": {
+        "coverage": 11,
+        "critical": 7,
+        "unmatched": 4
+      }
+    }
+  },
+  "agreement": 30
+}

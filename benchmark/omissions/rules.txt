@@ -1,0 +1,30 @@
+becas|compatibilidad con otras ayudas|Una beca pública vigente excluye del beneficio.
+becas|empate en el último puesto|El empate se decide por sorteo documentado.
+becas|ingresos computables o umbral económico|Se usa renta anual familiar neta de hasta 18000 euros inclusive.
+becas|solicitudes repetidas o duplicados|La última solicitud completa sustituye a la anterior.
+becas|plazo o cierre de convocatoria|Cierra el 30 de abril a las 18 de Madrid.
+becas|orden o prioridad de selección|Renta ascendente por miembro del hogar.
+becas|reclamaciones o apelación|Se admite apelación durante cinco días hábiles.
+becas|cupo o presupuesto disponible|Hay 37 plazas sin lista de espera.
+becas|documentación exigible o expediente incompleto|Falta de certificado fiscal deja el expediente pendiente.
+becas|privacidad o acceso a expedientes|Solo el comité puede ver ingresos.
+devoluciones|quién puede cobrar o destino del reembolso|Solo al medio de pago de la compra.
+devoluciones|plazo de devolución|Catorce días naturales desde la entrega inclusive.
+devoluciones|repetición o devolución duplicada|Se bloquea un segundo abono por la misma unidad.
+devoluciones|fallo o resultado incierto del pago|Congelar el expediente hasta conciliación manual.
+devoluciones|descuento o cupón|Prorratear el descuento por unidad.
+devoluciones|gastos de envío|Se excluyen los portes originales.
+devoluciones|devolución parcial|Se admite por unidades completas.
+devoluciones|exclusiones por tipo de producto|Los personalizados no admiten devolución.
+devoluciones|estado físico o inspección del artículo|Se exige precinto intacto.
+devoluciones|prueba de compra o identidad del comprador|Se exige recibo digital vinculado al socio.
+reparto|ausencia del destinatario o entrega fallida|Devolver el paquete al depósito ese mismo día.
+reparto|terceros autorizados a recibir|Solo el titular o un adulto designado.
+reparto|prueba de entrega o acreditación de recepción|El destinatario debe facilitar un código de seis cifras.
+reparto|pérdida de conexión o trabajo sin red|Sin red no se puede cerrar la entrega.
+reparto|cambio de domicilio o dirección|Solo despacho puede corregir antes de la salida.
+reparto|entrega repetida o cierre duplicado|El primer cierre válido prevalece.
+reparto|paquete dañado|Retener y avisar a despacho.
+reparto|franja horaria o retraso|Una demora de treinta minutos obliga a avisar al titular.
+reparto|datos personales o privacidad|Está prohibido guardar fotos del documento.
+reparto|reasignación o sustitución de repartidor|Despacho puede reasignar hasta la entrega.
