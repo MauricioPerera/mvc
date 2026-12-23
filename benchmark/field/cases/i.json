@@ -1,0 +1,69 @@
+{
+  "request": "Necesitamos una herramienta para coordinar el lavado de contenedores retornables en la planta. Hoy usamos una pizarra y a veces una orden urgente termina esperando aunque haya una cabina libre.",
+  "rules": [
+    [
+      "Objetivo cuantificado",
+      "Reducir de 90 a 60 minutos la mediana semanal entre recepción y liberación de un contenedor."
+    ],
+    [
+      "Incompatibilidad entre cargas sucesivas",
+      "Tras lavar envases de alérgenos, bloquear la cabina para cargas sin alérgenos hasta registrar una purga validada."
+    ],
+    [
+      "Autoridad para liberar el contenedor",
+      "Solo Calidad puede liberar cada contenedor después de revisar su inspección visual."
+    ],
+    [
+      "Criterio de aceptación del piloto",
+      "Operaciones cotejará 40 movimientos consecutivos con observación presencial. Exige coincidencia total de estados y marcas horarias dentro de dos minutos."
+    ],
+    [
+      "Identificación de unidades",
+      "Usamos el número de serie grabado. Si es ilegible, apartamos la unidad sin asignarle identidad provisional."
+    ],
+    [
+      "Fuente de las órdenes",
+      "Planificación deposita un CSV en la carpeta compartida cada quince minutos."
+    ],
+    [
+      "Regla de prioridad",
+      "Atender primero la salida de camión más próxima. En empate cuenta la hora de recepción."
+    ],
+    [
+      "Capacidad de las cabinas",
+      "Cada cabina admite dos contenedores pequeños juntos o uno grande."
+    ],
+    [
+      "Duración prevista del ciclo",
+      "Calcular la duración según la receta seleccionada en la tabla vigente al iniciar el ciclo."
+    ],
+    [
+      "Rechazo de inspección",
+      "Un rechazo abre una nueva pasada de lavado enlazada a la original."
+    ],
+    [
+      "Parada por mantenimiento",
+      "Las reservas futuras de la cabina parada vuelven a la cola conservando su prioridad."
+    ],
+    [
+      "Trabajo sin conexión",
+      "El puesto local debe registrar comienzos y finales durante cortes de red de hasta treinta minutos."
+    ],
+    [
+      "Corrección de registros",
+      "El supervisor rectifica con motivo obligatorio y se conserva el valor anterior."
+    ],
+    [
+      "Aviso de demora",
+      "Avisar al jefe de turno si la hora prevista de liberación supera la salida del camión."
+    ],
+    [
+      "Unidad de imputación de consumos",
+      "Cargar el consumo de agua a la cabina por ciclo completo, incluso cuando se laven dos unidades."
+    ],
+    [
+      "Retención del historial",
+      "Guardar los movimientos y las inspecciones durante veinticuatro meses."
+    ]
+  ]
+}

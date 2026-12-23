@@ -1,0 +1,69 @@
+{
+  "request": "Necesitamos organizar mejor el taller de reparación de portátiles. Queremos saber dónde está cada equipo y que los clientes puedan seguir el arreglo sin llamar tanto.",
+  "rules": [
+    [
+      "Custodia en los traslados",
+      "Cada cambio de custodio exige escanear la etiqueta del equipo y la credencial del receptor. Se conserva el historial con fecha y hora."
+    ],
+    [
+      "Autorización del presupuesto",
+      "Solo se inicia la reparación con aceptación registrada de la versión vigente del presupuesto. Cualquier aumento exige nueva aceptación antes de continuar."
+    ],
+    [
+      "Acceso a datos personales del disco",
+      "Explorar archivos del cliente requiere consentimiento específico por orden. Sin él solo se permiten pruebas de hardware que no lean archivos."
+    ],
+    [
+      "Acreditación para retirar el equipo",
+      "Se entrega únicamente al titular o a un autorizado registrado previamente, tras cotejar el documento original y recoger firma."
+    ],
+    [
+      "Objetivo de reducción de llamadas",
+      "Reducir un 30 % las llamadas de seguimiento por cada cien órdenes abiertas frente al mes anterior, medido al terminar el primer mes."
+    ],
+    [
+      "Prueba de aceptación de localización",
+      "En el ensayo final, recepción debe encontrar diez equipos elegidos al azar en menos de dos minutos por equipo, sin consultar a técnicos."
+    ],
+    [
+      "Identificación de equipos sin serie",
+      "Se genera una etiqueta interna única por ingreso incluso si la serie del fabricante es ilegible o falta."
+    ],
+    [
+      "Constancia del estado de recepción",
+      "Recepción fotografía los daños visibles y enumera accesorios en un resguardo que firma el cliente al ingresar el equipo."
+    ],
+    [
+      "Ubicación física dentro del taller",
+      "Cada equipo tiene una ubicación obligatoria formada por zona, estantería y casilla, o por número de banco de trabajo."
+    ],
+    [
+      "Consulta de estado por el cliente",
+      "El cliente accede solo a su orden mediante enlace enviado por correo y un código SMS válido durante cinco minutos."
+    ],
+    [
+      "Información visible al cliente",
+      "Se muestran fase, fecha estimada de entrega y acciones pendientes del cliente. Las notas técnicas y los costes internos permanecen ocultos."
+    ],
+    [
+      "Avisos automáticos",
+      "Se envía un correo cuando hay un presupuesto pendiente de respuesta y cuando el equipo está listo para recoger."
+    ],
+    [
+      "Tratamiento de repuestos pendientes",
+      "Si falta una pieza, el técnico registra referencia y proveedor. La orden queda en espera hasta que almacén confirme la recepción."
+    ],
+    [
+      "Cobro por diagnóstico",
+      "El diagnóstico cuesta veinte euros y se descuenta de la factura si se realiza la reparación."
+    ],
+    [
+      "Garantía de una intervención previa",
+      "Una reincidencia del mismo fallo dentro de noventa días abre una orden vinculada a la original, sin coste para el cliente."
+    ],
+    [
+      "Integración con facturación",
+      "El taller exporta cada noche las órdenes facturables en CSV para el programa contable. El cobro se gestiona fuera del sistema."
+    ]
+  ]
+}

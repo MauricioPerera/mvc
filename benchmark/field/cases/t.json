@@ -1,0 +1,69 @@
+{
+  "request": "Queremos que los visitantes puedan reservar nuestras excursiones en barco desde el móvil y que el personal del muelle sepa a quién esperar en cada salida.",
+  "rules": [
+    [
+      "Cómputo del aforo de pasajeros",
+      "El barco admite doce pasajeros por salida. Los bebés también ocupan plaza aunque viajen en brazos."
+    ],
+    [
+      "Bloqueo de plazas durante la compra",
+      "Al iniciar el pago se reservan todas las plazas del grupo juntas durante ocho minutos. Después se liberan automáticamente."
+    ],
+    [
+      "Cobros confirmados fuera de plazo",
+      "Si la pasarela confirma el cobro tras caducar la reserva, se devuelve el importe íntegro sin emitir billetes."
+    ],
+    [
+      "Suspensión por mal tiempo",
+      "Solo el patrón puede suspender una salida por mal tiempo. Cada grupo elige entre reprogramar sin recargo o recibir el reembolso íntegro."
+    ],
+    [
+      "Objetivo de autoservicio",
+      "Durante el primer mes, al menos el 70 % de las reservas confirmadas debe completarse sin intervención del personal."
+    ],
+    [
+      "Prueba de aceptación en el muelle",
+      "Antes del estreno, un agente debe registrar el embarque de doce pasajeros en tres minutos con un teléfono de la empresa."
+    ],
+    [
+      "Canales de venta incluidos",
+      "La web y la taquilla venden sobre el mismo inventario. Las agencias externas quedan fuera del piloto."
+    ],
+    [
+      "Publicación del calendario",
+      "El coordinador publica manualmente cada salida con fecha, hora local del puerto, ruta y patrón asignado."
+    ],
+    [
+      "Tarifas por edad",
+      "La edad el día de la excursión determina el precio. Menores de tres años gratis, de tres a once mitad, desde doce tarifa completa."
+    ],
+    [
+      "Datos del manifiesto",
+      "Se exige nombre completo y nacionalidad de cada viajero. Solo el titular facilita correo y teléfono."
+    ],
+    [
+      "Idiomas de atención",
+      "La web, los billetes y los avisos deben estar disponibles en español y francés."
+    ],
+    [
+      "Cancelación voluntaria",
+      "El titular puede cancelar el grupo completo con devolución íntegra hasta 24 horas antes de zarpar. Después pierde el importe."
+    ],
+    [
+      "Identificación para embarcar",
+      "Cada viajero recibe un QR individual de un solo uso. Si falta, el agente puede localizarlo por nombre y código de reserva."
+    ],
+    [
+      "Funcionamiento sin cobertura",
+      "El agente descarga la lista antes de abandonar la oficina. Un único móvil registra embarques sin conexión y sincroniza al recuperar cobertura."
+    ],
+    [
+      "Avisos de cambio de horario",
+      "Cuando cambia la hora de salida, el titular recibe un SMS y un correo con la hora anterior y la nueva."
+    ],
+    [
+      "Cierre de ventas",
+      "Todas las ventas cierran treinta minutos antes de la salida para preparar el manifiesto definitivo."
+    ]
+  ]
+}

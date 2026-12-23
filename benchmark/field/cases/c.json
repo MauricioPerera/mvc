@@ -1,0 +1,69 @@
+{
+  "request": "Queremos organizar las visitas guiadas del museo desde un único sitio. A menudo llegan grupos que recepción no esperaba y nos cuesta saber qué visitas podemos aceptar para la semana siguiente.",
+  "rules": [
+    [
+      "Objetivo operativo",
+      "Reducir a una por mes las visitas confirmadas que llegan sin figurar en la agenda de recepción."
+    ],
+    [
+      "Condición de confirmación",
+      "Una solicitud solo queda confirmada cuando un guía habilitado para ese idioma acepta la asignación."
+    ],
+    [
+      "Aforo compartido por sala",
+      "Contar simultáneamente integrantes y acompañantes de todos los grupos que coincidan en cada sala. El máximo es treinta personas."
+    ],
+    [
+      "Prueba de aceptación",
+      "Recepción reconstruirá dos jornadas históricas con doce grupos y comprobará que la agenda reproduce las doce confirmaciones y sus horarios."
+    ],
+    [
+      "Quién solicita visitas",
+      "Docentes y asociaciones solicitan mediante formulario público sin crear cuenta."
+    ],
+    [
+      "Antelación mínima",
+      "Aceptar solicitudes hasta las doce del mediodía del segundo día hábil anterior a la visita."
+    ],
+    [
+      "Facturación de grupos escolares",
+      "El colegio paga por grupo mediante factura mensual agrupada por centro."
+    ],
+    [
+      "Adaptación para movilidad reducida",
+      "Si alguien solicita recorrido sin escalones, ofrecer exclusivamente itinerarios que usen la entrada del patio."
+    ],
+    [
+      "Prioridad en lista de espera",
+      "Ofrecer vacantes por fecha de solicitud entre los grupos que quepan completos."
+    ],
+    [
+      "Duración de oferta de vacante",
+      "La oferta caduca a las seis horas de apertura del museo."
+    ],
+    [
+      "Recorridos durante montaje",
+      "El conservador indica qué salas estarán cerradas y desde cuándo para excluirlas de nuevos itinerarios."
+    ],
+    [
+      "Cambio de hora solicitado",
+      "Mantener la reserva original hasta que el solicitante acepte por escrito el horario alternativo."
+    ],
+    [
+      "Grupos que llegan tarde",
+      "Tras quince minutos de retraso, el guía acorta el recorrido para mantener la hora final."
+    ],
+    [
+      "Datos personales de menores",
+      "Registrar únicamente el número de menores. Nunca pedir sus nombres."
+    ],
+    [
+      "Entrega de agenda en recepción",
+      "Recepción necesita imprimir la agenda diaria ordenada por hora de llegada."
+    ],
+    [
+      "Recuento de asistencia real",
+      "El guía introduce los asistentes al terminar, incluidos los acompañantes."
+    ]
+  ]
+}

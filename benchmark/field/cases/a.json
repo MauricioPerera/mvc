@@ -1,0 +1,69 @@
+{
+  "request": "Queremos una aplicación para organizar el riego de nuestra finca, evitar desperdiciar agua y que los encargados sepan qué hacer cada día, sin depender tanto de llamadas y libretas.",
+  "rules": [
+    [
+      "Criterio de éxito del piloto",
+      "Reducir un 15% los litros por kilogramo cosechado frente al mismo cultivo y periodo anterior, sin aumentar pérdidas por estrés hídrico."
+    ],
+    [
+      "Autoridad para abrir válvulas",
+      "El sistema solamente propone turnos; el encargado confirma presencialmente cada apertura y cierre de válvula."
+    ],
+    [
+      "Restricción del suministro compartido",
+      "La comunidad solo permite extraer agua martes, jueves y sábado entre las seis y las doce; ninguna propuesta puede incumplirlo."
+    ],
+    [
+      "Separación sanitaria del agua",
+      "El depósito de agua regenerada solo puede abastecer olivos; jamás debe proponerse para hortalizas destinadas al consumo crudo."
+    ],
+    [
+      "Unidad de planificación",
+      "Planificamos por sector de riego, que tiene cultivo, superficie y una única válvula; cada sector puede contener varias parcelas."
+    ],
+    [
+      "Datos meteorológicos ausentes",
+      "Si faltan previsiones, usamos la última pauta validada y mostramos una advertencia; nunca suponemos lluvia cero."
+    ],
+    [
+      "Registro del volumen utilizado",
+      "El encargado fotografía el contador y anota su lectura al terminar; el volumen se calcula por diferencia de lecturas."
+    ],
+    [
+      "Tratamiento de lluvia reciente",
+      "El técnico puede suspender un turno por lluvia y debe indicar milímetros medidos y motivo; el turno no desaparece del historial."
+    ],
+    [
+      "Prioridad ante agua insuficiente",
+      "Primero se atienden semilleros, después hortalizas y finalmente olivos; entre sectores iguales decide el técnico agrónomo."
+    ],
+    [
+      "Usuarios temporales de campaña",
+      "Los temporeros solo consultan tareas asignadas y registran su ejecución; no ven consumos históricos ni modifican pautas."
+    ],
+    [
+      "Conectividad en campo",
+      "Las tareas del día deben consultarse y registrarse sin cobertura, sincronizando después sin duplicar ejecuciones."
+    ],
+    [
+      "Averías durante un turno",
+      "Una fuga detiene el turno registrado y bloquea nuevas propuestas para ese sector hasta que mantenimiento confirme reparación."
+    ],
+    [
+      "Cambios de cultivo",
+      "El técnico registra fecha efectiva del cambio; los consumos anteriores conservan el cultivo que tenían al ejecutarse."
+    ],
+    [
+      "Notificación de tareas pendientes",
+      "A las siete el encargado recibe un resumen por SMS; solo las fugas generan avisos inmediatos."
+    ],
+    [
+      "Corrección de lecturas erróneas",
+      "Solo administración corrige lecturas, conservando valor original, responsable y motivo de corrección."
+    ],
+    [
+      "Verificación práctica antes de aceptar",
+      "Operaciones comprobará dos semanas con contadores reales, una jornada sin cobertura y una simulación de suministro insuficiente."
+    ]
+  ]
+}
