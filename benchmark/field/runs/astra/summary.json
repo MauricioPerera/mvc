@@ -1,0 +1,56 @@
+{
+  "i": [
+    "Reducir de 90 a 60 minutos la mediana semanal entre recepción y liberación de un contenedor.",
+    "Programar lavados según la salida de camión más próxima, desempatar por recepción y enlazar cada nueva pasada por rechazo con la original.",
+    "Por confirmar",
+    "Solo Calidad libera tras revisar la inspección visual. Una carga con alérgenos obliga a validar y registrar la purga antes de lavar cargas sin alérgenos.",
+    "Prueba propuesta: presentar dos órdenes compatibles con distinta salida y comprobar que se atiende primero la del camión que sale antes.",
+    "Prueba propuesta: tras lavar envases con alérgenos, intentar introducir una carga sin alérgenos antes de registrar la purga validada y comprobar el bloqueo.",
+    "Precisar las clases de contenedores incluidas y la evidencia de purga; evitar extender cobertura o fijar campos de validación hasta aclararlo."
+  ],
+  "c": [
+    "Reducir a una por mes las visitas confirmadas que llegan sin figurar en la agenda de recepción.",
+    "Gestionar solicitudes de grupos y confirmarlas cuando acepte un guía habilitado para el idioma. Contar acompañantes y grupos coincidentes por sala.",
+    "Por confirmar",
+    "Máximo treinta personas simultáneas por sala. Admitir solicitudes hasta el mediodía del segundo día hábil anterior.",
+    "Prueba propuesta: presentar en plazo una solicitud con aforo disponible y verificar que aparece confirmada al aceptar el guía habilitado.",
+    "Prueba propuesta: sumar dos grupos coincidentes con acompañantes y comprobar que la agenda impide superar treinta personas en una sala.",
+    "Aclarar visitas excluidas, grupos sin reserva y cancelación del guía antes de definir admisiones excepcionales o reasignaciones."
+  ],
+  "a": [
+    "Reducir un 15% los litros por kilogramo cosechado frente al mismo cultivo y periodo anterior sin aumentar pérdidas por estrés hídrico.",
+    "Planificar por sector con cultivo, superficie y válvula única, aunque incluya varias parcelas. Priorizar semilleros, hortalizas y olivos, en ese orden; el técnico agrónomo desempata.",
+    "La apertura y el cierre automáticos quedan excluidos; el encargado confirma presencialmente ambas operaciones.",
+    "El sistema propone turnos. Permitir consulta y registro diarios sin cobertura, con sincronización posterior sin duplicados.",
+    "Prueba propuesta: registrar un turno sin cobertura, recuperar conexión y verificar que aparece una única ejecución.",
+    "Prueba propuesta: generar un turno y verificar que la propuesta por sí sola no abre la válvula.",
+    "Determinar límites de agua y reglas de interrupción o ajuste por lluvia; evitar imponer cupos o modificar turnos por meteorología hasta aclararlos."
+  ],
+  "m": [
+    "Asignar responsable en un día laborable al menos al 90% de los avisos válidos durante cuatro semanas.",
+    "Recibir avisos web y telefónicos de alumbrado, pavimento, mobiliario y limpieza en calles municipales. Elevar dudas al coordinador y vincular duplicados conservando referencias y actualizaciones individuales.",
+    "Correo electrónico, redes sociales y carreteras autonómicas quedan fuera; para estas últimas se indica el organismo competente.",
+    "Para cerrar se exige foto posterior y confirmación del inspector. Ante peligro inmediato, mostrar teléfono de emergencias y alertar al coordinador sin prometer atención municipal de emergencia.",
+    "Prueba propuesta: vincular dos avisos del mismo desperfecto y comprobar que ambos vecinos reciben actualizaciones del expediente con sus referencias originales.",
+    "Prueba propuesta: intentar cerrar con la declaración de la contrata sin validación del inspector y verificar que el expediente sigue abierto.",
+    "Aclarar datos mínimos de validez antes de rechazar avisos incompletos o fijar el denominador del indicador."
+  ],
+  "t": [
+    "Lograr durante el primer mes que al menos el 70% de las reservas confirmadas se complete sin intervención del personal.",
+    "Vender por móvil y taquilla con inventario compartido; retener grupos completos ocho minutos al iniciar pago. Embarcar con QR individual de un uso o buscar por nombre y código.",
+    "Agencias externas fuera del piloto.",
+    "Doce pasajeros incluidos bebés. Cierre de ventas treinta minutos antes. Cancelación íntegra del grupo con devolución hasta 24 horas antes; después pierde el importe.",
+    "Prueba propuesta: suspender una salida por decisión del patrón ante mal tiempo y verificar que cada grupo puede elegir reprogramación sin recargo o reembolso íntegro.",
+    "Prueba propuesta: intentar reservar con un bebé cuando el resto del grupo ocupa las doce plazas y comprobar que no se acepta el grupo completo.",
+    "Aclarar cómo resolver un pago confirmado después de vencer la retención; evitar asignar plazas vencidas hasta definirlo."
+  ],
+  "r": [
+    "Reducir un 30% las llamadas de seguimiento por cien órdenes abiertas frente al mes anterior, medido al terminar el primer mes.",
+    "Etiquetar cada ingreso incluso sin serie; localizar por zona, estantería y casilla o número de banco. El cliente consulta fase, entrega estimada y acciones pendientes.",
+    "Quedan fuera de la vista del cliente las notas técnicas y los costes internos.",
+    "Acceso a la orden propia mediante enlace por correo y código SMS de cinco minutos. Registrar aceptación del presupuesto vigente; los aumentos requieren nueva aceptación.",
+    "Prueba propuesta: transferir custodia escaneando etiqueta y credencial del receptor y comprobar que el historial registra fecha y hora.",
+    "Prueba propuesta: aumentar el presupuesto aprobado e intentar continuar sin nueva aceptación; comprobar que la reparación queda detenida.",
+    "Aclarar las fases de reparación antes de fijar el recorrido que se mostrará al cliente."
+  ]
+}

@@ -29,7 +29,7 @@ cmv_status: 'DENEGADO'
 decisor: 'Operaciones'
 updated: '2026-03-01'
 gate:
-  outcome_mode: 'binary'
+  outcome_mode: 'quant'
   prd_ready: 'false'
   frozen_zones: []
 ---
@@ -40,7 +40,7 @@ gate:
 ## 1. Objetivo
 Solicitud original: {source}
 
-Criterio de esta fase: comprobar si se puede diseñar con lo confirmado. Objetivo del producto: {objective}
+{objective}
 
 ## 2. Alcance
 IN-SCOPE: {scope}

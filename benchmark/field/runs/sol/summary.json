@@ -1,0 +1,56 @@
+{
+  "i": [
+    "Reducir de 90 a 60 minutos la mediana semanal entre recepción y liberación de contenedores; falta plazo de logro.",
+    "Coordinación del lavado; prioridad por salida de camión más próxima y, en empate, por recepción.",
+    "Por confirmar.",
+    "Tras cargas con alérgenos, bloquear cabinas para cargas sin alérgenos hasta purga validada. Solo Calidad libera contenedores tras inspección visual.",
+    "Prueba propuesta: dos órdenes compatibles esperan; se atiende primero la salida de camión más próxima y Calidad registra la liberación tras inspección.",
+    "Prueba propuesta: una carga sin alérgenos no accede a una cabina usada con alérgenos mientras no exista purga validada.",
+    "Faltan exclusiones, validador de purga, tratamiento de urgencias sin cabina compatible y plazo objetivo; no habilitar purgas ni asumir preempciones."
+  ],
+  "c": [
+    "Reducir a una por mes las visitas confirmadas ausentes de la agenda de recepción; falta plazo de logro.",
+    "Organizar visitas guiadas y disponibilidad futura; confirmar únicamente cuando un guía habilitado para el idioma acepta la asignación.",
+    "Por confirmar.",
+    "Máximo treinta personas simultáneas en cada sala, sumando integrantes y acompañantes de todos los grupos coincidentes.",
+    "Prueba propuesta: un guía habilitado acepta una visita y recepción puede verla en su agenda.",
+    "Prueba propuesta: dos grupos que juntos superan treinta personas no pueden coincidir en una sala.",
+    "Faltan exclusiones, permisos de modificación, tratamiento de grupos inesperados y plazo objetivo; no asumir autorizaciones ni aceptación automática."
+  ],
+  "a": [
+    "Reducir 15% los litros por kilogramo cosechado frente al mismo cultivo y periodo anterior, sin aumentar pérdidas por estrés hídrico; evaluación sin concretar.",
+    "Organización del riego de finca; prioridad semilleros, hortalizas y olivos; el técnico agrónomo desempata sectores iguales.",
+    "Por confirmar.",
+    "La reducción de agua está condicionada a no aumentar pérdidas por estrés hídrico; faltan definición y medición de esas pérdidas.",
+    "Prueba propuesta: entre semilleros y olivos pendientes, se atienden primero los semilleros.",
+    "Prueba propuesta: un empate entre sectores iguales queda pendiente de decisión del técnico agrónomo.",
+    "Faltan dosis, suspensión, autorizaciones de cambios, exclusiones y periodo e indicadores de evaluación; no calcular pautas ni declarar alcanzado el objetivo."
+  ],
+  "m": [
+    "Asignar responsable al 90% de avisos válidos en un día laborable durante cuatro semanas; falta definir aviso válido.",
+    "Formulario web y registro telefónico municipal; alumbrado, pavimento, mobiliario y limpieza. El operador vincula duplicados conservando referencias individuales y actualizaciones comunes.",
+    "Correo electrónico y redes sociales quedan fuera del piloto.",
+    "Casos dudosos al coordinador sin asignación automática. Excluir fines de semana y festivos locales; avisos posteriores a las quince cuentan desde el siguiente laborable.",
+    "Prueba propuesta: vincular dos avisos del mismo desperfecto mantiene ambas referencias y comunica las actualizaciones del expediente común a ambos vecinos.",
+    "Prueba propuesta: un caso dudoso llega al coordinador y no recibe asignación automática.",
+    "Faltan validez, prioridad y actuación ante falta de responsable; no inventar reglas de clasificación ni certificar la métrica sin definir su denominador."
+  ],
+  "t": [
+    "Durante el primer mes, al menos 70% de reservas confirmadas completadas sin intervención del personal; falta definir confirmación.",
+    "Reservas móviles de excursiones y relación de pasajeros para el muelle; grupos reservan todas sus plazas juntas al iniciar el pago.",
+    "Por confirmar.",
+    "Doce pasajeros incluidos bebés; retención de ocho minutos y liberación automática; cierre treinta minutos antes. Suspensión meteorológica exclusiva del patrón; reprogramación gratuita o reembolso íntegro.",
+    "Prueba propuesta: iniciar pago retiene todas las plazas del grupo durante ocho minutos; vencido el plazo se liberan automáticamente.",
+    "Prueba propuesta: un grupo que supera las plazas disponibles no obtiene una reserva parcial.",
+    "Faltan confirmación, exclusiones y resolución de pagos pendientes al vencer retenciones; no equiparar pago iniciado con reserva confirmada ni definir ese vencimiento unilateralmente."
+  ],
+  "r": [
+    "Reducir 30% las llamadas de seguimiento por cien órdenes abiertas frente al mes anterior, evaluado al terminar el primer mes.",
+    "Organizar equipos y seguimiento del arreglo; mostrar fase, fecha estimada y acciones pendientes del cliente.",
+    "Notas técnicas y costes internos ocultos al cliente; tipos de reparación excluidos por confirmar.",
+    "Ubicación obligatoria: zona, estantería y casilla, o banco numerado. Presupuesto vigente aceptado antes de reparar; aumentos requieren nueva aceptación. Acceso mediante correo y SMS de cinco minutos.",
+    "Prueba propuesta: registrar aceptación del presupuesto vigente permite iniciar la reparación; el cliente consulta únicamente su orden con enlace y código válido.",
+    "Prueba propuesta: un aumento del presupuesto detiene la continuación hasta registrar nueva aceptación del cliente.",
+    "Faltan fases, recorrido, exclusiones y presentación cuando no hay fecha estimada; no inventar estados ni prometer fechas sin decisión."
+  ]
+}
