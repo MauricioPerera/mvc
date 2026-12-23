@@ -1,0 +1,4 @@
+Implementa en Python 3.12 una función pura solve(x) por módulo. x es un diccionario JSON válido. Solo biblioteca estándar, sin I/O ni estado global mutable. Devuelve el entero exacto pedido o None si el resultado está pendiente. Sin errores para entradas del dominio. Los intervalos de enteros incluyen ambos extremos. No modifiques x.
+credito.py: saldo de crédito en céntimos. x contiene plan en base, pro, socio, beta y events, lista de cero o más ternas [día entero 1..60, id cadena no vacía, importe entero 1..100000 en céntimos]. Llegan en cualquier orden.
+turnos.py: minutos facturables. x contiene start y end, minutos enteros 0..1439 del reloj local, kind en normal, guardia, viaje, evento, y festivo booleano.
+portes.py: precio final en céntimos. x contiene zona en centro, costa, isla, frontera, peso entero en gramos 1..30000, subtotal entero en céntimos 0..50000, cupon entero entre 0 y subtotal, urgente booleano.

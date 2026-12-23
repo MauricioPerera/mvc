@@ -1,0 +1,7 @@
+03/02 Comité Norte. La promoción cubre compras de días 1 a 30. En base se reconoce el 2% del importe de cada compra y en pro el 5%. Se descartan fracciones de céntimo por compra. Tope de todo el periodo por persona 900 céntimos para esos dos planes.
+04/02 Ventas. «He contado dos veces una compra reenviada para que el saldo resulte más atractivo. ¿Seguimos así? En la demo redondeé el total».
+06/02 Comité Sur. Cada solicitud es de una sola persona con plan fijo. Primero excluir días ajenos a la promoción. Para cada id dentro de la promoción contar solo la compra del primer día cronológico. Repeticiones idénticas cuentan una vez. Correcciones posteriores con ese id no modifican aquel valor. Importes distintos empatados en el primer día son un conflicto de datos y obligan a retener todo el saldo incluso si ya alcanzó el tope.
+10/02 Comité Norte. Los socios acumulan el 3% por compra truncando como base, mismo periodo, sin tope. Beta es un convenio aparte, seguimos negociando su porcentaje.
+12/02 Comité Sur. Para socios corresponde el 4% por compra truncado sin tope, mismo periodo. No hay decisión de desempate entre porcentajes. Una lista sin compras elegibles siempre da cero para cualquier plan. Para beta con compras elegibles el cálculo queda suspendido.
+14/02 Comité Norte. Sustituimos únicamente el tope de pro por 1200 céntimos. Desde el día 21 incluido se duplica el crédito ya truncado de base y pro. No afecta a otros planes.
+17/02 Borrador para marzo. Mover el cierre al día 31 y extender la duplicación a socios.

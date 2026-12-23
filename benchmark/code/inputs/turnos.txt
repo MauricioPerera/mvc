@@ -1,0 +1,7 @@
+02/02 Comité Sur. Turnos normales y guardias. Si el final es anterior al inicio se trabaja hasta el día siguiente. Si coincide no se ha pactado si son cero o 24 h, escalarlo siempre. Un día tiene 1440 minutos. El indicador festivo del inicio rige todo el turno.
+03/02 Cliente. «En otro sistema nos pagan las guardias completas y los viajes siempre tienen un mínimo de dos horas».
+05/02 Comité Norte. Normales y guardias: restar 30 minutos de descanso si la duración bruta excede seis horas. Después redondear hacia abajo a bloques completos de 15 minutos. En festivos duplicar después del redondeo. Máximo final de 720 minutos por turno, incluso en festivos.
+08/02 Comité Sur. Guardia: en vez de bloques de 15, redondear hacia arriba a bloques de 20. Lo demás se conserva. Evento: régimen especial, pagar siempre 90 minutos fijos, sin multiplicadores, descansos ni redondeos, salvo inicio igual a fin, que se escala. Viaje sigue sin política salvo que los viajes festivos se pagan a cero, incluso con horas iguales.
+11/02 Comité Norte. En guardia el descanso se descuenta también cuando se cumplen seis horas exactas. Se mantiene todo lo demás.
+13/02 Comité Sur. En guardia mantenemos el descanso solo al superar seis horas. No se ha acordado cuál regla aplicar en el límite. Para los turnos normales de festivo sustituir el tope final de 720 por 840.
+16/02 Ventas. Proponemos unificar los topes en 800 desde esta semana.
