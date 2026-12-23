@@ -1,0 +1,22 @@
+{
+  "a": [
+    "¿Qué tareas de riego deben quedar fuera del piloto?",
+    "¿Quién decide el riego que debe realizarse cada día?",
+    "¿Qué condición obliga a suspender un riego programado?",
+    "¿Qué criterio debe determinar qué parcela se riega primero?",
+    "¿Qué resultado observable debe lograr el piloto para considerar mejorada la organización del riego?",
+    "¿Qué observación permitiría comprobar que el piloto evita desperdiciar agua?",
+    "¿Qué situación obliga al encargado a interrumpir un riego previsto?",
+    "¿Qué unidad de la finca debe figurar por separado en el plan diario de riego?"
+  ],
+  "m": [
+    "¿Qué tipos de desperfecto deben quedar fuera del piloto?",
+    "¿Por qué canales se admitirán avisos durante el piloto?",
+    "¿Qué resultado observable debe lograr el piloto para considerar mejorada la gestión de avisos?",
+    "¿Qué canales de entrada de avisos debe cubrir el piloto?",
+    "¿Qué criterio debe determinar qué aviso se atiende primero?",
+    "¿Cómo debe tratarse un aviso cuando otro vecino ya comunicó el mismo desperfecto?",
+    "¿Qué tipos de desperfectos debe atender el piloto?",
+    "¿Qué hecho permite dar por resuelto un aviso?"
+  ]
+}

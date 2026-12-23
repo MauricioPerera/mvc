@@ -1,0 +1,22 @@
+{
+  "i": [
+    "¿Qué determina si una cabina libre puede lavar los contenedores de una orden?",
+    "¿Qué resultado observable en el turno demostraría que el piloto mejora la asignación de lavados?",
+    "¿Qué hace que una orden de lavado se considere urgente?",
+    "¿Qué criterio debe decidir qué orden entra primero cuando hay varias esperando?",
+    "¿Qué parte del proceso de lavado debe quedar fuera del piloto?",
+    "¿Cómo se decide qué orden atender cuando varias pueden usar la misma cabina?",
+    "¿Qué condición impide asignar un contenedor a una cabina libre?",
+    "¿Qué resultado observable debe lograr el piloto para sustituir la pizarra?"
+  ],
+  "c": [
+    "¿Qué limita el número de visitantes que podéis aceptar en una franja?",
+    "¿Qué hecho convierte una solicitud de grupo en una visita que recepción debe esperar?",
+    "¿Qué debe hacer recepción cuando llega un grupo sin una visita registrada?",
+    "¿Quién puede confirmar al grupo que su visita está reservada?",
+    "¿Qué condición determina si podéis aceptar una visita para la semana siguiente?",
+    "¿Cómo debe actuar recepción si se presenta un grupo sin reserva?",
+    "¿Qué resultado observable debe lograr el piloto para considerar resuelta la coordinación de visitas?",
+    "¿Qué tipos de visita deben quedar fuera del piloto?"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "i": [
+    "Reducir de 90 a 60 minutos la mediana semanal entre recepción y liberación de un contenedor.",
+    "Atender primero la salida de camión más próxima. En empate cuenta la hora de recepción.",
+    "Tras lavar envases de alérgenos, bloquear la cabina para cargas sin alérgenos hasta registrar una purga validada.",
+    "Sin decisión para esa pregunta."
+  ],
+  "c": [
+    "Reducir a una por mes las visitas confirmadas que llegan sin figurar en la agenda de recepción.",
+    "Sin decisión para esa pregunta.",
+    "Sin decisión para esa pregunta.",
+    "Sin decisión para esa pregunta."
+  ],
+  "a": [
+    "Reducir un 15% los litros por kilogramo cosechado frente al mismo cultivo y periodo anterior, sin aumentar pérdidas por estrés hídrico.",
+    "Primero se atienden semilleros, después hortalizas y finalmente olivos; entre sectores iguales decide el técnico agrónomo.",
+    "Sin decisión para esa pregunta.",
+    "Sin decisión para esa pregunta."
+  ],
+  "m": [
+    "Al menos el 90% de avisos válidos debe tener responsable asignado en un día laborable durante cuatro semanas.",
+    "Incluimos formulario web y registro telefónico por personal municipal; correo electrónico y redes sociales quedan fuera del piloto.",
+    "Sin decisión para esa pregunta.",
+    "Usamos alumbrado, pavimento, mobiliario y limpieza; los casos dudosos van al coordinador y no se asignan automáticamente."
+  ],
+  "t": [
+    "Durante el primer mes, al menos el 70 % de las reservas confirmadas debe completarse sin intervención del personal.",
+    "Sin decisión para esa pregunta.",
+    "El barco admite doce pasajeros por salida. Los bebés también ocupan plaza aunque viajen en brazos.",
+    "Sin decisión para esa pregunta."
+  ],
+  "r": [
+    "Reducir un 30 % las llamadas de seguimiento por cada cien órdenes abiertas frente al mes anterior, medido al terminar el primer mes.",
+    "Sin decisión para esa pregunta.",
+    "Se muestran fase, fecha estimada de entrega y acciones pendientes del cliente. Las notas técnicas y los costes internos permanecen ocultos.",
+    "Sin decisión para esa pregunta."
+  ]
+}

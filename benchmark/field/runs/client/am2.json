@@ -1,0 +1,22 @@
+{
+  "a": [
+    "¿Cómo se determinará si han aumentado las pérdidas por estrés hídrico?",
+    "¿Qué límite de agua debe respetar el plan diario?",
+    "¿Cómo se ajusta un turno si se prevé lluvia?",
+    "¿Qué regla decide la prioridad entre sectores cuando el agua disponible resulta insuficiente?",
+    "¿Quién puede autorizar un cambio en la pauta de riego indicada por el técnico agrónomo?",
+    "¿Qué debe hacer el encargado cuando carece de conexión en el sector?",
+    "¿Qué periodo de cosecha se usará para evaluar la reducción del quince por ciento?",
+    "¿Qué dato debe usar el encargado para decidir cuánto regar un sector?"
+  ],
+  "m": [
+    "¿Qué debe ocurrir cuando varios vecinos notifican el mismo desperfecto?",
+    "¿Qué ocurre si el desperfecto está fuera de la jurisdicción municipal?",
+    "¿Qué calendario define un día laborable para el plazo de asignación?",
+    "¿Qué mejora medible debe alcanzar el piloto en la gestión de avisos?",
+    "¿Qué datos mínimos debe aportar un vecino para registrar el aviso?",
+    "¿Qué condición convierte un aviso recibido en un aviso válido para medir el plazo de asignación?",
+    "¿Qué situaciones requieren atención urgente?",
+    "¿Qué debe ocurrir si ningún responsable acepta un aviso dentro del día laborable?"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "i": [
+    "¿Qué debe ocurrir con una orden urgente cuando todas las cabinas compatibles están ocupadas?",
+    "¿Qué hecho marca la liberación del contenedor para medir los sesenta minutos?",
+    "¿Qué ocurre con una orden cuyo lavado no supera la inspección?",
+    "¿Qué comprobación permite liberar un contenedor después del lavado?",
+    "¿Qué dato debe conservarse para acreditar la purga?",
+    "¿En qué plazo debe alcanzarse la mediana semanal de sesenta minutos?",
+    "¿Quién puede validar la purga que habilita una cabina para cargas sin alérgenos?",
+    "¿Qué clases de contenedores entran en el piloto?"
+  ],
+  "c": [
+    "¿Qué sucede si un guía cancela una asignación ya aceptada?",
+    "¿Qué visitas quedan fuera del piloto?",
+    "¿Quién puede modificar una visita ya confirmada?",
+    "¿Qué resultado medible esperáis obtener durante el piloto de reservas?",
+    "¿Qué antelación mínima se exige para solicitar una visita?",
+    "¿Qué recurso limita la cantidad de grupos que pueden visitar el museo simultáneamente?",
+    "¿En qué plazo debe alcanzarse el máximo de una visita mensual ausente de la agenda?",
+    "¿Qué hecho convierte una solicitud de visita en una visita confirmada?"
+  ]
+}

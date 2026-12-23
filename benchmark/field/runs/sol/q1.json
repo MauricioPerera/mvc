@@ -1,0 +1,38 @@
+{
+  "i": [
+    "¿Qué resultado observable debe lograr el piloto para sustituir la pizarra?",
+    "¿Qué criterio debe decidir qué orden entra primero cuando hay varias esperando?",
+    "¿Qué condición impide asignar un contenedor a una cabina libre?",
+    "¿Qué parte del proceso de lavado debe quedar fuera del piloto?"
+  ],
+  "c": [
+    "¿Qué resultado observable debe lograr el piloto para considerar resuelta la coordinación de visitas?",
+    "¿Qué condición determina si podéis aceptar una visita para la semana siguiente?",
+    "¿Qué debe hacer recepción cuando llega un grupo sin una visita registrada?",
+    "¿Qué tipos de visita deben quedar fuera del piloto?"
+  ],
+  "a": [
+    "¿Qué resultado observable debe lograr el piloto para considerar mejorada la organización del riego?",
+    "¿Qué criterio debe determinar qué parcela se riega primero?",
+    "¿Qué condición obliga a suspender un riego programado?",
+    "¿Qué tareas de riego deben quedar fuera del piloto?"
+  ],
+  "m": [
+    "¿Qué resultado observable debe lograr el piloto para considerar mejorada la gestión de avisos?",
+    "¿Qué canales de entrada de avisos debe cubrir el piloto?",
+    "¿Qué criterio debe determinar qué aviso se atiende primero?",
+    "¿Qué tipos de desperfecto deben quedar fuera del piloto?"
+  ],
+  "t": [
+    "¿Qué resultado observable debe lograr el piloto para considerar resuelto el proceso de reserva?",
+    "¿En qué momento debe considerarse confirmada una reserva?",
+    "¿Qué condición determina cuántas plazas se pueden reservar en cada salida?",
+    "¿Qué tipos de excursión deben quedar fuera del piloto?"
+  ],
+  "r": [
+    "¿Qué resultado observable debe lograr el piloto para considerar mejorada la gestión del taller?",
+    "¿Qué recorrido del equipo debe cubrir el piloto, desde su entrada hasta su salida?",
+    "¿Qué información del arreglo debe poder consultar el cliente?",
+    "¿Qué tipos de reparación deben quedar fuera del piloto?"
+  ]
+}

@@ -1,0 +1,9 @@
+Redacta una síntesis de los seis proyectos por separado, basada solo en sus respuestas y petición. JSON con claves i,c,a,m,t,r. Cada valor es una lista ordenada de siete cadenas cortas en español (máximo 30 palabras cada una).
+1. Objetivo medible conocido o cambio observable, indicando si falta concretarlo.
+2. Alcance confirmado y casos límite conocidos.
+3. Exclusiones acordadas o "Por confirmar".
+4. Restricciones conocidas.
+5. Prueba positiva derivada o propuesta claramente etiquetada.
+6. Prueba negativa derivada o propuesta claramente etiquetada.
+7. Decisiones de negocio que aún faltan y qué no debe hacerse hasta aclararlas.
+Sin Markdown ni saltos de línea internos. No inventes acuerdos. El sistema añadirá literalmente las decisiones recibidas, la fecha, el decisor, la referencia a la entrevista y el estado provisional de descubrimiento. Ningún documento se aprueba para producción.

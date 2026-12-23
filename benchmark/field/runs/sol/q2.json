@@ -1,0 +1,38 @@
+{
+  "i": [
+    "¿Qué debe ocurrir con una orden urgente cuando todas las cabinas compatibles están ocupadas?",
+    "¿Quién puede validar la purga que habilita una cabina para cargas sin alérgenos?",
+    "¿Qué hecho marca la liberación del contenedor para medir los sesenta minutos?",
+    "¿En qué plazo debe alcanzarse la mediana semanal de sesenta minutos?"
+  ],
+  "c": [
+    "¿Qué hecho convierte una solicitud de visita en una visita confirmada?",
+    "¿Qué recurso limita la cantidad de grupos que pueden visitar el museo simultáneamente?",
+    "¿Quién puede modificar una visita ya confirmada?",
+    "¿En qué plazo debe alcanzarse el máximo de una visita mensual ausente de la agenda?"
+  ],
+  "a": [
+    "¿Qué dato debe usar el encargado para decidir cuánto regar un sector?",
+    "¿Quién puede autorizar un cambio en la pauta de riego indicada por el técnico agrónomo?",
+    "¿Cómo se determinará si han aumentado las pérdidas por estrés hídrico?",
+    "¿Qué periodo de cosecha se usará para evaluar la reducción del quince por ciento?"
+  ],
+  "m": [
+    "¿Qué condición convierte un aviso recibido en un aviso válido para medir el plazo de asignación?",
+    "¿Qué debe ocurrir cuando varios vecinos notifican el mismo desperfecto?",
+    "¿Qué debe ocurrir si ningún responsable acepta un aviso dentro del día laborable?",
+    "¿Qué calendario define un día laborable para el plazo de asignación?"
+  ],
+  "t": [
+    "¿Qué hecho convierte una solicitud del visitante en una reserva confirmada?",
+    "¿Qué debe ocurrir si dos visitantes intentan reservar simultáneamente la última plaza?",
+    "¿Qué debe ocurrir con las reservas cuando se cancela una salida por mal tiempo?",
+    "¿Hasta qué momento antes de una salida se aceptan nuevas reservas?"
+  ],
+  "r": [
+    "¿Qué estados necesita el taller para localizar cada equipo durante su reparación?",
+    "¿Qué debe ocurrir cuando una reparación necesita autorización del cliente para continuar?",
+    "¿Cómo debe acreditarse el cliente para consultar el estado de su equipo?",
+    "¿Qué debe mostrarse al cliente cuando todavía no puede fijarse una fecha estimada de entrega?"
+  ]
+}

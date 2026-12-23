@@ -1,0 +1,22 @@
+{
+  "t": [
+    "¿En qué momento debe considerarse confirmada una reserva?",
+    "¿En qué momento una plaza queda reservada para el visitante?",
+    "¿Qué condición determina cuántas plazas se pueden reservar en cada salida?",
+    "¿Qué determina cuántas plazas se pueden reservar en una salida?",
+    "¿Qué tipos de excursión deben quedar fuera del piloto?",
+    "¿Hasta cuándo se acepta una reserva para una salida?",
+    "¿Qué dato necesita el personal del muelle para identificar a quien se presenta?",
+    "¿Qué resultado observable debe lograr el piloto para considerar resuelto el proceso de reserva?"
+  ],
+  "r": [
+    "¿Qué recorrido del equipo debe cubrir el piloto, desde su entrada hasta su salida?",
+    "¿Qué información del arreglo debe poder consultar el cliente?",
+    "¿Qué identifica a cada portátil durante su estancia en el taller?",
+    "¿Con qué precisión necesita el personal localizar un equipo?",
+    "¿Qué información del arreglo debe poder consultar el cliente?",
+    "¿Quién está autorizado a consultar el seguimiento de un equipo?",
+    "¿Qué tipos de reparación deben quedar fuera del piloto?",
+    "¿Qué resultado observable debe lograr el piloto para considerar mejorada la gestión del taller?"
+  ]
+}

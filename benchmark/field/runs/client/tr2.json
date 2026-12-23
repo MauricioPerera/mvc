@@ -1,0 +1,22 @@
+{
+  "t": [
+    "¿Qué resultado observable demostraría que el piloto de reservas funciona?",
+    "¿Qué hecho convierte una solicitud del visitante en una reserva confirmada?",
+    "¿Qué política se aplica si un visitante cancela su reserva?",
+    "¿Qué sucede con las reservas cuando la empresa suspende una salida por mal tiempo?",
+    "¿Qué debe ocurrir si dos visitantes intentan reservar simultáneamente la última plaza?",
+    "¿Hasta qué momento antes de una salida se aceptan nuevas reservas?",
+    "¿Cómo se coordinan las plazas vendidas en el muelle con las disponibles en el móvil?",
+    "¿Qué debe ocurrir con las reservas cuando se cancela una salida por mal tiempo?"
+  ],
+  "r": [
+    "¿Qué resultado medible demostraría que el seguimiento reduce las llamadas?",
+    "¿Qué autorización debe obtener el taller antes de reparar un portátil?",
+    "¿Cómo debe acreditarse el cliente para consultar el estado de su equipo?",
+    "¿Qué estados necesita el taller para localizar cada equipo durante su reparación?",
+    "¿Cómo se registra el traslado de un portátil entre dos ubicaciones?",
+    "¿Qué debe ocurrir cuando una reparación necesita autorización del cliente para continuar?",
+    "¿Qué debe mostrarse al cliente cuando todavía no puede fijarse una fecha estimada de entrega?",
+    "¿Qué fases debe distinguir el taller durante una reparación?"
+  ]
+}

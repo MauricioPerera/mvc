@@ -1,0 +1,38 @@
+{
+  "i": [
+    "¿Qué resultado observable en el turno demostraría que el piloto mejora la asignación de lavados?",
+    "¿Qué hace que una orden de lavado se considere urgente?",
+    "¿Qué determina si una cabina libre puede lavar los contenedores de una orden?",
+    "¿Cómo se decide qué orden atender cuando varias pueden usar la misma cabina?"
+  ],
+  "c": [
+    "¿Qué hecho convierte una solicitud de grupo en una visita que recepción debe esperar?",
+    "¿Qué limita el número de visitantes que podéis aceptar en una franja?",
+    "¿Quién puede confirmar al grupo que su visita está reservada?",
+    "¿Cómo debe actuar recepción si se presenta un grupo sin reserva?"
+  ],
+  "a": [
+    "¿Qué unidad de la finca debe figurar por separado en el plan diario de riego?",
+    "¿Quién decide el riego que debe realizarse cada día?",
+    "¿Qué observación permitiría comprobar que el piloto evita desperdiciar agua?",
+    "¿Qué situación obliga al encargado a interrumpir un riego previsto?"
+  ],
+  "m": [
+    "¿Qué tipos de desperfectos debe atender el piloto?",
+    "¿Por qué canales se admitirán avisos durante el piloto?",
+    "¿Cómo debe tratarse un aviso cuando otro vecino ya comunicó el mismo desperfecto?",
+    "¿Qué hecho permite dar por resuelto un aviso?"
+  ],
+  "t": [
+    "¿En qué momento una plaza queda reservada para el visitante?",
+    "¿Qué determina cuántas plazas se pueden reservar en una salida?",
+    "¿Qué dato necesita el personal del muelle para identificar a quien se presenta?",
+    "¿Hasta cuándo se acepta una reserva para una salida?"
+  ],
+  "r": [
+    "¿Qué identifica a cada portátil durante su estancia en el taller?",
+    "¿Con qué precisión necesita el personal localizar un equipo?",
+    "¿Qué información del arreglo debe poder consultar el cliente?",
+    "¿Quién está autorizado a consultar el seguimiento de un equipo?"
+  ]
+}
