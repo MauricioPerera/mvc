@@ -13,5 +13,6 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **Bilingual prompts** (`prompts/`): Gatekeeper v2.1 (`gatekeeper-en.md`, `gatekeeper-es.md`) and calibrated cold Goldfish Auditor v2.1 (`goldfish-auditor-en.md`, `goldfish-auditor-es.md`).
 - **Agent Skill** (`.agents/skills/mvc-gatekeeper/SKILL.md`).
 - **Deterministic stdlib validator** (`scripts/validate_mvc.py`): zero LLM calls, validates OKF frontmatter, UTF-8 BOM, inline YAML discipline, MVC v2.0 gate consistency, required sections, scope boundaries, placeholder detection, word-count budget, internal link/orphan checks, and optional KDD contract gating (`--contracts-dir`).
-- **Unit test suite** (`tests/test_validate_mvc.py`) and **GitHub Actions CI** (`.github/workflows/validate.yml`, Ubuntu + Windows matrix).
+- **Unit test suite** (`tests/test_validate_mvc.py`, `tests/test_site.py`) and **GitHub Actions CI** (`.github/workflows/validate.yml`, Ubuntu + Windows matrix).
+- **Interactive GitHub Pages guide** (`site/index.html`, `.github/workflows/deploy-pages.yml`): zero-dependency bilingual (ES/EN) explainer with Non-technical / Technical view toggle, Does / Does-not breakdown, 3-state Gate simulator, copyable OKF example, 4-layer stack overview, and FAQ.
 - **Sanitized bilingual examples** (`examples/en/`, `examples/es/`): fictional appointment reminder assistant passing both `validate_mvc.py --strict` and KDD's `validate_okf.py`.

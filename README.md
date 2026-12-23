@@ -5,6 +5,8 @@
 [![validate-mvc](https://github.com/MauricioPerera/mvc/actions/workflows/validate.yml/badge.svg)](https://github.com/MauricioPerera/mvc/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> **Interactive Guide (ES / EN · Non-technical & Technical views):** [https://mauricioperera.github.io/mvc/](https://mauricioperera.github.io/mvc/)
+
 <a id="english"></a>
 
 ## English
@@ -72,7 +74,12 @@ See [`docs/INTEGRATION-EGM-KDD-CCDD.md`](docs/INTEGRATION-EGM-KDD-CCDD.md) for t
 ```text
 mvc/
 ├── .agents/skills/mvc-gatekeeper/SKILL.md   # Agent skill entrypoint
-├── .github/workflows/validate.yml           # Dual-OS CI (Ubuntu + Windows)
+├── .github/workflows/
+│   ├── validate.yml                         # Dual-OS CI (Ubuntu + Windows)
+│   └── deploy-pages.yml                     # GitHub Pages deployment
+├── site/
+│   ├── index.html                           # Interactive ES/EN guide (Non-technical & Technical)
+│   └── .nojekyll
 ├── docs/
 │   ├── SPEC-v2.0.md                         # Normative MVC/CMV v2.0 spec
 │   └── INTEGRATION-EGM-KDD-CCDD.md          # 4-layer stack guide
@@ -119,6 +126,8 @@ python scripts/validate_mvc.py templates/cmv.es.md --allow-placeholders --strict
 Ataca el fallo raíz del desarrollo ingenuo con IA: **un LLM nunca se detiene ante un vacío de información — lo rellena con suposiciones plausibles** ("alucinación con buena intención"). El CMV invierte esa dinámica exponiendo ambigüedades, exclusiones, zonas congeladas y criterios de verificación en un único nodo OKF auditable antes de diseñar o escribir código.
 
 > **Regla de oro v2.0:** *Si no puedes escribir en una página (≤ 800 palabras) qué cambia, qué entra y qué no, qué no se negocia, qué sigue sin confirmar y cómo se comprueba el resultado, todavía estás en Discovery.*
+
+> **Guía visual interactiva (ES / EN · vistas No técnico y Técnico):** [https://mauricioperera.github.io/mvc/](https://mauricioperera.github.io/mvc/)
 
 ### Inicio rápido
 

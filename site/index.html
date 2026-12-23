@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MVC / CMV v2.0 — Contexto Mínimo Viable</title>
+  <meta name="description" content="Guía clara para usuarios técnicos y no técnicos sobre Contexto Mínimo Viable (MVC / CMV) v2.0: qué es, qué hace, qué no hace y cómo usarlo antes de diseñar o programar con IA.">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-alt: #f2f0ea;
+      --ink: #141518;
+      --ink-muted: #4b5058;
+      --ink-soft: #6a7079;
+      --border: #e2dfd7;
+      --accent: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --green: #15803d;
+      --green-bg: #eefbf3;
+      --green-bd: #b7ebc9;
+      --amber: #b45309;
+      --amber-bg: #fef7e6;
+      --amber-bd: #f5d892;
+      --red: #b91c1c;
+      --red-bg: #fef1f1;
+      --red-bd: #f6baba;
+      --code-bg: #16181d;
+      --code-ink: #e9ecf1;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 1px 2px rgba(20, 21, 24, 0.04), 0 8px 24px rgba(20, 21, 24, 0.05);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre { font-family: var(--font-mono); }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 64px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.88rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .seg button.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .gh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .gh-btn:hover { background: var(--surface-alt); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 42px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #d1e0ff;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      line-height: 1.09;
+      letter-spacing: -0.032em;
+      margin: 16px 0 18px;
+      max-width: 18ch;
+    }
+    .lead {
+      font-size: clamp(1.04rem, 1.5vw, 1.2rem);
+      color: var(--ink-muted);
+      max-width: 66ch;
+      margin: 0 0 24px;
+    }
+    .golden-rule {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      max-width: 760px;
+      margin: 0 0 28px;
+      box-shadow: var(--shadow);
+      font-size: 0.98rem;
+    }
+    .golden-rule strong { color: var(--ink); }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #262930; text-decoration: none; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-alt); text-decoration: none; }
+
+    /* Audience strip */
+    .mode-banner {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* Sections */
+    section {
+      padding: 46px 0;
+      border-top: 1px solid var(--border);
+    }
+    section h2 {
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      letter-spacing: -0.024em;
+      margin: 0 0 10px;
+      line-height: 1.18;
+    }
+    .sec-sub {
+      color: var(--ink-muted);
+      max-width: 68ch;
+      margin: 0 0 26px;
+      font-size: 1rem;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      letter-spacing: -0.015em;
+    }
+    .card p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Problem contrast */
+    .card-bad {
+      background: var(--red-bg);
+      border-color: var(--red-bd);
+    }
+    .card-good {
+      background: var(--green-bg);
+      border-color: var(--green-bd);
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .pill-red { background: #fee2e2; color: var(--red); }
+    .pill-green { background: #dcfce7; color: var(--green); }
+    .pill-amber { background: #fef3c7; color: var(--amber); }
+    .pill-blue { background: var(--accent-soft); color: var(--accent); }
+
+    /* Does / Does not */
+    .check-list {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .check-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    .icon-ok { color: var(--green); font-weight: 800; }
+    .icon-no { color: var(--red); font-weight: 800; }
+
+    /* Pillar cards */
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .pillar-meta {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    /* Gate cards + Simulator */
+    .gate-card {
+      border-width: 1.5px;
+    }
+    .gate-denied { background: var(--red-bg); border-color: var(--red-bd); }
+    .gate-cond { background: var(--amber-bg); border-color: var(--amber-bd); }
+    .gate-ok { background: var(--green-bg); border-color: var(--green-bd); }
+    .gate-code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .sim-box {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .sim-checks {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sim-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.91rem;
+    }
+    .sim-item input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+    .sim-result {
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1.5px solid var(--border);
+    }
+    .sim-verdict {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 4px 0 8px;
+    }
+    .sim-kv {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(20, 21, 24, 0.08);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      white-space: pre-wrap;
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      gap: 14px;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      align-items: start;
+    }
+    .step-index {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.96rem;
+    }
+    .step h3 { margin: 0 0 4px; font-size: 1.02rem; }
+    .step p { margin: 0; color: var(--ink-muted); font-size: 0.93rem; }
+    .step-cmd {
+      margin-top: 10px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+    }
+
+    /* Example tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .tab-btns {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .copy-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--surface-alt); }
+    pre.code-block {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 20px;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    .hidden { display: none !important; }
+
+    /* Ecosystem flow */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .pipe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+    .pipe-card.highlight {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .pipe-layer {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .pipe-card h3 { margin: 0 0 6px; font-size: 1rem; }
+    .pipe-card p { margin: 0 0 8px; font-size: 0.86rem; color: var(--ink-muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+    }
+    tr:last-child td { border-bottom: 0; }
+    .table-wrap { overflow-x: auto; }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+    details.faq {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+    }
+    details.faq summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--ink-soft);
+    }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p {
+      margin: 10px 0 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 48px;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3, .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sim-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .pipeline { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding-top: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">MVC</span>
+        <span id="brand-text">CMV / MVC v2.0</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links"></nav>
+
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Audience mode">
+          <button type="button" id="btn-aud-nontech" class="active">No técnico</button>
+          <button type="button" id="btn-aud-tech">Técnico</button>
+        </div>
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" id="btn-lang-es" class="active">ES</button>
+          <button type="button" id="btn-lang-en">EN</button>
+        </div>
+        <a class="gh-btn" href="https://github.com/MauricioPerera/mvc" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container hero">
+      <span class="eyebrow" id="hero-eyebrow"></span>
+      <h1 id="hero-title"></h1>
+      <p class="lead" id="hero-lead"></p>
+      <div class="golden-rule" id="hero-rule"></div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#simulator" id="cta-sim"></a>
+        <a class="btn btn-secondary" href="#example" id="cta-example"></a>
+        <a class="btn btn-secondary" href="https://github.com/MauricioPerera/mvc" target="_blank" rel="noopener noreferrer" id="cta-repo"></a>
+      </div>
+      <div class="mode-banner">
+        <span class="dot"></span>
+        <span id="mode-indicator"></span>
+      </div>
+    </div>
+
+    <section id="why">
+      <div class="container">
+        <h2 id="why-title"></h2>
+        <p class="sec-sub" id="why-sub"></p>
+        <div class="grid-2">
+          <div class="card card-bad">
+            <span class="pill pill-red" id="why-bad-pill"></span>
+            <h3 id="why-bad-title"></h3>
+            <p id="why-bad-body"></p>
+          </div>
+          <div class="card card-good">
+            <span class="pill pill-green" id="why-good-pill"></span>
+            <h3 id="why-good-title"></h3>
+            <p id="why-good-body"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scope">
+      <div class="container">
+        <h2 id="scope-title"></h2>
+        <p class="sec-sub" id="scope-sub"></p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill pill-green" id="does-pill"></span>
+            <h3 id="does-title"></h3>
+            <ul class="check-list" id="does-list"></ul>
+          </div>
+          <div class="card">
+            <span class="pill pill-red" id="doesnot-pill"></span>
+            <h3 id="doesnot-title"></h3>
+            <ul class="check-list" id="doesnot-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pillars">
+      <div class="container">
+        <h2 id="pillars-title"></h2>
+        <p class="sec-sub" id="pillars-sub"></p>
+        <div class="grid-3" id="pillars-grid"></div>
+      </div>
+    </section>
+
+    <section id="simulator">
+      <div class="container">
+        <h2 id="gate-title"></h2>
+        <p class="sec-sub" id="gate-sub"></p>
+        <div class="grid-3" id="gate-cards"></div>
+
+        <div class="sim-box">
+          <div>
+            <h3 id="sim-title" style="margin:0 0 4px;"></h3>
+            <p id="sim-sub" style="margin:0;color:var(--ink-muted);font-size:0.9rem;"></p>
+            <div class="sim-checks" id="sim-checks"></div>
+          </div>
+          <div class="sim-result" id="sim-result">
+            <span class="pill" id="sim-badge"></span>
+            <div class="sim-verdict" id="sim-verdict"></div>
+            <p id="sim-desc" style="margin:0;font-size:0.92rem;color:var(--ink);"></p>
+            <div class="sim-kv" id="sim-kv"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <h2 id="how-title"></h2>
+        <p class="sec-sub" id="how-sub"></p>
+        <div class="steps" id="steps-list"></div>
+      </div>
+    </section>
+
+    <section id="example">
+      <div class="container">
+        <h2 id="ex-title"></h2>
+        <p class="sec-sub" id="ex-sub"></p>
+        <div class="tabs-bar">
+          <div class="tab-btns">
+            <button type="button" class="tab-btn active" id="tab-readable"></button>
+            <button type="button" class="tab-btn" id="tab-markdown"></button>
+          </div>
+          <button type="button" class="copy-btn" id="btn-copy"></button>
+        </div>
+        <div id="ex-readable" class="card"></div>
+        <pre id="ex-markdown" class="code-block hidden"></pre>
+      </div>
+    </section>
+
+    <section id="ecosystem">
+      <div class="container">
+        <h2 id="eco-title"></h2>
+        <p class="sec-sub" id="eco-sub"></p>
+        <div class="pipeline" id="eco-pipeline"></div>
+        <div class="table-wrap">
+          <table id="eco-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 id="faq-title"></h2>
+        <p class="sec-sub" id="faq-sub"></p>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div id="footer-copy"></div>
+      <div class="footer-links" id="footer-links"></div>
+    </div>
+  </footer>
+
+  <script>
+    const CONTENT = {
+      es: {
+        brand: "CMV / MVC v2.0",
+        audLabels: { nontech: "No técnico", tech: "Técnico" },
+        nav: [
+          ["#why", "Qué es"],
+          ["#scope", "Qué hace / No hace"],
+          ["#pillars", "Pilares"],
+          ["#simulator", "Simulador"],
+          ["#how", "Cómo se usa"],
+          ["#example", "Ejemplo"],
+          ["#ecosystem", "Ecosistema"]
+        ],
+        hero: {
+          eyebrow: "Capa 0 · Antes de diseñar o programar con IA",
+          title: "Contexto Mínimo Viable: claridad en una página antes de que la IA invente",
+          lead: {
+            nontech: "Un acuerdo simple de una página que fija qué quieres lograr, qué entra, qué queda afuera, qué dudas siguen abiertas y cómo vas a comprobar que salió bien — antes de gastar tiempo o dinero construyendo.",
+            tech: "Un contrato de claridad (Hard Frame ≤ 800 palabras) en formato OKF válido para KDD que actúa como compuerta anti-alucinación estructural entre Discovery y Delivery (PRD, EGM, KDD o CCDD)."
+          },
+          rule: {
+            nontech: "<strong>Regla de oro:</strong> Si no puedes explicar en una sola página qué cambia, qué entra y qué no, qué no se negocia, qué falta confirmar y cómo se prueba, todavía estás explorando la idea.",
+            tech: "<strong>Regla de oro v2.0:</strong> Si el núcleo supera 800 palabras o contiene términos paraguas sin caso borde, el gate se queda en Discovery (<code>DENEGADO</code>) y el detalle extenso se mueve a anexos de evidencia (<code>OKF §4</code>)."
+          },
+          ctaSim: "Probar el simulador de Gate",
+          ctaExample: "Ver ejemplo de 1 página",
+          ctaRepo: "Ver en GitHub",
+          modeIndicator: {
+            nontech: "Estás leyendo la vista No técnica (lenguaje cotidiano, sin jerga de programación).",
+            tech: "Estás leyendo la vista Técnica (frontmatter OKF/YAML, Goldfish v2.1, CLI y contratos)."
+          }
+        },
+        why: {
+          title: "El problema real que resuelve",
+          sub: {
+            nontech: "Cuando le pides algo a una IA con una idea a medias, no te frena para preguntarte: completa lo que falta con lo que le parece más razonable.",
+            tech: "Los LLMs optimizan por plausibilidad, no por silencio epistémico. Ante un vacío de negocio rellenan huecos con suposiciones implícitas que luego se amplifican en el PRD y el código."
+          },
+          badPill: "Sin CMV (vibecoding ingenuo)",
+          badTitle: "La IA rellena los huecos “con buena intención”",
+          badBody: {
+            nontech: "Arrancas con un chat largo lleno de ideas. La IA agrega funciones que nadie pidió, supone reglas de tu negocio y entrega algo que se ve bien, pero resuelve el problema equivocado.",
+            tech: "Prompts largos mezclan alcance, ideas futuras y contradicciones (context rot). El agente builder tiene incentivo a avanzar y complacer: inventa contratos, añade abstracciones y genera deuda técnica desde el día cero."
+          },
+          goodPill: "Con CMV v2.0",
+          goodTitle: "Primero expones lo que falta; después construyes",
+          goodBody: {
+            nontech: "Separas en una página lo confirmado de lo que falta verificar. Si un punto sigue en duda, se “congela” para que nadie construya encima hasta confirmarlo.",
+            tech: "Un Gatekeeper separa el núcleo (≤ 800 palabras) de los anexos, etiqueta cada dato (CONFIRMADO / A CONFIRMAR / CONFLICTO) y exige una auditoría en frío antes de habilitar PRD, EGM o contratos de tarea."
+          }
+        },
+        scope: {
+          title: "Qué hace y qué NO hace el CMV",
+          sub: "Conocer el límite exacto evita usarlo como un documento gigante o esperar que reemplace el diseño y las pruebas.",
+          doesPill: "✓ Qué SÍ hace",
+          doesTitle: "Fija la frontera mínima para avanzar sin inventar",
+          does: {
+            nontech: [
+              "Obliga a responder en 1 página qué problema cambia, qué entra y qué queda explícitamente afuera.",
+              "Separa los hechos confirmados de las dudas abiertas (“zonas congeladas”).",
+              "Obliga a poner ejemplos concretos en lugar de frases vagas como “que sea seguro” o “fácil de usar”.",
+              "Define de antemano cómo vas a comprobar con tus propios ojos que el resultado sirve.",
+              "Sirve para alinear a clientes, negocio y equipo técnico en minutos."
+            ],
+            tech: [
+              "Comprime el Discovery en un nodo OKF ≤ 800 palabras (`type: 'Concept'`) apto para entrar limpio en cualquier ventana de contexto.",
+              "Expone vacíos, contradicciones y términos paraguas sin aterrizar mediante Gatekeeper + Auditor Goldfish en frío.",
+              "Aísla incertidumbres periféricas con `frozen_zones` y reglas explícitas de no-suposición.",
+              "Mantiene coherencia mecánica entre estado, `gate.prd_ready` y `frozen_zones` vía `scripts/validate_mvc.py`.",
+              "Funciona como fuente única de verdad enlazada desde `specs/` (EGM), `knowledge/contracts/` (KDD) y `context.yaml` (CCDD)."
+            ]
+          },
+          doesnotPill: "✕ Qué NO hace",
+          doesnotTitle: "No es un dossier ni reemplaza la ingeniería",
+          doesnot: {
+            nontech: [
+              "No es un manual largo ni una propuesta comercial llena de páginas.",
+              "No decide qué tecnología, base de datos o herramientas internas usar.",
+              "No reemplaza el diseño detallado ni las pruebas del producto terminado.",
+              "No frena todo un proyecto por un detalle menor: lo congela y deja avanzar lo seguro.",
+              "No garantiza éxito comercial; garantiza que todos entendieron lo mismo antes de construir."
+            ],
+            tech: [
+              "No reemplaza el PRD, el diseño arquitectónico (`egm-draft`) ni los oráculos de test (`tests_sha256`).",
+              "No duplica tablas extensas, matrices ni relevamientos (esos viven en anexos fuera de `knowledge/` per `OKF §4`).",
+              "No bloquea el gate por detalles de implementación (`DEFERIBLE A SPEC/PRD`: DB/KV, env vars, timeouts, auth).",
+              "No sustituye la gobernanza en runtime del LLM (eso lo cubre `CCDD v0.4.0` con slots, hashes y guardrails L3).",
+              "No permite rellenar huecos: si el negocio no definió un límite, el CMV debe quedar `DENEGADO` o congelar esa zona."
+            ]
+          }
+        },
+        pillars: {
+          title: "Los 4 pilares (+ registro de decisiones)",
+          sub: "Todo CMV v2.0 responde estas 6 secciones compactas (más sus anexos).",
+          items: [
+            {
+              num: "0",
+              title: "Decisiones validadas",
+              nontech: "Una lista corta con fecha de lo que ya se decidió y quién lo aprobó. Evita repetir la misma discusión dos semanas después.",
+              tech: "Registro cronológico `[YYYY-MM-DD · Decisor]` de acuerdos cerrados. Si una decisión reemplaza a otra, se explicita para evitar drift entre sesiones.",
+              meta: { nontech: "Evita volver atrás sobre acuerdos.", tech: "Sección `## 0.` · trazabilidad." }
+            },
+            {
+              num: "1",
+              title: "Objetivo (Outcome)",
+              nontech: "Qué cambia en la realidad cuando terminas. Puede ser un número real (bajar ausentismo de 18% a 12%) o una prueba simple de sí/no (el equipo logra hacerlo sin pasos manuales).",
+              tech: "Outcome bimodal: `quant` (línea base + métrica + ventana) o `binary` (capacidad observable sin workarounds). Evita métricas inventadas en POCs.",
+              meta: { nontech: "Resultados, no listas de tareas.", tech: "Sección `## 1.` · `outcome_mode`." }
+            },
+            {
+              num: "2",
+              title: "Alcance y casos borde",
+              nontech: "Qué entra en esta versión, qué NO entra aunque suene tentador y 2 o 3 ejemplos en la frontera (“turnos con menos de 24 h no reciben aviso automático”).",
+              tech: "`IN-SCOPE` y `OUT-OF-SCOPE` explícitos, ≥ 2 casos borde resueltos y profundidad (`POC | Demo controlada | Producción`). `OUT-OF-SCOPE` acota más que `IN-SCOPE`.",
+              meta: { nontech: "Frena extras que encarecen el proyecto.", tech: "Sección `## 2.` · guía `touch_only` en KDD." }
+            },
+            {
+              num: "3",
+              title: "Restricciones y zonas congeladas",
+              nontech: "Reglas innegociables (privacidad, presupuesto, plazos), cosas de las que dependes y dudas pendientes que quedan “congeladas” hasta confirmarlas.",
+              tech: "Hard Constraints, dependencias, supuestos y `frozen_zones` (`A CONFIRMAR` / `CONFLICTO`) indicando qué acción exacta queda prohibida hasta verificar.",
+              meta: { nontech: "Protege contra suposiciones peligrosas.", tech: "Sección `## 3.` · enlaza con `policies` CCDD." }
+            },
+            {
+              num: "4",
+              title: "Cómo se comprueba (Proof of Done)",
+              nontech: "Un ejemplo paso a paso que debe salir bien y otro que el sistema debe frenar o rechazar (por ejemplo: no enviar mensajes a quien se dio de baja).",
+              tech: "Escenario positivo repetible + prueba negativa/límite (incluyendo respeto a zonas congeladas). Es el puente directo hacia el oráculo `tests_sha256`.",
+              meta: { nontech: "Asegura que se pueda probar.", tech: "Sección `## 4.` · base de pruebas." }
+            },
+            {
+              num: "5",
+              title: "Anexos de evidencia",
+              nontech: "Los enlaces a planillas, audios, PDFs o investigaciones largas se guardan aparte para que la hoja principal siga siendo rápida de leer.",
+              tech: "Enlaces a nodos OKF `.md` internos y archivos externos (`../docs/evidence/`, URLs `https://`). Cero duplicación (`OKF §4`) y compatibilidad con `validate_okf.py`.",
+              meta: { nontech: "Mantiene la hoja corta y legible.", tech: "Sección `## 5.` · ≤ 800 palabras en núcleo." }
+            }
+          ]
+        },
+        gate: {
+          title: "El Gate de 3 estados (y simulador interactivo)",
+          sub: "En lugar de bloquear todo o aprobar a ciegas, el CMV v2.0 usa tres veredictos claros y consistentes.",
+          cards: [
+            {
+              cls: "gate-denied",
+              code: "DENEGADO",
+              pill: "pill-red",
+              pillTxt: "prd_ready: 'false'",
+              title: "Seguir en Discovery",
+              body: {
+                nontech: "Falta información clave o hay contradicciones. No se empieza a construir todavía; se investiga lo que falta.",
+                tech: "Bloqueantes en Pilares 1–4 o `CONFLICTO` en camino crítico. Con `--contracts-dir`, `validate_mvc.py` bloquea contratos que no estén en `draft`."
+              }
+            },
+            {
+              cls: "gate-cond",
+              code: "APROBADO_CONDICIONAL",
+              pill: "pill-amber",
+              pillTxt: "prd_ready: 'conditional'",
+              title: "Avanzar solo sobre lo seguro",
+              body: {
+                nontech: "El corazón del proyecto está claro y verificable; solo quedan dudas secundarias congeladas con la regla de no inventar sobre ellas.",
+                tech: "Núcleo completo y `frozen_zones` no vacía. Habilita diseño/ejecución únicamente fuera de las zonas congeladas."
+              }
+            },
+            {
+              cls: "gate-ok",
+              code: "APROBADO",
+              pill: "pill-green",
+              pillTxt: "prd_ready: 'true'",
+              title: "Listo para diseñar o construir",
+              body: {
+                nontech: "Todo está definido, acordado y con forma de comprobarlo. No hay cabos sueltos ni bloqueantes.",
+                tech: "Los 4 pilares cerrados, `frozen_zones: []`, auditoría Goldfish v2.1 sin `BLOQUEANTE CMV` y `validate_mvc.py --strict` en `exit 0`."
+              }
+            }
+          ],
+          simTitle: "Simulador: ¿en qué estado está tu idea?",
+          simSub: "Marca lo que ya tienes definido y revisa en vivo qué veredicto corresponde.",
+          checks: [
+            { id: "c1", label: "Objetivo claro (métrica con plazo O resultado observable sí/no)." },
+            { id: "c2", label: "Alcance explícito: qué entra, qué NO entra y al menos 2 casos borde." },
+            { id: "c3", label: "Reglas no negociables y cómo se comprobará (prueba positiva y negativa)." },
+            { id: "c4", label: "Auditoría en frío (alguien o un chat nuevo sin contexto lo entendió sin adivinar)." },
+            { id: "c5", label: "Todavía quedan dudas secundarias aisladas en “zonas congeladas” (no críticas).", isFrozen: true }
+          ],
+          states: {
+            denied: {
+              cls: "gate-denied",
+              badge: "Bloqueado",
+              pill: "pill-red",
+              verdict: "DENEGADO",
+              desc: "Aún faltan definiciones del núcleo o falta la revisión en frío. Conviene resolverlas antes de pasar a diseño o código.",
+              kv: "cmv_status: 'DENEGADO'\ngate.prd_ready: 'false'\nsiguiente: Resolver bloqueantes en Discovery"
+            },
+            cond: {
+              cls: "gate-cond",
+              badge: "Avance parcial seguro",
+              pill: "pill-amber",
+              verdict: "APROBADO_CONDICIONAL",
+              desc: "El núcleo está listo para avanzar a diseño/PRD, pero las dudas secundarias quedan congeladas con prohibición explícita de asumirlas.",
+              kv: "cmv_status: 'APROBADO_CONDICIONAL'\ngate.prd_ready: 'conditional'\ngate.frozen_zones: ['pendiente-por-confirmar']\nsiguiente: Diseñar solo el núcleo confirmado"
+            },
+            ok: {
+              cls: "gate-ok",
+              badge: "Listo para avanzar",
+              pill: "pill-green",
+              verdict: "APROBADO",
+              desc: "Los 4 pilares están cerrados, revisados en frío y sin zonas congeladas. Puedes pasar limpio a PRD, diseño técnico o ejecución.",
+              kv: "cmv_status: 'APROBADO'\ngate.prd_ready: 'true'\ngate.frozen_zones: []\nsiguiente: Pasar a egm-draft / specs / contratos"
+            }
+          }
+        },
+        how: {
+          title: "Cómo se usa paso a paso",
+          sub: {
+            nontech: "No necesitas saber programar para completar un CMV. Se hace en una conversación guiada de pocos minutos.",
+            tech: "Flujo reproducible desde plantilla OKF hasta validación determinista en CI."
+          },
+          steps: {
+            nontech: [
+              ["01", "Conversa con el Gatekeeper", "Pega el prompt del Gatekeeper en tu chat de IA favorito. Te hará 3 a 5 preguntas cortas para aterrizar la idea sin rellenar huecos."],
+              ["02", "Corta el ruido y congela dudas", "Deja afuera ideas futuras (“para más adelante”) y marca aparte cualquier dato que aún debas confirmar con un proveedor o cliente."],
+              ["03", "Haz la prueba de la lectura en frío", "Copia la hoja resultante en un chat nuevo (sin la charla anterior) con el prompt del Auditor Goldfish. Si alguien nuevo lo entiende sin adivinar, vas bien."],
+              ["04", "Confirma los límites tú mismo", "Revisa especialmente la lista de lo que NO entra y las zonas congeladas antes de dar el visto bueno."],
+              ["05", "Recién ahora diseña o construye", "Entrega esa hoja de 1 página a tu equipo, programador o IA. Si más adelante cambia una decisión, actualiza primero esa hoja."]
+            ],
+            tech: [
+              ["01", "Copia la plantilla OKF", "Parte de templates/cmv.es.md (UTF-8 sin BOM) dentro de knowledge/cmv.md y enlázala en knowledge/index.md.", "cp templates/cmv.es.md knowledge/cmv.md"],
+              ["02", "Ejecuta el Gatekeeper v2.1", "Usa prompts/gatekeeper-es.md (o la skill .agents/skills/mvc-gatekeeper/SKILL.md) para completar los 4 pilares manteniendo el cuerpo ≤ 800 palabras."],
+              ["03", "Auditoría Goldfish en frío (v2.1)", "Invoca un subagente nuevo sin historial con prompts/goldfish-auditor-es.md + el borrador literal. Separa BLOQUEANTE CMV de DEFERIBLE A SPEC/PRD."],
+              ["04", "Valida determinísticamente (0 LLMs)", "Verifica frontmatter OKF, sintaxis YAML inline, consistencia de gate, placeholders, longitud y enlaces internos.", "python scripts/validate_mvc.py knowledge/cmv.md --strict"],
+              ["05", "Conecta con KDD / EGM", "Pasa knowledge/cmv.md como Context File a egm-draft y usa --contracts-dir para bloquear contratos no-draft si el CMV está DENEGADO.", "python scripts/validate_mvc.py knowledge/cmv.md --contracts-dir knowledge/contracts --strict"]
+            ]
+          }
+        },
+        example: {
+          title: "Ejemplo real de 1 página (ficticio)",
+          sub: "Clínica Norte — Asistente de Recordatorios de Turnos (datos 100% ficticios, ~570 palabras, validado con validate_mvc.py y validate_okf.py).",
+          tabReadable: "Lectura clara",
+          tabMarkdown: "Markdown OKF / YAML",
+          copyBtn: "Copiar Markdown",
+          copiedBtn: "Copiado ✓",
+          readableHtml: `
+            <span class="pill pill-amber">APROBADO_CONDICIONAL · 572 palabras</span>
+            <h3 style="margin:6px 0 12px;">Clínica Norte — Asistente de Recordatorios de Turnos (v1)</h3>
+            <div class="grid-2">
+              <div>
+                <p><strong>Objetivo (cuantitativo):</strong> Bajar el ausentismo de <strong>18,4% a ≤ 12,0%</strong> en <strong>8 semanas</strong> enviando un recordatorio 24 h antes con confirmación en un clic.</p>
+                <p style="margin-top:10px;"><strong>SÍ entra:</strong> Lectura de agenda actual, envío por email (y WhatsApp al aprobarse plantilla), enlace confirmar/cancelar, resumen diario de pendientes.</p>
+                <p style="margin-top:10px;"><strong>NO entra:</strong> SMS, chat con IA, triaje médico, reprogramación automática, cobros ni portal nuevo.</p>
+              </div>
+              <div>
+                <p><strong>Casos borde resueltos:</strong> Turnos sacados con menos de 24 h no reciben aviso automático; varios turnos el mismo día envían un solo mensaje consolidado; pacientes sin consentimiento siguen por llamada manual.</p>
+                <p style="margin-top:10px;"><strong>Zonas congeladas (prohibido asumir):</strong> <code>aprobacion-plantilla-whatsapp</code> (no activar hasta aprobación de Meta) y <code>reintentos-webhook-ehr</code> (no automatizar reintentos hasta documentación del proveedor).</p>
+                <p style="margin-top:10px;"><strong>Prueba:</strong> Turno a 24 h envía 1 email sin datos clínicos; turno a 6 h o paciente dado de baja envía 0 mensajes.</p>
+              </div>
+            </div>`,
+          markdown: `---
+type: 'Concept'
+title: 'CMV — Clínica Norte: Asistente de Recordatorios de Turnos'
+description: 'Contexto Mínimo Viable (Hard Frame v2.0) para la v1 del asistente de recordatorios de Clínica Norte.'
+tags: ['cmv', 'discovery', 'hard-frame', 'ejemplo']
+cmv_version: '2.0'
+cmv_status: 'APROBADO_CONDICIONAL'
+decisor: 'Directora de Operaciones'
+updated: '2026-12-20'
+gate:
+  outcome_mode: 'quant'
+  prd_ready: 'conditional'
+  frozen_zones: ['aprobacion-plantilla-whatsapp', 'reintentos-webhook-ehr']
+---
+
+# CMV · Clínica Norte — Asistente de Recordatorios de Turnos (v1)
+
+> **Hard Frame (≤ 1 página / ≤ 800 palabras).** Cifras de línea base en anexo (\`OKF §4\`).
+
+## 0. Decisiones validadas
+- \`[2026-12-18 · Directora de Operaciones]\` Solo recordatorios 24 h antes del turno.
+- \`[2026-12-19 · Directora de Operaciones]\` Email sale primero; WhatsApp tras aprobar plantilla.
+- \`[2026-12-20 · Directora de Operaciones]\` SMS excluido de v1 por costo por mensaje.
+
+## 1. Objetivo (Outcome)
+- **Estado actual:** Ausentismo 18,4%; recepción llama manualmente solo al 60%.
+- **Resultado deseado:** 100% de pacientes con consentimiento reciben aviso 24 h antes.
+- **Criterio (\`quant\`):** Bajar ausentismo de 18,4% a ≤ 12,0% en 8 semanas.
+
+## 2. Alcance (Scope)
+- **IN-SCOPE:** Feed solo lectura del EHR; email (y WhatsApp tras aprobación); confirmar/cancelar en 1 clic; resumen diario.
+- **OUT-OF-SCOPE:** SMS; chat con IA; reprogramación automática; cobros; admisión; portal nuevo.
+- **Casos borde resueltos:**
+  - Turnos con menos de 24 h no reciben recordatorio automático.
+  - Varios turnos el mismo día envían un solo mensaje consolidado.
+  - Pacientes sin consentimiento siguen por llamada manual.
+- **Profundidad:** \`Producción\` (una sede, ~420 turnos/semana).
+
+## 3. Restricciones y zonas congeladas
+- **Hard Constraints:** Sin diagnóstico ni notas clínicas; respetar baja en < 60 s; usar API existente del EHR.
+- **Zonas congeladas (\`A CONFIRMAR\`):**
+  - \`aprobacion-plantilla-whatsapp\`: Prohibido activar WhatsApp hasta aprobación de Meta.
+  - \`reintentos-webhook-ehr\`: Prohibido automatizar reintentos hasta documentación del proveedor.
+
+## 4. Criterio de verificación (Proof of Done)
+- **Positivo:** Turno a 24 h envía 1 email sin datos clínicos y Confirmar actualiza el EHR.
+- **Negativo:** Turno a 6 h o paciente de baja envía 0 mensajes. WhatsApp sigue deshabilitado.
+
+## 5. Anexos de evidencia
+- **Evidencia externa:** [Relevamiento de Clínica Norte (ficticio)](../docs/evidence/relevamiento_clinica.md).
+
+## 6. Veredicto Gatekeeper
+- **Estado:** \`APROBADO_CONDICIONAL\`
+- **Siguiente paso habilitado:** \`egm-draft\` / \`specs/\` del flujo de email.`
+        },
+        eco: {
+          title: "Dónde encaja en el ecosistema de 4 capas",
+          sub: "MVC / CMV no compite con EGM, KDD ni CCDD: va primero y los alimenta sin duplicar reglas.",
+          pipeline: [
+            { layer: "Capa 0 · Negocio", name: "MVC / CMV v2.0", desc: "Filtra ambigüedad antes de empezar; hoja ≤ 1 pág. y zonas congeladas.", link: "#top", label: "Estás aquí", highlight: true },
+            { layer: "Capa 1 · Diseño", name: "EGM", desc: "Convierte el CMV en diseño técnico auditado en frío sin sesgo del chat.", link: "https://github.com/google/elephant-goldfish-model", label: "google/elephant-goldfish-model ↗" },
+            { layer: "Capa 2 · Código y QA", name: "KDD", desc: "Guarda reglas OKF y ejecuta tareas con touch_only, tests_sha256 y CI.", link: "https://github.com/MauricioPerera/KDD", label: "MauricioPerera/KDD ↗" },
+            { layer: "Capa 3 · Runtime IA", name: "CCDD v0.4.0", desc: "Blinda el payload del LLM en producción (slots, SHA-256, Ed25519, L3).", link: "https://github.com/MauricioPerera/ccdd", label: "MauricioPerera/ccdd ↗" }
+          ],
+          tableHtml: `
+            <thead><tr><th>Si tu situación es…</th><th>Qué usar</th><th>Por qué</th></tr></thead>
+            <tbody>
+              <tr><td>Discovery con cliente, prototipo o herramienta interna</td><td><strong>Solo MVC / CMV v2.0</strong></td><td>Mínima fricción; evita construir el producto equivocado.</td></tr>
+              <tr><td>Feature compleja o decisión arquitectónica cara de revertir</td><td><strong>MVC + EGM</strong></td><td>Asegura claridad de negocio y luego diseño auditado en frío.</td></tr>
+              <tr><td>Proyecto mantenido con agentes efímeros y CI</td><td><strong>MVC + EGM + KDD</strong></td><td>Memoria viva en Git, perímetro <code>touch_only</code> y pruebas congeladas.</td></tr>
+              <tr><td>App que incluye agentes LLM en producción</td><td><strong>+ CCDD v0.4.0</strong></td><td>Gobierna presupuesto, políticas e inyección en tiempo de ejecución.</td></tr>
+            </tbody>`
+        },
+        faq: {
+          title: "Preguntas frecuentes",
+          sub: "Dudas típicas tanto si vienes de negocio como de ingeniería.",
+          items: [
+            ["¿Sirve si no sé programar?", "Sí. El núcleo del CMV está escrito en lenguaje claro para cualquier decisor o cliente. Los prompts funcionan en cualquier chat de IA y no necesitas usar la terminal para aplicarlo."],
+            ["¿Cuánto tiempo lleva armar uno?", "Para un proyecto o feature acotada, entre 15 y 45 minutos. Suele ahorrar días de retrabajo porque expone contradicciones antes de escribir una sola línea."],
+            ["¿Por qué limitar el núcleo a 800 palabras?", "Porque un documento largo deja de leerse (por humanos y por modelos) y termina escondiendo decisiones críticas en medio de texto accesorio. Las tablas y evidencias van en anexos aparte."],
+            ["¿Qué pasa si falta un dato y no quiero frenar todo?", "Si es periférico, se aísla como zona congelada (A CONFIRMAR) con una prohibición explícita de asumirlo, y el estado pasa a APROBADO_CONDICIONAL. Si afecta el corazón del proyecto, queda DENEGADO."],
+            ["¿Por qué no alcanza con revisarlo en el mismo chat?", "Porque tras varios turnos la IA “recuerda” cosas que se hablaron pero nunca se escribieron en la hoja. El Auditor Goldfish v2.1 lo lee en frío sin historial para descubrir qué quedó implícito."],
+            ["¿Qué pasa si cambia el alcance después?", "El CMV es un contrato vivo: primero actualizas el nodo de 1 página (y su fecha/decisión en la sección 0) y recién después cambias las specs, contratos o código."]
+          ]
+        },
+        footerCopy: "MVC / CMV v2.0 · Licencia MIT · © 2026 Mauricio Perera",
+        footerLinks: [
+          ["https://github.com/MauricioPerera/mvc/blob/main/docs/SPEC-v2.0.md", "Spec v2.0"],
+          ["https://github.com/MauricioPerera/mvc/tree/main/prompts", "Prompts"],
+          ["https://github.com/MauricioPerera/mvc/tree/main/templates", "Plantillas"],
+          ["https://github.com/MauricioPerera/mvc", "Repositorio"]
+        ]
+      },
+      en: {
+        brand: "MVC / CMV v2.0",
+        audLabels: { nontech: "Non-technical", tech: "Technical" },
+        nav: [
+          ["#why", "What it is"],
+          ["#scope", "Does / Doesn't"],
+          ["#pillars", "Pillars"],
+          ["#simulator", "Simulator"],
+          ["#how", "How to use"],
+          ["#example", "Example"],
+          ["#ecosystem", "Ecosystem"]
+        ],
+        hero: {
+          eyebrow: "Layer 0 · Before designing or coding with AI",
+          title: "Minimum Viable Context: one-page clarity before AI fills the gaps",
+          lead: {
+            nontech: "A simple one-page agreement that fixes what you want to change, what is in, what is out, what remains uncertain, and how you will verify success — before spending time or money building.",
+            tech: "A 1-page clarity contract (Hard Frame ≤ 800 words) in KDD-compatible OKF format that acts as a structural anti-hallucination gate between Discovery and Delivery (PRD, EGM, KDD, or CCDD)."
+          },
+          rule: {
+            nontech: "<strong>Golden rule:</strong> If you cannot explain on one page what changes, what is in and out, what is non-negotiable, what is still unconfirmed, and how to test it, you are still exploring the idea.",
+            tech: "<strong>Golden rule v2.0:</strong> If the core exceeds 800 words or contains ungrounded umbrella terms, stay in Discovery (<code>DENIED</code>) and push verbose evidence into linked annexes (<code>OKF §4</code>)."
+          },
+          ctaSim: "Try the Gate simulator",
+          ctaExample: "See 1-page example",
+          ctaRepo: "View on GitHub",
+          modeIndicator: {
+            nontech: "Viewing the Non-technical mode (plain language, no engineering jargon).",
+            tech: "Viewing the Technical mode (OKF/YAML frontmatter, Goldfish v2.1, CLI & contracts)."
+          }
+        },
+        why: {
+          title: "The real problem it solves",
+          sub: {
+            nontech: "When you give AI a half-formed idea, it rarely stops to ask — it quietly completes the blanks with whatever sounds plausible.",
+            tech: "LLMs optimize for plausibility, not epistemic restraint. Missing business rules turn into silent assumptions amplified through specs and code."
+          },
+          badPill: "Without MVC (naive vibe coding)",
+          badTitle: "AI fills missing gaps “with good intentions”",
+          badBody: {
+            nontech: "You start with a long messy chat. AI invents features nobody asked for, guesses your rules, and ships something polished that solves the wrong problem.",
+            tech: "Long prompts mix scope, future ideas, and contradictions (context rot). Builder agents are biased to proceed and please: inventing contracts and technical debt from day zero."
+          },
+          goodPill: "With MVC v2.0",
+          goodTitle: "Expose what is missing first; build second",
+          goodBody: {
+            nontech: "You separate confirmed facts from open questions on a single page. Anything still uncertain is frozen so nobody builds on top of a guess.",
+            tech: "A Gatekeeper separates the ≤ 800-word core from annexes, labels certainty (CONFIRMED / TO_CONFIRM / CONFLICT), and requires a cold audit before unlocking PRDs, EGM, or task contracts."
+          }
+        },
+        scope: {
+          title: "What MVC does — and does NOT do",
+          sub: "Clear boundaries keep MVC from turning into a bloated dossier or replacing design and testing.",
+          doesPill: "✓ What it DOES",
+          doesTitle: "Sets the minimum safe boundary to proceed",
+          does: {
+            nontech: [
+              "Forces a 1-page answer on what changes, what is in, and what is explicitly out.",
+              "Separates confirmed facts from open unknowns (“frozen zones”).",
+              "Replaces vague words (“secure”, “easy”) with concrete examples.",
+              "Defines upfront how you will verify the result works with your own eyes.",
+              "Aligns clients, stakeholders, and engineers in minutes."
+            ],
+            tech: [
+              "Compresses Discovery into an OKF node ≤ 800 words (`type: 'Concept'`) that fits cleanly inside any context window.",
+              "Surfaces gaps, contradictions, and umbrella terms via Gatekeeper + cold Goldfish v2.1 audit.",
+              "Isolates peripheral unknowns inside `frozen_zones` with explicit no-assumption rules.",
+              "Enforces status / `gate.prd_ready` / `frozen_zones` consistency deterministically via `scripts/validate_mvc.py`.",
+              "Serves as the single source of truth referenced by EGM specs, KDD contracts, and CCDD policies."
+            ]
+          },
+          doesnotPill: "✕ What it does NOT do",
+          doesnotTitle: "Not a dossier, not a substitute for engineering",
+          doesnot: {
+            nontech: [
+              "Not a multi-page manual or commercial proposal.",
+              "Does not pick databases, frameworks, or internal tooling.",
+              "Does not replace detailed design or testing the finished product.",
+              "Does not freeze a whole project over one minor question — it freezes only that item.",
+              "Does not guarantee market success; it guarantees shared understanding before building."
+            ],
+            tech: [
+              "Does not replace PRDs, architectural specs (`egm-draft`), or frozen test oracles (`tests_sha256`).",
+              "Does not duplicate tables, matrices, or research (those live in annexes outside `knowledge/` per `OKF §4`).",
+              "Does not block the gate on implementation details (`DEFER_TO_SPEC`: DB/KV, env vars, retries, auth).",
+              "Does not govern live LLM prompts in runtime (that is `CCDD v0.4.0`: slots, hashes, L3 guardrails).",
+              "Never fills gaps: if business scope is undefined, MVC must return `DENIED` or freeze that zone."
+            ]
+          }
+        },
+        pillars: {
+          title: "The 4 Pillars (+ Decision Log)",
+          sub: "Every MVC v2.0 covers these 6 compact sections (plus linked annexes).",
+          items: [
+            {
+              num: "0",
+              title: "Validated Decisions",
+              nontech: "A short dated list of agreements already closed and who made them. Stops teams from re-arguing the same choice.",
+              tech: "Chronological `[YYYY-MM-DD · Owner]` log of closed agreements. Superseding entries explicitly note what they replace.",
+              meta: { nontech: "Stops circular debates.", tech: "Section `## 0.` · traceability." }
+            },
+            {
+              num: "1",
+              title: "Objective (Outcome)",
+              nontech: "What changes in reality when finished — either a real number (cut no-shows from 18% to 12%) or a yes/no check (staff complete it without manual calls).",
+              tech: "Bimodal outcome: `quant` (baseline + metric + window) or `binary` (observable capability with no workaround). Prevents fake POC metrics.",
+              meta: { nontech: "Outcomes, not task lists.", tech: "Section `## 1.` · `outcome_mode`." }
+            },
+            {
+              num: "2",
+              title: "Scope & Edge Cases",
+              nontech: "What enters v1, what stays out even if tempting, and 2–3 boundary examples (“bookings under 24 h get no automatic reminder”).",
+              tech: "Explicit `IN-SCOPE`, `OUT-OF-SCOPE`, ≥ 2 resolved edge cases, and depth (`POC | Controlled Demo | Production`).",
+              meta: { nontech: "Prevents costly scope creep.", tech: "Section `## 2.` · guides KDD `touch_only`." }
+            },
+            {
+              num: "3",
+              title: "Constraints & Frozen Zones",
+              nontech: "Non-negotiable rules (privacy, budget, APIs), external dependencies, and open items frozen until verified.",
+              tech: "Hard constraints, dependencies, assumptions, and `frozen_zones` (`TO_CONFIRM` / `CONFLICT`) stating what is forbidden until verified.",
+              meta: { nontech: "Stops risky guesswork.", tech: "Section `## 3.` · feeds CCDD `policies`." }
+            },
+            {
+              num: "4",
+              title: "Proof of Done",
+              nontech: "One repeatable scenario that must succeed and one negative test the system must block (e.g., never message opted-out patients).",
+              tech: "Positive acceptance scenario + negative/boundary check (including frozen zones). Bridges directly to `tests_sha256` oracles.",
+              meta: { nontech: "Makes success verifiable.", tech: "Section `## 4.` · test seed." }
+            },
+            {
+              num: "5",
+              title: "Evidence Annexes",
+              nontech: "Links to spreadsheets, transcripts, PDFs, or long notes live separately so the main page stays quick to read.",
+              tech: "Links to internal OKF `.md` nodes and external evidence (`../docs/evidence/`, `https://`). Zero duplication (`OKF §4`).",
+              meta: { nontech: "Keeps the page readable.", tech: "Section `## 5.` · ≤ 800-word core." }
+            }
+          ]
+        },
+        gate: {
+          title: "The 3-State Gate (Interactive Simulator)",
+          sub: "Instead of all-or-nothing blocking or blind approval, MVC v2.0 uses three clear, consistent verdicts.",
+          cards: [
+            {
+              cls: "gate-denied",
+              code: "DENIED",
+              pill: "pill-red",
+              pillTxt: "prd_ready: 'false'",
+              title: "Stay in Discovery",
+              body: {
+                nontech: "Key facts are missing or contradict each other. Do not start building yet; clarify the blockers first.",
+                tech: "Missing critical info in Pillars 1–4 or active `CONFLICT`. With `--contracts-dir`, blocks non-draft KDD contracts."
+              }
+            },
+            {
+              cls: "gate-cond",
+              code: "CONDITIONALLY_APPROVED",
+              pill: "pill-amber",
+              pillTxt: "prd_ready: 'conditional'",
+              title: "Proceed on confirmed core only",
+              body: {
+                nontech: "The core is clear and verifiable; only secondary questions remain frozen with a strict no-guessing rule.",
+                tech: "Core complete with non-empty `frozen_zones`. Unlocks design/delivery strictly outside frozen zones."
+              }
+            },
+            {
+              cls: "gate-ok",
+              code: "APPROVED",
+              pill: "pill-green",
+              pillTxt: "prd_ready: 'true'",
+              title: "Ready for design or delivery",
+              body: {
+                nontech: "Everything is defined, agreed, and verifiable. Zero open blockers remain.",
+                tech: "All 4 pillars closed, `frozen_zones: []`, cold Goldfish v2.1 finds zero `MVC_BLOCKER`, `validate_mvc.py --strict` exits `0`."
+              }
+            }
+          ],
+          simTitle: "Simulator: where does your idea stand?",
+          simSub: "Check what you already have defined to see the matching verdict live.",
+          checks: [
+            { id: "c1", label: "Clear objective (metric + window OR observable yes/no capability)." },
+            { id: "c2", label: "Explicit scope: IN-SCOPE, OUT-OF-SCOPE, and ≥ 2 edge cases." },
+            { id: "c3", label: "Hard constraints plus positive and negative Proof of Done checks." },
+            { id: "c4", label: "Cold audit passed (a fresh reader/chat understood it without guessing)." },
+            { id: "c5", label: "Secondary unknowns remain isolated in frozen zones (non-critical).", isFrozen: true }
+          ],
+          states: {
+            denied: {
+              cls: "gate-denied",
+              badge: "Blocked",
+              pill: "pill-red",
+              verdict: "DENIED",
+              desc: "Core definitions or the cold audit are still missing. Resolve them before starting design or code.",
+              kv: "mvc_status: 'DENIED'\ngate.prd_ready: 'false'\nnext: Close blockers in Discovery"
+            },
+            cond: {
+              cls: "gate-cond",
+              badge: "Safe partial handoff",
+              pill: "pill-amber",
+              verdict: "CONDITIONALLY_APPROVED",
+              desc: "The confirmed core can advance to design/PRD while secondary unknowns stay frozen under a strict no-assumption rule.",
+              kv: "mvc_status: 'CONDITIONALLY_APPROVED'\ngate.prd_ready: 'conditional'\ngate.frozen_zones: ['pending-item']\nnext: Design confirmed scope only"
+            },
+            ok: {
+              cls: "gate-ok",
+              badge: "Ready to advance",
+              pill: "pill-green",
+              verdict: "APPROVED",
+              desc: "All 4 pillars are closed, cold-audited, and have zero frozen zones. Ready for PRD, specs, or task contracts.",
+              kv: "mvc_status: 'APPROVED'\ngate.prd_ready: 'true'\ngate.frozen_zones: []\nnext: Hand off to egm-draft / specs / KDD"
+            }
+          }
+        },
+        how: {
+          title: "How to use it step by step",
+          sub: {
+            nontech: "You do not need coding skills to run an MVC. It is a short, guided conversation.",
+            tech: "Reproducible flow from OKF template to deterministic CI validation."
+          },
+          steps: {
+            nontech: [
+              ["01", "Interview with the Gatekeeper", "Paste the Gatekeeper prompt into your AI chat. It asks 3–5 focused questions per turn without guessing answers."],
+              ["02", "Cut noise & freeze unknowns", "Move “nice to have later” ideas into OUT-OF-SCOPE and freeze any item waiting on a vendor or stakeholder."],
+              ["03", "Run the cold-reader test", "Paste the 1-page draft into a brand-new chat (no prior history) using the Goldfish Auditor prompt to expose unstated assumptions."],
+              ["04", "Confirm the boundaries yourself", "Explicitly review OUT-OF-SCOPE and frozen zones before signing off."],
+              ["05", "Only then design or build", "Hand the 1-page node to your team, developer, or AI. If scope changes later, update this page first."]
+            ],
+            tech: [
+              ["01", "Copy the OKF template", "Start from templates/mvc.md (UTF-8 without BOM) at knowledge/mvc.md and link it in knowledge/index.md.", "cp templates/mvc.md knowledge/mvc.md"],
+              ["02", "Run Gatekeeper v2.1", "Use prompts/gatekeeper-en.md (or .agents/skills/mvc-gatekeeper/SKILL.md) to complete all 4 pillars within ≤ 800 words."],
+              ["03", "Cold Goldfish v2.1 audit", "Spawn a fresh subagent with zero history using prompts/goldfish-auditor-en.md + the literal draft. Separate MVC_BLOCKER from DEFER_TO_SPEC."],
+              ["04", "Validate deterministically (0 LLMs)", "Check OKF frontmatter, inline YAML, gate consistency, placeholders, word budget, and internal links.", "python scripts/validate_mvc.py knowledge/mvc.md --strict"],
+              ["05", "Connect to EGM / KDD", "Pass knowledge/mvc.md to egm-draft and enable --contracts-dir to block non-draft contracts when DENIED.", "python scripts/validate_mvc.py knowledge/mvc.md --contracts-dir knowledge/contracts --strict"]
+            ]
+          }
+        },
+        example: {
+          title: "Real 1-page example (fictional)",
+          sub: "Acme Clinic — Appointment Reminder Assistant (100% fictional data, ~515 words, passes both validate_mvc.py and KDD validate_okf.py).",
+          tabReadable: "Plain view",
+          tabMarkdown: "Markdown OKF / YAML",
+          copyBtn: "Copy Markdown",
+          copiedBtn: "Copied ✓",
+          readableHtml: `
+            <span class="pill pill-amber">CONDITIONALLY_APPROVED · 515 words</span>
+            <h3 style="margin:6px 0 12px;">Acme Clinic — Appointment Reminder Assistant (v1)</h3>
+            <div class="grid-2">
+              <div>
+                <p><strong>Objective (quant):</strong> Reduce no-show rate from <strong>18.4% to ≤ 12.0%</strong> within <strong>8 weeks</strong> via a 24-hour-ahead reminder with one-tap confirm/cancel.</p>
+                <p style="margin-top:10px;"><strong>IN-SCOPE:</strong> Read-only EHR sync, email reminders (plus WhatsApp once approved), one-tap confirm/cancel, daily unconfirmed summary.</p>
+                <p style="margin-top:10px;"><strong>OUT-OF-SCOPE:</strong> SMS, AI chat/triage, automated rescheduling, billing, intake forms, portal redesign.</p>
+              </div>
+              <div>
+                <p><strong>Edge cases resolved:</strong> Bookings under 24 h get no automated message; same-day multi-visit bookings send one consolidated reminder; non-opted-in patients stay manual.</p>
+                <p style="margin-top:10px;"><strong>Frozen zones (no assumptions):</strong> <code>whatsapp-template-approval</code> (disabled until Meta approves) and <code>ehr-webhook-retry</code> (no auto-retries until vendor docs arrive).</p>
+                <p style="margin-top:10px;"><strong>Check:</strong> 24 h test visit sends 1 email with no diagnosis fields; 6 h or opted-out visit sends 0 messages.</p>
+              </div>
+            </div>`,
+          markdown: `---
+type: 'Concept'
+title: 'MVC — Acme Clinic Appointment Reminder Assistant'
+description: 'Minimum Viable Context (Hard Frame v2.0) for the v1 reminder assistant for Acme Clinic.'
+tags: ['mvc', 'discovery', 'hard-frame', 'example']
+mvc_version: '2.0'
+mvc_status: 'CONDITIONALLY_APPROVED'
+owner: 'Clinic Operations Director'
+updated: '2026-12-20'
+gate:
+  outcome_mode: 'quant'
+  prd_ready: 'conditional'
+  frozen_zones: ['whatsapp-template-approval', 'ehr-webhook-retry']
+---
+
+# MVC · Acme Clinic Appointment Reminder Assistant (v1)
+
+> **Hard Frame (≤ 1 page / ≤ 800 words).** Baseline figures live in annex (\`OKF §4\`).
+
+## 0. Validated Decisions
+- \`[2026-12-18 · Clinic Operations Director]\` 24-hour-ahead reminders only.
+- \`[2026-12-19 · Clinic Operations Director]\` Email ships first; WhatsApp waits for template approval.
+- \`[2026-12-20 · Clinic Operations Director]\` SMS excluded due to per-message cost.
+
+## 1. Objective (Outcome)
+- **Current state:** No-show rate 18.4%; reception calls ~60% manually.
+- **Desired state:** 100% of opted-in patients receive an automated 24 h reminder.
+- **Criterion (\`quant\`):** Reduce no-show rate from 18.4% to ≤ 12.0% within 8 weeks.
+
+## 2. Scope
+- **IN-SCOPE:** Read-only EHR feed; email (and WhatsApp post-approval); one-tap confirm/cancel; daily unconfirmed summary.
+- **OUT-OF-SCOPE:** SMS; AI chat/triage; automated rescheduling; billing; intake forms; portal redesign.
+- **Edge cases resolved:**
+  - Bookings under 24 h receive no automated reminder.
+  - Same-day multi-visit bookings send one consolidated message.
+  - Opted-out patients stay manual-call only.
+- **Depth:** \`Production\` (single clinic, ~420 visits/week).
+
+## 3. Constraints & Frozen Zones
+- **Hard Constraints:** No diagnosis or notes in message text; honor opt-out in < 60 s; existing EHR API only.
+- **Frozen zones (\`TO_CONFIRM\`):**
+  - \`whatsapp-template-approval\`: Do not enable WhatsApp until Meta approves.
+  - \`ehr-webhook-retry\`: Do not implement auto-retries until vendor confirms.
+
+## 4. Proof of Done
+- **Positive:** 24 h visit sends 1 email with no diagnosis fields; Confirm updates EHR.
+- **Negative:** 6 h or opted-out visit sends 0 messages. WhatsApp remains disabled.
+
+## 5. Evidence Annexes
+- **External evidence:** [Clinic audit notes (fictional)](../docs/evidence/clinic_audit_notes.md).
+
+## 6. Gatekeeper Verdict
+- **Status:** \`CONDITIONALLY_APPROVED\`
+- **Next step enabled:** \`egm-draft\` / \`specs/\` for the email flow.`
+        },
+        eco: {
+          title: "Where MVC fits in the 4-layer stack",
+          sub: "MVC does not compete with EGM, KDD, or CCDD — it sits upstream and feeds them without duplicating rules.",
+          pipeline: [
+            { layer: "Layer 0 · Business", name: "MVC / CMV v2.0", desc: "Filters ambiguity before starting; ≤ 1-page frame and frozen zones.", link: "#top", label: "You are here", highlight: true },
+            { layer: "Layer 1 · Design", name: "EGM", desc: "Turns MVC into technical design audited cold without chat bias.", link: "https://github.com/google/elephant-goldfish-model", label: "google/elephant-goldfish-model ↗" },
+            { layer: "Layer 2 · Code & QA", name: "KDD", desc: "Stores OKF rules and runs tasks with touch_only, tests_sha256 & CI.", link: "https://github.com/MauricioPerera/KDD", label: "MauricioPerera/KDD ↗" },
+            { layer: "Layer 3 · AI Runtime", name: "CCDD v0.4.0", desc: "Hardens live LLM context payloads (slots, SHA-256, Ed25519, L3).", link: "https://github.com/MauricioPerera/ccdd", label: "MauricioPerera/ccdd ↗" }
+          ],
+          tableHtml: `
+            <thead><tr><th>Your situation</th><th>Recommended stack</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Client discovery, prototype, or internal tool</td><td><strong>MVC v2.0 only</strong></td><td>Minimal friction; avoids building the wrong product.</td></tr>
+              <tr><td>Complex feature with costly architectural decisions</td><td><strong>MVC + EGM</strong></td><td>Business clarity first, cold-audited design second.</td></tr>
+              <tr><td>Repo built with ephemeral AI agents & CI</td><td><strong>MVC + EGM + KDD</strong></td><td>Git knowledge graph, <code>touch_only</code> perimeter, frozen tests.</td></tr>
+              <tr><td>Product shipping live LLM agents</td><td><strong>+ CCDD v0.4.0</strong></td><td>Governs token budgets, policies & injection in production.</td></tr>
+            </tbody>`
+        },
+        faq: {
+          title: "Frequently asked questions",
+          sub: "Common questions from both business stakeholders and engineers.",
+          items: [
+            ["Do I need to know how to code?", "No. The MVC core is written in plain language for any owner or client. Prompts work in any AI chat with no terminal required."],
+            ["How long does it take to write one?", "Usually 15–45 minutes for a scoped feature or v1. It routinely saves days of rework by catching contradictions before coding begins."],
+            ["Why cap the core at 800 words?", "Long documents stop getting read by both humans and LLMs, burying critical rules in noise. Tables and raw research belong in linked annexes."],
+            ["What if one detail is missing and I want to keep moving?", "If it is peripheral, freeze it as TO_CONFIRM with a strict no-assumption rule and use CONDITIONALLY_APPROVED. If it hits the critical path, status stays DENIED."],
+            ["Why isn't reviewing inside the same chat enough?", "After several turns, AI remembers unstated chat context that never made it into the document. The cold Goldfish v2.1 auditor reads with zero history to expose implicit gaps."],
+            ["What happens when scope changes later?", "MVC is a living contract: update the 1-page node (and Section 0 decision log) first, then update specs, contracts, or code."]
+          ]
+        },
+        footerCopy: "MVC / CMV v2.0 · MIT License · © 2026 Mauricio Perera",
+        footerLinks: [
+          ["https://github.com/MauricioPerera/mvc/blob/main/docs/SPEC-v2.0.md", "Spec v2.0"],
+          ["https://github.com/MauricioPerera/mvc/tree/main/prompts", "Prompts"],
+          ["https://github.com/MauricioPerera/mvc/tree/main/templates", "Templates"],
+          ["https://github.com/MauricioPerera/mvc", "Repository"]
+        ]
+      }
+    };
+
+    let state = {
+      lang: "es",
+      aud: "nontech",
+      tab: "readable"
+    };
+
+    function pick(val) {
+      if (val && typeof val === "object" && !Array.isArray(val) && ("nontech" in val || "tech" in val)) {
+        return val[state.aud];
+      }
+      return val;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderInlineCode(text) {
+      return escapeHtml(text).replace(/`([^`]+)`/g, "<code>$1</code>");
+    }
+
+    function updateSimulator() {
+      const t = CONTENT[state.lang].gate;
+      const checked = {};
+      t.checks.forEach((c) => {
+        const el = document.getElementById("sim-" + c.id);
+        checked[c.id] = el ? el.checked : false;
+      });
+      const coreReady = checked.c1 && checked.c2 && checked.c3 && checked.c4;
+      const s = !coreReady ? t.states.denied : (checked.c5 ? t.states.cond : t.states.ok);
+      const box = document.getElementById("sim-result");
+      box.className = "sim-result " + s.cls;
+      const badge = document.getElementById("sim-badge");
+      badge.className = "pill " + s.pill;
+      badge.textContent = s.badge;
+      document.getElementById("sim-verdict").textContent = s.verdict;
+      document.getElementById("sim-desc").textContent = s.desc;
+      document.getElementById("sim-kv").textContent = s.kv;
+    }
+
+    function render() {
+      const c = CONTENT[state.lang];
+      document.documentElement.lang = state.lang;
+      document.title = state.lang === "es"
+        ? "MVC / CMV v2.0 — Contexto Mínimo Viable"
+        : "MVC / CMV v2.0 — Minimum Viable Context";
+
+      document.getElementById("brand-text").textContent = c.brand;
+      document.getElementById("btn-aud-nontech").textContent = c.audLabels.nontech;
+      document.getElementById("btn-aud-tech").textContent = c.audLabels.tech;
+      document.getElementById("btn-aud-nontech").classList.toggle("active", state.aud === "nontech");
+      document.getElementById("btn-aud-tech").classList.toggle("active", state.aud === "tech");
+      document.getElementById("btn-lang-es").classList.toggle("active", state.lang === "es");
+      document.getElementById("btn-lang-en").classList.toggle("active", state.lang === "en");
+
+      document.getElementById("nav-links").innerHTML = c.nav
+        .map(([href, label]) => `<a href="${href}">${escapeHtml(label)}</a>`)
+        .join("");
+
+      document.getElementById("hero-eyebrow").textContent = c.hero.eyebrow;
+      document.getElementById("hero-title").textContent = c.hero.title;
+      document.getElementById("hero-lead").textContent = pick(c.hero.lead);
+      document.getElementById("hero-rule").innerHTML = pick(c.hero.rule);
+      document.getElementById("cta-sim").textContent = c.hero.ctaSim;
+      document.getElementById("cta-example").textContent = c.hero.ctaExample;
+      document.getElementById("cta-repo").textContent = c.hero.ctaRepo;
+      document.getElementById("mode-indicator").textContent = pick(c.hero.modeIndicator);
+
+      document.getElementById("why-title").textContent = c.why.title;
+      document.getElementById("why-sub").textContent = pick(c.why.sub);
+      document.getElementById("why-bad-pill").textContent = c.why.badPill;
+      document.getElementById("why-bad-title").textContent = c.why.badTitle;
+      document.getElementById("why-bad-body").textContent = pick(c.why.badBody);
+      document.getElementById("why-good-pill").textContent = c.why.goodPill;
+      document.getElementById("why-good-title").textContent = c.why.goodTitle;
+      document.getElementById("why-good-body").textContent = pick(c.why.goodBody);
+
+      document.getElementById("scope-title").textContent = c.scope.title;
+      document.getElementById("scope-sub").textContent = c.scope.sub;
+      document.getElementById("does-pill").textContent = c.scope.doesPill;
+      document.getElementById("does-title").textContent = c.scope.doesTitle;
+      document.getElementById("does-list").innerHTML = pick(c.scope.does)
+        .map((item) => `<li><span class="icon-ok">✓</span><span>${renderInlineCode(item)}</span></li>`)
+        .join("");
+      document.getElementById("doesnot-pill").textContent = c.scope.doesnotPill;
+      document.getElementById("doesnot-title").textContent = c.scope.doesnotTitle;
+      document.getElementById("doesnot-list").innerHTML = pick(c.scope.doesnot)
+        .map((item) => `<li><span class="icon-no">✕</span><span>${renderInlineCode(item)}</span></li>`)
+        .join("");
+
+      document.getElementById("pillars-title").textContent = c.pillars.title;
+      document.getElementById("pillars-sub").textContent = c.pillars.sub;
+      document.getElementById("pillars-grid").innerHTML = c.pillars.items
+        .map((p) => `
+          <div class="card">
+            <span class="pillar-num">## ${p.num}.</span>
+            <h3>${escapeHtml(p.title)}</h3>
+            <p>${renderInlineCode(pick(p))}</p>
+            <div class="pillar-meta">${renderInlineCode(pick(p.meta))}</div>
+          </div>`)
+        .join("");
+
+      document.getElementById("gate-title").textContent = c.gate.title;
+      document.getElementById("gate-sub").textContent = c.gate.sub;
+      document.getElementById("gate-cards").innerHTML = c.gate.cards
+        .map((g) => `
+          <div class="card gate-card ${g.cls}">
+            <span class="pill ${g.pill}">${escapeHtml(g.pillTxt)}</span>
+            <div class="gate-code">${escapeHtml(g.code)}</div>
+            <h3>${escapeHtml(g.title)}</h3>
+            <p style="color:var(--ink);">${renderInlineCode(pick(g.body))}</p>
+          </div>`)
+        .join("");
+
+      const prevChecks = {};
+      c.gate.checks.forEach((chk) => {
+        const el = document.getElementById("sim-" + chk.id);
+        if (el) prevChecks[chk.id] = el.checked;
+      });
+      document.getElementById("sim-title").textContent = c.gate.simTitle;
+      document.getElementById("sim-sub").textContent = c.gate.simSub;
+      document.getElementById("sim-checks").innerHTML = c.gate.checks
+        .map((chk) => {
+          const isChecked = chk.id in prevChecks ? prevChecks[chk.id] : (chk.id !== "c5");
+          return `<label class="sim-item"><input type="checkbox" id="sim-${chk.id}" ${isChecked ? "checked" : ""}><span>${escapeHtml(chk.label)}</span></label>`;
+        })
+        .join("");
+      c.gate.checks.forEach((chk) => {
+        document.getElementById("sim-" + chk.id).addEventListener("change", updateSimulator);
+      });
+      updateSimulator();
+
+      document.getElementById("how-title").textContent = c.how.title;
+      document.getElementById("how-sub").textContent = pick(c.how.sub);
+      document.getElementById("steps-list").innerHTML = pick(c.how.steps)
+        .map(([num, title, desc, cmd]) => `
+          <div class="step">
+            <div class="step-index">${escapeHtml(num)}</div>
+            <div>
+              <h3>${escapeHtml(title)}</h3>
+              <p>${renderInlineCode(desc)}</p>
+              ${cmd ? `<pre class="step-cmd"><code>${escapeHtml(cmd)}</code></pre>` : ""}
+            </div>
+          </div>`)
+        .join("");
+
+      document.getElementById("ex-title").textContent = c.example.title;
+      document.getElementById("ex-sub").textContent = c.example.sub;
+      document.getElementById("tab-readable").textContent = c.example.tabReadable;
+      document.getElementById("tab-markdown").textContent = c.example.tabMarkdown;
+      document.getElementById("btn-copy").textContent = c.example.copyBtn;
+      document.getElementById("ex-readable").innerHTML = c.example.readableHtml;
+      document.getElementById("ex-markdown").textContent = c.example.markdown;
+      document.getElementById("tab-readable").classList.toggle("active", state.tab === "readable");
+      document.getElementById("tab-markdown").classList.toggle("active", state.tab === "markdown");
+      document.getElementById("ex-readable").classList.toggle("hidden", state.tab !== "readable");
+      document.getElementById("ex-markdown").classList.toggle("hidden", state.tab !== "markdown");
+
+      document.getElementById("eco-title").textContent = c.eco.title;
+      document.getElementById("eco-sub").textContent = c.eco.sub;
+      document.getElementById("eco-pipeline").innerHTML = c.eco.pipeline
+        .map((p) => `
+          <div class="pipe-card ${p.highlight ? "highlight" : ""}">
+            <div class="pipe-layer">${escapeHtml(p.layer)}</div>
+            <h3>${escapeHtml(p.name)}</h3>
+            <p>${escapeHtml(p.desc)}</p>
+            <a href="${p.link}" ${p.link.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""} style="font-size:0.8rem;font-weight:600;">${escapeHtml(p.label)}</a>
+          </div>`)
+        .join("");
+      document.getElementById("eco-table").innerHTML = c.eco.tableHtml;
+
+      document.getElementById("faq-title").textContent = c.faq.title;
+      document.getElementById("faq-sub").textContent = c.faq.sub;
+      document.getElementById("faq-list").innerHTML = c.faq.items
+        .map(([q, a]) => `<details class="faq"><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`)
+        .join("");
+
+      document.getElementById("footer-copy").textContent = c.footerCopy;
+      document.getElementById("footer-links").innerHTML = c.footerLinks
+        .map(([href, label]) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`)
+        .join("");
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem("mvc_page_lang", state.lang);
+        localStorage.setItem("mvc_page_aud", state.aud);
+      } catch (_) {}
+    }
+
+    function initState() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = params.get("lang");
+      const qAud = params.get("mode");
+      try {
+        const savedLang = localStorage.getItem("mvc_page_lang");
+        const savedAud = localStorage.getItem("mvc_page_aud");
+        if (savedLang === "es" || savedLang === "en") state.lang = savedLang;
+        if (savedAud === "nontech" || savedAud === "tech") state.aud = savedAud;
+      } catch (_) {}
+      if (qLang === "es" || qLang === "en") state.lang = qLang;
+      if (qAud === "nontech" || qAud === "tech") state.aud = qAud;
+    }
+
+    document.getElementById("btn-aud-nontech").addEventListener("click", () => {
+      state.aud = "nontech"; persist(); render();
+    });
+    document.getElementById("btn-aud-tech").addEventListener("click", () => {
+      state.aud = "tech"; persist(); render();
+    });
+    document.getElementById("btn-lang-es").addEventListener("click", () => {
+      state.lang = "es"; persist(); render();
+    });
+    document.getElementById("btn-lang-en").addEventListener("click", () => {
+      state.lang = "en"; persist(); render();
+    });
+    document.getElementById("tab-readable").addEventListener("click", () => {
+      state.tab = "readable"; render();
+    });
+    document.getElementById("tab-markdown").addEventListener("click", () => {
+      state.tab = "markdown"; render();
+    });
+    document.getElementById("btn-copy").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-copy");
+      const text = CONTENT[state.lang].example.markdown;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = CONTENT[state.lang].example.copiedBtn;
+        setTimeout(() => { btn.textContent = CONTENT[state.lang].example.copyBtn; }, 1600);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        btn.textContent = CONTENT[state.lang].example.copiedBtn;
+        setTimeout(() => { btn.textContent = CONTENT[state.lang].example.copyBtn; }, 1600);
+      }
+    });
+
+    initState();
+    render();
+  </script>
+</body>
+</html>
