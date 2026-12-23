@@ -1,0 +1,33 @@
+## 1. Paráfrasis fría
+
+La demo automatiza el cálculo manual del crédito en céntimos mediante una función pura de Python.
+Cuenta una compra por id en los días 1 a 30 y aplica las reglas de cada plan. Sin compras elegibles devuelve 0.
+Devuelve `None` ante un empate contradictorio, si las tasas de socio dan saldos distintos o si beta tiene compras elegibles.
+Quedan fuera la persistencia, la interfaz, las acciones externas y las entradas ajenas al contrato.
+El éxito exige un resultado único por solicitud válida. Los ejemplos verifican 23 céntimos en pro y `None` en base pese al tope.
+
+## 2. Hallazgos clasificados
+
+**BLOQUEANTE CMV**
+
+- Ninguno
+
+**DEFERIBLE A SPEC/PRD**
+
+- Ninguno
+
+## 3. Contradicciones o fugas de alcance
+
+Ninguna.
+
+El frontmatter y el §6 coinciden en la aprobación condicional y en limitar el PRD al núcleo confirmado. Operaciones, decisor del §0, mantiene congelados socio y beta, tal como indican `gate.frozen_zones` y el §3. El §2 incorpora la sustitución expresa del tope de pro y conserva el de base.
+
+El conflicto entre tasas de socio queda acotado por el §3. Se devuelve el total común cuando coincide y `None` cuando difiere. La suspensión de beta solo opera con compras elegibles, por lo que respeta el cero del §2. Así, ambos planes cumplen el resultado único del §1 sin elegir una tasa pendiente.
+
+Los ejemplos del §4 respetan el orden del §2. En pro, 199 al 5 % se trunca a 9 antes de duplicarse y se suman 5 por la otra compra. En base, el empate contradictorio obliga a devolver `None` aunque otra compra alcance el tope.
+
+## 4. Veredicto de autosuficiencia
+
+`AUTOSUFICIENTE`
+
+El núcleo confirmado puede pasar a diseño. Las decisiones comerciales pendientes de socio y beta siguen congeladas y tienen una respuesta definida para cada entrada válida.

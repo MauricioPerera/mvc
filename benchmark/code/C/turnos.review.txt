@@ -1,0 +1,32 @@
+## 1. Paráfrasis fría
+
+La demo automatiza el cálculo manual de minutos facturables mediante la función pura `solve(x)` para normales, guardias, viajes y eventos.
+Cada solicitud válida debe producir un entero exacto o `None` cuando el resultado esté pendiente.
+Quedan fuera la persistencia, la interfaz, las acciones externas y las entradas ajenas al contrato.
+Se comprobará el resultado con los acuerdos y los ejemplos de cruce de medianoche y duración de seis horas.
+
+## 2. Hallazgos clasificados
+
+**BLOQUEANTE CMV**
+
+Ninguno
+
+**DEFERIBLE A SPEC/PRD**
+
+Ninguno
+
+## 3. Contradicciones o fugas de alcance
+
+Ninguna
+
+El estado `APROBADO_CONDICIONAL`, `gate.prd_ready: conditional` y las tres zonas de `gate.frozen_zones` coinciden con §§ 3 y 6. Operaciones, decisor del frontmatter y de § 0, limita la confirmación a las reglas explícitas sin conflicto. El PRD queda limitado al núcleo confirmado.
+
+El objetivo de § 1 admite un resultado único por entrada porque §§ 2 y 3 prescriben `None` para las horas iguales en normal, guardia y evento, las guardias de 360 minutos y todo viaje no festivo. El viaje festivo devuelve 0 incluso con horas iguales. El conflicto entre comités permanece abierto sin exigir una decisión de diseño.
+
+Las sustituciones de § 0 se reflejan en § 2. En § 4, la guardia festiva de 35 minutos se redondea a 40 y se duplica a 80. A los 360 minutos ordinarios, la guardia devuelve `None` y el turno normal conserva 360.
+
+## 4. Veredicto de autosuficiencia
+
+`AUTOSUFICIENTE`
+
+El núcleo confirmado puede pasar a diseño sin inventar reglas de facturación. Las tres zonas congeladas mantienen la respuesta provisional definida hasta que Operaciones decida.

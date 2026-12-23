@@ -1,0 +1,30 @@
+## 1. Paráfrasis fría
+
+La demo automatiza el cálculo manual de portes mediante la función pura `solve(x)` de `portes.py`.
+Devuelve céntimos para centro, costa e isla ordinaria y `None` para frontera e isla urgente.
+Quedan fuera la persistencia, la interfaz, las acciones externas y las entradas ajenas al contrato.
+El éxito exige un resultado único por solicitud válida, verificable con los acuerdos y los límites de peso del §4.
+
+## 2. Hallazgos clasificados
+
+**BLOQUEANTE CMV**
+
+Ninguno
+
+**DEFERIBLE A SPEC/PRD**
+
+Ninguno
+
+## 3. Contradicciones o fugas de alcance
+
+Ninguna
+
+El frontmatter y el §6 coinciden en la aprobación condicional y en limitar el PRD al núcleo confirmado. Operaciones, decisor del §0, conserva las dos decisiones pendientes del §3 que enumera `gate.frozen_zones`. La devolución obligatoria de `None` en ambos casos satisface el resultado único del §1 sin elegir una tarifa.
+
+El §2 respeta las sustituciones del §0 y los límites del §3. En el §4, costa alcanza exactamente 7000 netos. A 10000 g solo se cobran 450 de urgencia. A 10001 g se cobran 300 + 10 × 75 + 125 + 450 = 1625. A 20001 g el precio sustitutivo de 2500 excluye cualquier recargo.
+
+## 4. Veredicto de autosuficiencia
+
+`AUTOSUFICIENTE`
+
+El núcleo puede pasar a PRD con las dos zonas congeladas y sus resultados ya definidos.
