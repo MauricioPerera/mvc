@@ -1,0 +1,4 @@
+1. Para la misma sala y turno gana la primera solicitud registrada. La otra se rechaza sin cola. Se reserva desde dos horas hasta catorce días antes, ambos límites incluidos.
+2. Piloto en una sede. Reserva, confirmación, cancelación y aviso. Sin pagos ni cambios de fecha.
+3. Un recordatorio seis horas antes del turno confirmado. Si falla el correo se avisa a recepción, sin reintento automático.
+4. Solo socios activos pueden reservar. Recepción solo consulta. Para aceptar el piloto, con dos socios compitiendo por el mismo turno debe quedar una sola reserva provisional.

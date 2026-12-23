@@ -1,0 +1,4 @@
+¿Qué horarios y duraciones admite cada sala y qué margen debe quedar entre reservas consecutivas?
+¿Cómo se confirma una reserva provisional y cuándo se libera el turno si el socio no la confirma?
+¿Por qué canal y con cuánta anticipación debe enviarse el recordatorio?
+¿Qué reglas rigen las cancelaciones y qué debe pasar con los avisos pendientes al cancelar?

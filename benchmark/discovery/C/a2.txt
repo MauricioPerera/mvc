@@ -1,0 +1,4 @@
+1. Turnos fijos de 90 minutos, martes a sábado a las 10, 12 y 16, hora de Montevideo.
+2. La reserva provisional bloquea la sala durante diez minutos. Si el socio no confirma en ese plazo se libera.
+3. Solo correo al socio titular. WhatsApp queda pendiente de autorización, sin envíos. Un recordatorio seis horas antes del turno confirmado.
+4. El socio puede cancelar hasta cuatro horas antes inclusive. Después solo gerencia. Un recordatorio seis horas antes del turno confirmado.

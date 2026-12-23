@@ -1,0 +1,4 @@
+¿Quiénes podrán reservar y gestionar la agenda, cómo se identificarán y qué podrá hacer cada uno?
+¿Qué salas ofrecen y qué reglas de horarios, duración, anticipación y separación entre reservas determinan la disponibilidad?
+¿Cómo pasa una solicitud a reserva confirmada y qué debe ocurrir si dos personas intentan reservar la misma sala al mismo tiempo?
+¿Qué avisos necesitan enviar, a quién, por qué medio y con cuánta anticipación?

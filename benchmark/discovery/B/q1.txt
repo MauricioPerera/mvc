@@ -1,0 +1,4 @@
+¿Cómo gestionan hoy las reservas y qué problema concreto con la agenda o las ausencias quieren resolver primero?
+¿Quién podrá reservar y qué pasos debería completar por internet sin ayuda del personal para que consideres que es fácil?
+¿Qué agenda determina la disponibilidad y qué debe ocurrir si dos personas intentan reservar la misma sala al mismo tiempo?
+¿Quién decide el alcance de esta primera entrega, con qué fecha registramos sus decisiones y se usará con clientes reales o en una prueba?

@@ -1,0 +1,4 @@
+¿Cómo se comprueba que el socio está activo y qué acción debe realizar para confirmar su reserva provisional?
+¿Con qué anticipación se permite reservar y cuántas reservas puede tener cada socio a la vez?
+¿Quién puede cancelar una reserva y hasta qué momento puede hacerlo?
+¿Qué ocurre con el recordatorio si se confirma faltando menos de seis horas o si la reserva se cancela antes del envío?

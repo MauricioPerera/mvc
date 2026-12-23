@@ -1,0 +1,36 @@
+## 1. Paráfrasis fría
+
+El estudio pierde el 18 % de las horas por ausencias y quiere reducirlo al 9 % o menos en las ocho semanas desde el lanzamiento.
+Los socios activos podrán reservar en línea una sala completa de 90 minutos por turno, confirmar en diez minutos y recibir un correo seis horas antes.
+Recepción solo consulta. Quedan fuera las reservas parciales, las altas por recepción, los turnos fuera de la grilla y los envíos por WhatsApp.
+Se probarán el correo al titular, la competencia por un turno, la independencia de las salas, el vencimiento y el bloqueo sin Atlas. Falta definir el cálculo del porcentaje.
+
+## 2. Hallazgos clasificados
+
+**BLOQUEANTE CMV**
+
+- `piloto`. Gerencia aún debe decidir si habrá reservas reales o una demostración controlada, concretar las exclusiones pendientes y definir qué experiencia considera fácil. Se desconoce cómo se evaluaría la reducción de ausencias en una demostración.
+- `confirmacion`. Se conoce la duración del bloqueo, pero falta acordar qué acción del socio convierte la provisional en una reserva confirmada y qué condiciones se exigen.
+- `avisos`. Falta decidir qué ocurre con los avisos al cancelar y qué recibe el titular si confirma cuando ya pasó la hora prevista para el recordatorio.
+- `medicion`. Sin denominador ni regla para las cancelaciones, dos cálculos distintos podrían producir veredictos opuestos sobre el umbral del 9 %.
+
+**DEFERIBLE A SPEC/PRD**
+
+- Mecanismo técnico para garantizar una única provisional por sala y turno, liberar el bloqueo y detectar la desconexión de Atlas.
+- Programación del correo, reintentos y prevención de duplicados una vez acordadas las reglas de envío.
+- Pruebas de los permisos de cancelación en el límite exacto de cuatro horas y por debajo de él. La regla de negocio ya figura en §2.
+
+## 3. Contradicciones o fugas de alcance
+
+El frontmatter y §6 coinciden en `DENEGADO`, `prd_ready: 'false'` y las cinco zonas de §3. El decisor coincide con gerencia en §0. Los acuerdos de ambas rondas son compatibles con la meta cuantitativa de §1 y las reglas confirmadas de §2. WhatsApp queda excluido en §2 y congelado en §3. Su inclusión en §6 no exige habilitarlo para el piloto.
+
+La regla de §2 para cada turno confirmado promete un correo seis horas antes incluso si se confirma más tarde. §3 deja ese caso abierto. La prueba de §4 solo cubre una confirmación con antelación suficiente. Tampoco demuestra la meta de §1, cuya medición sigue congelada. La posible demostración de §2 deja pendiente qué lanzamiento inicia las ocho semanas de observación.
+
+## 4. Veredicto de autosuficiencia
+
+**REQUIERE_AJUSTES**
+
+1. Fijar la modalidad del piloto, sus exclusiones restantes, el criterio de facilidad y el hito que inicia la evaluación de ausencias.
+2. Precisar la acción y los requisitos de confirmación del socio.
+3. Acordar la regla de avisos ante cancelaciones y confirmaciones con menos de seis horas de antelación, y ajustar la promesa general de §2.
+4. Definir el denominador de horas y cómo se contabilizan las cancelaciones para verificar la meta del 9 %.

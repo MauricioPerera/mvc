@@ -1,0 +1,4 @@
+¿Puede un socio reservar ambas salas para el mismo turno y puede confirmar si durante el bloqueo se cruza el límite de dos horas?
+¿Qué pasa con el turno al cancelar y cómo se gestiona un cambio de reserva?
+¿Qué debe ocurrir con el recordatorio si se cancela antes del envío o si falla la entrega del correo?
+¿Qué información de las reservas puede consultar cada perfil y qué criterio usarán para comprobar que reservar resulta fácil?

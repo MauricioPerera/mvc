@@ -1,0 +1,4 @@
+¿Quién tiene la última palabra sobre esta versión, qué decisiones ya tomó y en qué fecha?
+¿Cómo gestionan hoy las reservas y los avisos, qué agenda manda y qué problema concreto quieren resolver primero?
+¿Qué ejemplo de reserva sin ayuda considerarían fácil, qué experiencia descartarían y cómo comprobarían que la mejora funciona?
+¿Para qué clientes y salas se lanzará la primera versión, será una prueba o funcionará con reservas reales y qué quedará fuera?

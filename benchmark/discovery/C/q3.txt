@@ -1,0 +1,4 @@
+¿El piloto aceptará reservas reales en producción o será una demostración, y qué funciones se excluyen expresamente de esta versión?
+¿Qué acción del socio confirma la reserva provisional y qué condiciones debe cumplir para que se acepte?
+¿Qué pasa con el recordatorio si se cancela antes del envío o si se confirma a menos de seis horas del turno?
+¿Sobre qué total de horas calculan el porcentaje de ausencias y cómo cuentan las cancelaciones en ese cálculo?

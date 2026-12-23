@@ -1,0 +1,4 @@
+1. La reserva provisional bloquea la sala durante diez minutos. Si el socio no confirma en ese plazo se libera.
+2. Se reserva desde dos horas hasta catorce días antes, ambos límites incluidos. Máximo dos reservas futuras por socio, incluidas las provisionales.
+3. El socio puede cancelar hasta cuatro horas antes inclusive. Después solo gerencia.
+4. Si al confirmar faltan menos de seis horas no se envía recordatorio. Un recordatorio seis horas antes del turno confirmado.

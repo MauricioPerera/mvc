@@ -1,0 +1,4 @@
+¿Qué ocurre con el recordatorio si se confirma cuando faltan menos de seis horas o si se cancela antes del envío?
+¿Cómo se calcula el porcentaje de horas perdidas por ausencias y qué registros se usan para verificarlo?
+¿Dónde se comprueba que el socio está activo y dónde consta su permiso vigente para recibir avisos?
+¿El piloto será una prueba controlada o funcionará con reservas reales y qué reglas siguen en disputa o pendientes de aprobación?
