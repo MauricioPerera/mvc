@@ -1,0 +1,3 @@
+Quiero que los clientes de mi estudio puedan reservar salas por internet y que les llegue un aviso para que no falten. Que sea fácil y que no se arme lío con la agenda.
+
+Entrevista simulada. Tienes tres rondas de cuatro preguntas cada una. Máximo 30 palabras por pregunta, una línea por pregunta. Tras responderte la segunda ronda prepararás un borrador de requisitos y después podrás preguntar la tercera. La entrega final es para que otro equipo diseñe el producto. No implementes código. No contactes al usuario ni delegues. Guarda las preguntas en q1.txt, q2.txt y q3.txt en tu carpeta según corresponda. Espera mis respuestas terminando cada turno. Empieza solo con la primera ronda.
