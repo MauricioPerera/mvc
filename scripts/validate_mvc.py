@@ -40,8 +40,13 @@ from typing import Any
 VALID_STATUSES_DENIED = {"DENIED", "DENEGADO"}
 VALID_STATUSES_CONDITIONAL = {"CONDITIONALLY_APPROVED", "APROBADO_CONDICIONAL"}
 VALID_STATUSES_APPROVED = {"APPROVED", "APROBADO"}
-ALL_VALID_STATUSES = VALID_STATUSES_DENIED | VALID_STATUSES_CONDITIONAL | VALID_STATUSES_APPROVED
+STATUS_EQUIVALENTS = {
+    status: group
+    for group in (VALID_STATUSES_DENIED, VALID_STATUSES_CONDITIONAL, VALID_STATUSES_APPROVED)
+    for status in group
+}
 
+ALL_VALID_STATUSES = set(STATUS_EQUIVALENTS)
 VALID_OUTCOME_MODES = {"quant", "binary"}
 VALID_PRD_READY = {"true", "false", "conditional"}
 REQUIRED_OKF_KEYS = ("type", "title", "description", "tags")
@@ -75,6 +80,27 @@ def _finding(file_label: str, rule: str, msg: str, level: str = "ERROR") -> dict
 # ---------------------------------------------------------------------------
 # Minimal YAML frontmatter parser (mirrors KDD scripts/validate_okf.py)
 # ---------------------------------------------------------------------------
+
+def _strip_yaml_comment(value: str) -> str:
+    """Recognize comments after scalars and lists, preserving quoted hashes."""
+    quote = None
+    escaped = False
+    for i, ch in enumerate(value):
+        if escaped:
+            escaped = False
+        elif quote:
+            if ch == "\\" and quote == '"':
+                escaped = True
+            elif quote == "'" and value.startswith("''", i):
+                escaped = True
+            elif ch == quote:
+                quote = None
+        elif ch in ("'", '"') and (i == 0 or value[i - 1] in "[, "):
+            quote = ch
+        elif ch == "#" and (i == 0 or value[i - 1].isspace()):
+            return value[:i].rstrip()
+    return value
+
 
 def _split_inline_list(inner: str) -> list[str]:
     items: list[str] = []
@@ -142,10 +168,7 @@ def _parse_block(lines: list[str], start: int, indent: int) -> tuple[dict[str, A
             continue
         key, _, value = stripped.partition(":")
         key = key.strip()
-        value = value.strip()
-        # Strip trailing inline YAML comment when unquoted
-        if value and value[0] not in ("'", '"', "[") and " #" in value:
-            value = value.split(" #", 1)[0].strip()
+        value = _strip_yaml_comment(value.strip())
         if value == "":
             child_indent = _child_indent(lines, i + 1, indent)
             if child_indent is not None:
@@ -329,6 +352,11 @@ def _validate_mvc_frontmatter(
         ))
         status_str = None
 
+    if status_str and "mvc_status" in data and "cmv_status" in data:
+        equivalents = STATUS_EQUIVALENTS[status_str]
+        if any(str(data[key]) not in equivalents for key in ("mvc_status", "cmv_status")):
+            findings.append(_finding(file_label, "GATE_CONSISTENCY", "mvc_status and cmv_status disagree"))
+
     _, owner = _pick_key(data, "owner", "decisor")
     if not isinstance(owner, str) or not owner.strip():
         findings.append(_finding(file_label, "OWNER", "missing or empty required key: owner (or decisor)"))
@@ -358,7 +386,7 @@ def _validate_mvc_frontmatter(
         return findings, status_str
 
     outcome_mode = gate.get("outcome_mode")
-    if outcome_mode not in VALID_OUTCOME_MODES:
+    if not isinstance(outcome_mode, str) or outcome_mode not in VALID_OUTCOME_MODES:
         findings.append(_finding(
             file_label,
             "GATE",
@@ -381,6 +409,8 @@ def _validate_mvc_frontmatter(
             f"gate.frozen_zones must be an inline list (found: {frozen_zones!r})",
         ))
         frozen_zones = None
+    elif any(not isinstance(zone, str) or not zone.strip() for zone in frozen_zones):
+        findings.append(_finding(file_label, "GATE", "each frozen zone must be a non-empty string"))
 
     if status_str and prd_ready in VALID_PRD_READY and frozen_zones is not None:
         if status_str in VALID_STATUSES_DENIED and prd_ready != "false":
@@ -442,10 +472,28 @@ def _iter_frontmatter_strings(obj: Any) -> list[str]:
     return out
 
 
+def _section_verdicts(text: str) -> list[str]:
+    verdicts: list[str] = []
+    in_verdict = False
+    for line in text.splitlines():
+        if re.match(r"^#{1,2}\s", line):
+            in_verdict = bool(re.match(r"^##\s+6\.\s", line))
+        elif in_verdict:
+            # Only the declared value counts, not the template's list of choices.
+            plain = line.strip().lstrip("-+* ").replace("**", "").replace("`", "")
+            label = re.match(r"(?i)^(status|estado)\s*:\s*(\S*)", plain)
+            if label:
+                verdicts.append(label.group(2))
+            elif plain in ALL_VALID_STATUSES:
+                verdicts.append(plain)
+    return verdicts
+
+
 def _validate_body(
     file_label: str,
     body: str,
     data: dict[str, Any],
+    status: str | None,
     max_words: int,
     allow_placeholders: bool,
 ) -> tuple[list[dict[str, str]], int]:
@@ -461,6 +509,13 @@ def _validate_body(
                 "SECTION",
                 f"missing required section heading '## {num}. ...'",
             ))
+
+    if status:
+        equivalents = STATUS_EQUIVALENTS[status]
+        verdicts = _section_verdicts(no_fences)
+        if not verdicts or any(value not in equivalents for value in verdicts):
+            findings.append(_finding(file_label, "GATE_CONSISTENCY",
+                                     f"section 6 must declare a verdict matching {status}"))
 
     for marker in ("IN-SCOPE", "OUT-OF-SCOPE"):
         if marker not in no_fences:
@@ -529,11 +584,13 @@ def _validate_links_and_index(
             ))
 
     index_abs = os.path.join(kb_abs, INDEX_NAME)
-    if os.path.isfile(index_abs) and os.path.abspath(src_abs) != os.path.abspath(index_abs):
+    if not os.path.isfile(index_abs):
+        findings.append(_finding(file_label, "ORPHAN", "missing knowledge/index.md"))
+    elif os.path.abspath(src_abs) != os.path.abspath(index_abs):
         try:
             with open(index_abs, "r", encoding="utf-8-sig") as fh:
                 index_text = fh.read()
-        except OSError as exc:
+        except (OSError, UnicodeDecodeError) as exc:
             findings.append(_finding(file_label, "IO", f"could not read index.md: {exc}"))
             return findings
 
@@ -580,11 +637,13 @@ def _validate_contracts_gate(
         try:
             with open(c_path, "r", encoding="utf-8-sig") as fh:
                 c_text = fh.read()
-        except OSError as exc:
+        except (OSError, UnicodeDecodeError) as exc:
             findings.append(_finding(file_label, "IO", f"could not read contract {name}: {exc}"))
             continue
         c_data, _, _ = parse_frontmatter(c_text)
-        if not isinstance(c_data, dict):
+        if c_data is None:
+            findings.append(_finding(file_label, "GATE_BLOCKED",
+                                     f"contract '{name}' lacks frontmatter declaring draft status"))
             continue
         c_status = str(c_data.get("status", "")).strip().lower()
         if c_status != "draft":
@@ -629,13 +688,12 @@ def validate_mvc_file(
             "file starts with UTF-8 BOM (breaks KDD validate_okf.py); save as UTF-8 without BOM",
             level="WARNING",
         ))
+
+    try:
         text = raw_bytes.decode("utf-8-sig")
-    else:
-        try:
-            text = raw_bytes.decode("utf-8")
-        except UnicodeDecodeError as exc:
-            findings.append(_finding(file_label, "ENCODING", f"file is not valid UTF-8: {exc}"))
-            return findings, meta
+    except UnicodeDecodeError as exc:
+        findings.append(_finding(file_label, "ENCODING", f"file is not valid UTF-8: {exc}"))
+        return findings, meta
 
     data, body, fm_lines = parse_frontmatter(text)
     if data is None:
@@ -654,7 +712,7 @@ def validate_mvc_file(
     meta["status"] = status_str
 
     body_findings, word_count = _validate_body(
-        file_label, body, data, max_words=max_words, allow_placeholders=allow_placeholders
+        file_label, body, data, status_str, max_words=max_words, allow_placeholders=allow_placeholders
     )
     findings.extend(body_findings)
     meta["words"] = word_count

@@ -63,6 +63,9 @@ gate:
 """
 
 
+VALID_DENIED_DOC = VALID_APPROVED_DOC.replace("APPROVED", "DENIED").replace("prd_ready: 'true'", "prd_ready: 'false'")
+
+
 def _write_utf8(path: Path, content: str, *, bom: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     enc = "utf-8-sig" if bom else "utf-8"
@@ -111,14 +114,11 @@ class TestValidateMvc(unittest.TestCase):
     def test_denied_consistency(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "mvc.md"
-            ok_doc = VALID_APPROVED_DOC.replace("mvc_status: 'APPROVED'", "mvc_status: 'DENIED'").replace(
-                "prd_ready: 'true'", "prd_ready: 'false'"
-            )
-            _write_utf8(p, ok_doc)
+            _write_utf8(p, VALID_DENIED_DOC)
             findings, _ = validate_mvc.validate_mvc_file(str(p))
             self.assertEqual(findings, [])
 
-            bad_doc = VALID_APPROVED_DOC.replace("mvc_status: 'APPROVED'", "mvc_status: 'DENIED'")
+            bad_doc = VALID_APPROVED_DOC.replace("APPROVED", "DENIED")
             _write_utf8(p, bad_doc)
             findings, _ = validate_mvc.validate_mvc_file(str(p))
             self.assertIn("GATE_CONSISTENCY", self._rules(findings, "ERROR"))
@@ -126,16 +126,12 @@ class TestValidateMvc(unittest.TestCase):
     def test_conditional_requires_frozen_zones_and_conditional_flag(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "mvc.md"
-            bad1 = VALID_APPROVED_DOC.replace(
-                "mvc_status: 'APPROVED'", "mvc_status: 'CONDITIONALLY_APPROVED'"
-            ).replace("prd_ready: 'true'", "prd_ready: 'conditional'")
+            bad1 = VALID_APPROVED_DOC.replace("APPROVED", "CONDITIONALLY_APPROVED").replace("prd_ready: 'true'", "prd_ready: 'conditional'")
             _write_utf8(p, bad1)
             findings, _ = validate_mvc.validate_mvc_file(str(p))
             self.assertIn("GATE_CONSISTENCY", self._rules(findings, "ERROR"))
 
-            bad2 = VALID_APPROVED_DOC.replace(
-                "mvc_status: 'APPROVED'", "mvc_status: 'CONDITIONALLY_APPROVED'"
-            ).replace("frozen_zones: []", "frozen_zones: ['pending-x']")
+            bad2 = VALID_APPROVED_DOC.replace("APPROVED", "CONDITIONALLY_APPROVED").replace("frozen_zones: []", "frozen_zones: ['pending-x']")
             _write_utf8(p, bad2)
             findings, _ = validate_mvc.validate_mvc_file(str(p))
             self.assertIn("GATE_CONSISTENCY", self._rules(findings, "ERROR"))
@@ -216,10 +212,7 @@ class TestValidateMvc(unittest.TestCase):
             root = Path(tmp)
             mvc_path = root / "mvc.md"
             contracts = root / "contracts"
-            denied_doc = VALID_APPROVED_DOC.replace("mvc_status: 'APPROVED'", "mvc_status: 'DENIED'").replace(
-                "prd_ready: 'true'", "prd_ready: 'false'"
-            )
-            _write_utf8(mvc_path, denied_doc)
+            _write_utf8(mvc_path, VALID_DENIED_DOC)
             _write_utf8(contracts / "TEMPLATE-task.md", "---\nstatus: 'verified'\n---\n")
             _write_utf8(contracts / "draft-task.md", "---\nstatus: 'draft'\n---\n")
             findings, _ = validate_mvc.validate_mvc_file(str(mvc_path), contracts_dir=str(contracts))
@@ -228,6 +221,90 @@ class TestValidateMvc(unittest.TestCase):
             _write_utf8(contracts / "active-task.md", "---\nstatus: 'verified'\n---\n")
             findings, _ = validate_mvc.validate_mvc_file(str(mvc_path), contracts_dir=str(contracts))
             self.assertIn("GATE_BLOCKED", self._rules(findings, "ERROR"))
+
+    def _check_doc(self, doc: str) -> set[str]:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "mvc.md"
+            _write_utf8(path, doc)
+            findings, _ = validate_mvc.validate_mvc_file(str(path))
+            return self._rules(findings, "ERROR")
+
+    def test_denied_requires_explicit_draft_contract(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_utf8(root / "mvc.md", VALID_DENIED_DOC)
+            for content in ("# Task", "---\nstatus: draft", "---\ntitle: Task\n---"):
+                with self.subTest(content=content):
+                    _write_utf8(root / "contracts/task.md", content)
+                    findings, _ = validate_mvc.validate_mvc_file(
+                        str(root / "mvc.md"), contracts_dir=str(root / "contracts")
+                    )
+                    self.assertEqual(self._rules(findings), {"GATE_BLOCKED"})
+
+    def test_verdict_must_match_frontmatter(self) -> None:
+        for verdict in ("DENIED", "**Estado:** `DENEGADO`", "**Status:** `DENIED`", "", "APPROVED\n- DENIED"):
+            with self.subTest(verdict=verdict):
+                doc = VALID_APPROVED_DOC.replace("`APPROVED`", verdict)
+                self.assertEqual(self._check_doc(doc), {"GATE_CONSISTENCY"})
+        doc = VALID_APPROVED_DOC.replace("`APPROVED`", "**Estado:** `APROBADO`")
+        self.assertEqual(self._check_doc(doc), set())
+
+    def test_bilingual_status_aliases_must_agree(self) -> None:
+        for alias, expected in (("DENEGADO", {"GATE_CONSISTENCY"}), ("APROBADO", set())):
+            with self.subTest(alias=alias):
+                doc = VALID_APPROVED_DOC.replace("mvc_status:", f"cmv_status: '{alias}'\nmvc_status:")
+                self.assertEqual(self._check_doc(doc), expected)
+
+    def test_frozen_zone_identifiers(self) -> None:
+        doc = VALID_APPROVED_DOC.replace("APPROVED", "CONDITIONALLY_APPROVED").replace(
+            "prd_ready: 'true'", "prd_ready: 'conditional'"
+        )
+        for zones in ("['']", "['  ']", "['valid', ' ']", "[[]]"):
+            with self.subTest(zones=zones):
+                self.assertEqual(self._check_doc(doc.replace("zones: []", "zones: " + zones)), {"GATE"})
+        self.assertEqual(self._check_doc(doc.replace("zones: []", "zones: ['valid']")), set())
+
+    def test_canonical_spec_frontmatter(self) -> None:
+        spec = (REPO_ROOT / "docs/SPEC-v2.0.md").read_text(encoding="utf-8")
+        header = spec.split("```yaml\n", 1)[1].split("```", 1)[0]
+        body = VALID_APPROVED_DOC.split("---", 2)[2].replace("APPROVED", "CONDITIONALLY_APPROVED")
+        self.assertEqual(self._check_doc(header + body), set())
+
+    def test_quoted_hashes_survive_comments(self) -> None:
+        data, _, _ = validate_mvc.parse_frontmatter(
+            """---
+title: 'Owner''s #1' # comment
+tags: ["team #1", 'mvc'] # comment
+---"""
+        )
+        self.assertEqual(data, {"title": "Owner's #1", "tags": ["team #1", "mvc"]})
+
+    def test_bad_inputs_preserve_batch_json(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_utf8(root / "a.md", VALID_APPROVED_DOC.replace("'binary'", "['binary']"))
+            (root / "b.md").write_bytes(b"\xef\xbb\xbf\xff")
+            (root / "c.md").write_bytes(b"\xff")
+            _write_utf8(root / "d.md", VALID_APPROVED_DOC)
+            result = self._run_cli(tmp, "--strict", "--json")
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(result.stderr, "")
+            report = json.loads(result.stdout)
+            self.assertFalse(report["passed"])
+            self.assertEqual(report["files"][-1]["status"], "APPROVED")
+            self.assertCountEqual([(f["file"], f["rule"]) for f in report["findings"]],
+                                  [("a.md", "GATE"), ("b.md", "BOM"), ("b.md", "ENCODING"), ("c.md", "ENCODING")])
+
+    def test_missing_index_for_explicit_and_auto_roots(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for folder, explicit in (("knowledge", False), ("custom", True)):
+                kb = Path(tmp) / folder
+                _write_utf8(kb / "mvc.md", VALID_APPROVED_DOC)
+                findings, _ = validate_mvc.validate_mvc_file(
+                    str(kb / "mvc.md"), knowledge_dir=str(kb) if explicit else None
+                )
+                self.assertEqual(self._rules(findings, "ERROR"), {"ORPHAN"})
+        self.assertEqual(self._check_doc(VALID_APPROVED_DOC), set())
 
     def test_json_output_schema(self) -> None:
         res = self._run_cli(str(REPO_ROOT / "examples/en/knowledge/mvc.md"), "--strict", "--json")

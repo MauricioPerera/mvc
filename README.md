@@ -105,6 +105,18 @@ mvc/
 | `--contracts-dir DIR` | none | Blocks non-draft KDD contracts when MVC status is `DENIED`/`DENEGADO`. |
 | `--json` | off | Emits JSON report (`files`, `summary`, `findings`, `passed`). |
 
+The validator accepts a standalone status in section 6 or a line starting with
+`Status:` or `Estado:`, as shown in the templates. The verdict and both status
+keys, if present, must agree. English and Spanish equivalents are accepted.
+Each frozen zone requires a nonblank string identifier.
+
+When a knowledge root is detected or specified, it must contain `index.md`.
+For a denied node, `--contracts-dir` checks Markdown files directly in that
+directory except `TEMPLATE-*`. Each must explicitly declare `status: draft`
+in frontmatter. Exit code 0 indicates document validity. Check the actual
+status and owner approval separately before proceeding to delivery.
+
+
 ### Development & Verification
 
 ```bash
