@@ -1,0 +1,5 @@
+¿Qué unidad se cierra al completar una entrega y cómo se relaciona con el expediente, los paquetes y las visitas?
+¿Qué debe comprobar y registrar el repartidor para dar una entrega por realizada?
+¿Qué resultado debe registrar el repartidor si nadie recibe el paquete y cómo queda el expediente?
+¿Qué puede hacer el repartidor con una entrega dudosa mientras Operaciones decide?
+¿Quién puede consultar el resultado final en el registro de operaciones y qué información debe ver sin recurrir a la planilla?

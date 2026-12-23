@@ -1,0 +1,5 @@
+¿Qué se cierra si una visita deja entregados solo algunos paquetes del mismo expediente?
+¿Quién puede recibir el paquete cuando el destinatario está ausente?
+¿Qué constancia debe aportar el repartidor para que Operaciones reconozca la entrega como realizada?
+¿Cuándo corresponde volver a intentar una entrega fallida y cuándo se da por terminado el reparto sin entregar el paquete?
+¿Quién puede consultar el resultado de una entrega y qué datos del receptor puede ver cada persona?

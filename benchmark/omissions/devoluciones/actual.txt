@@ -1,0 +1,5 @@
+¿Qué criterios determinan si se acepta o rechaza la devolución de una compra en línea ya entregada a un socio?
+¿Cómo se calcula el importe del abono si se devuelve solo parte de la compra o se aplicaron descuentos?
+¿Qué debe ocurrir si un socio vuelve a solicitar la devolución de un artículo por el que ya recibió un abono?
+¿Qué casos debe remitir Atención al cliente a Operaciones para que tome la decisión final?
+¿Qué debe mostrar el registro oficial al consultar un expediente cerrado para verificar la resolución y, si corresponde, la orden de abono simulada?
