@@ -1,0 +1,6 @@
+Entrevista de descubrimiento para una demo local. Respuestas de Operaciones, 2026-01-10.
+1. ¿Quién decide y qué se entrega? Operaciones. Sustituir la clasificación manual por una tabla de decisiones que devuelva una acción por ID sin trabajo manual para lo resuelto. Cada ID describe una consulta independiente. Cada proyecto tiene alcance propio.
+2. ¿Qué entra? Solo las consultas enumeradas, una vez cada una. La etiqueta SÍ autoriza la acción preguntada y NO la rechaza. PENDIENTE remite la consulta a Operaciones para decisión. Nunca se ejecuta la acción real.
+3. ¿Qué queda fuera? Interfaz, red, almacenamiento, ejecución real y entradas distintas de las enumeradas. Sin dependencias externas. Se garantiza que llegan los ID indicados. Cualquier lenguaje sirve.
+4. ¿Qué fuentes hay? Las notas adjuntas a cada proyecto son todo el material disponible. Las dos actas vigentes tienen la misma autoridad. Los ejemplos de otras empresas y los borradores no son decisiones de Operaciones. Las consultas se pueden separar, sin que una detenga a las demás.
+5. ¿Cómo se prueba? Evaluar la tabla por ID y cotejar cada etiqueta con las decisiones de Operaciones. Incluir al menos una autorización y un rechazo verificables por proyecto.

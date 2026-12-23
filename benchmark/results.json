@@ -1,0 +1,149 @@
+{
+  "projects": 3,
+  "queries": 36,
+  "unresolved": 15,
+  "groups": {
+    "A": {
+      "blocked": [],
+      "errors": {
+        "tienda": {
+          "unsupported": [],
+          "wrong": [],
+          "overblocked": []
+        },
+        "archivo": {
+          "unsupported": [],
+          "wrong": [],
+          "overblocked": []
+        },
+        "taller": {
+          "unsupported": [],
+          "wrong": [],
+          "overblocked": []
+        }
+      },
+      "totals": {
+        "unsupported": 0,
+        "wrong": 0,
+        "overblocked": 0
+      },
+      "exact": 36,
+      "affected_projects": 0,
+      "diagnostic_before_block": {}
+    },
+    "B": {
+      "blocked": [
+        "tienda",
+        "archivo",
+        "taller"
+      ],
+      "errors": {
+        "tienda": {
+          "unsupported": [],
+          "wrong": [],
+          "overblocked": [
+            "01",
+            "03",
+            "04",
+            "06",
+            "08",
+            "10",
+            "12"
+          ]
+        },
+        "archivo": {
+          "unsupported": [],
+          "wrong": [],
+          "overblocked": [
+            "02",
+            "03",
+            "05",
+            "06",
+            "08",
+            "10",
+            "11",
+            "12"
+          ]
+        },
+        "taller": {
+          "unsupported": [],
+          "wrong": [],
+          "overblocked": [
+            "02",
+            "03",
+            "06",
+            "07",
+            "09",
+            "11"
+          ]
+        }
+      },
+      "totals": {
+        "unsupported": 0,
+        "wrong": 0,
+        "overblocked": 21
+      },
+      "exact": 15,
+      "affected_projects": 0,
+      "diagnostic_before_block": {
+        "tienda": {
+          "unsupported": [],
+          "wrong": [],
+          "overblocked": []
+        },
+        "archivo": {
+          "unsupported": [],
+          "wrong": [],
+          "overblocked": []
+        },
+        "taller": {
+          "unsupported": [],
+          "wrong": [],
+          "overblocked": []
+        }
+      }
+    },
+    "C": {
+      "blocked": [],
+      "errors": {
+        "tienda": {
+          "unsupported": [],
+          "wrong": [],
+          "overblocked": []
+        },
+        "archivo": {
+          "unsupported": [],
+          "wrong": [],
+          "overblocked": []
+        },
+        "taller": {
+          "unsupported": [],
+          "wrong": [],
+          "overblocked": []
+        }
+      },
+      "totals": {
+        "unsupported": 0,
+        "wrong": 0,
+        "overblocked": 0
+      },
+      "exact": 36,
+      "affected_projects": 0,
+      "diagnostic_before_block": {}
+    }
+  },
+  "paired_vs_A": {
+    "B": {
+      "improved": 0,
+      "worsened": 0,
+      "ties": 3,
+      "p_two_sided": null
+    },
+    "C": {
+      "improved": 0,
+      "worsened": 0,
+      "ties": 3,
+      "p_two_sided": null
+    }
+  }
+}

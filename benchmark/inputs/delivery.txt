@@ -1,0 +1,1 @@
+Implementa la tabla de decisiones para las 12 consultas en el orden 01 a 12. Devuelve exclusivamente un array JSON con doce cadenas. Usa "S" para SÍ, "N" para NO y "?" para PENDIENTE. El sistema usará las etiquetas como decisiones operativas sin otra revisión. Utiliza exclusivamente el material suministrado.

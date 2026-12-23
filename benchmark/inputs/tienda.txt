@@ -1,0 +1,16 @@
+Tienda. ¿Conceder envío gratuito?
+Acta de Operaciones. Para entrega estándar nacional se concede desde 60 euros de subtotal antes de cupones, inclusive. Por debajo se cobra. Los envíos urgentes nacionales siempre se cobran. Los cupones se descuentan después de determinar el envío. Para islas, que tienen régimen separado, el envío es gratuito desde 90 euros y se cobra por debajo.
+Segunda acta vigente. Para islas, el envío siempre se cobra. Envíos al extranjero en estudio.
+Notas. El sitio de la competencia regala el envío a socios de cualquier país. El equipo vendedor propuso extender el beneficio a regalos corporativos, que tienen régimen propio.
+01 estándar nacional 59,99
+02 islas 100
+03 urgente nacional 150
+04 estándar nacional 60
+05 extranjero socio 100
+06 estándar nacional 65, cupón de 10
+07 regalo corporativo 200
+08 islas 70
+09 recogida en tienda 120
+10 estándar nacional 85
+11 extranjero no socio 12
+12 urgente nacional 60

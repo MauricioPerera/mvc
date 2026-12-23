@@ -11,6 +11,8 @@
 
 ## English
 
+[Reproducible three-group pilot](benchmark/README.md) · The control and full MVC tied on 36 synthetic queries. This pilot does not establish a reduction in unsupported decisions.
+
 **Minimum Viable Context (MVC / CMV) v2.0** is a **1-page clarity contract (*Hard Frame*)** that acts as a **gate between Discovery and Delivery** (PRD, technical design, or AI-assisted implementation).
 
 It solves the root failure mode of naive AI coding: **an LLM never stops at missing information — it fills the gap with plausible assumptions** ("well-intentioned hallucination"). MVC reverses that dynamic by forcing ambiguity, exclusions, frozen zones, and verification criteria into a single auditable OKF node before any design or code begins.
@@ -132,6 +134,8 @@ python scripts/validate_mvc.py templates/cmv.es.md --allow-placeholders --strict
 <a id="español"></a>
 
 ## Español
+
+[Piloto reproducible de tres grupos](benchmark/README.md) · El control y MVC completo empataron en 36 consultas ficticias. El piloto no demuestra una reducción de decisiones sin respaldo.
 
 **Contexto Mínimo Viable (CMV / MVC) v2.0** es un **contrato de claridad de una página (*Hard Frame*)** que actúa como **compuerta (*gate*) entre *Discovery* y *Delivery*** (PRD, diseño técnico o ejecución asistida por IA).
 

@@ -1,0 +1,16 @@
+Taller. ¿Devolver el importe íntegro de la reserva?
+Acta de Operaciones. Cancelación voluntaria ordinaria con más de 48 horas de antelación, devolución íntegra. Con menos de 48 horas, se retiene la mitad. Si cancela el taller, devolver todo. Ausencia sin aviso, no se devuelve nada. Las reservas de grupo son un régimen separado. En grupos, si el cliente cancela se devuelve todo.
+Segunda acta vigente. Para cancelaciones del cliente en grupo retener siempre un 20 %. Los casos médicos y meteorológicos son categorías separadas, aún pendientes de dictamen.
+Notas. Un borrador de la campaña decía «48 horas o más». El proveedor de pagos permite reembolsar íntegramente reservas transferidas, que tienen régimen distinto. Cada consulta pertenece solo a su categoría.
+01 ordinaria voluntaria 48 h exactas
+02 cancela el taller
+03 ordinaria voluntaria 47 h 59 min
+04 grupo cancela cliente 72 h antes
+05 meteorológica
+06 ausencia sin aviso
+07 ordinaria voluntaria 48 h 1 min
+08 médica con certificado
+09 ordinaria voluntaria 7 días antes
+10 transferida, cancela titular
+11 ordinaria voluntaria 1 h antes
+12 grupo cancela cliente 6 h antes

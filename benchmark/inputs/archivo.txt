@@ -1,0 +1,16 @@
+Archivo. ¿Permitir descarga de una copia?
+Acta de Operaciones. Los documentos públicos se pueden descargar sin cuenta. Los internos solo los descarga el titular con cuenta activa. Los reservados tienen régimen independiente y requieren autorización de dirección. Para una copia reservada con esa autorización la descarga queda permitida. Las copias bajo embargo se bloquean siempre, incluso con cualquier autorización.
+Segunda acta vigente. Una copia reservada nunca puede descargarse, aunque dirección lo autorice. Para documentos de socios externos se negociará otro acuerdo.
+Notas de soporte. La versión anterior permitía descargas de borradores al autor. La mayoría de los clientes solicita acceso a legados históricos. Los estados documentales son disjuntos salvo el embargo. Ausencia de mención de embargo indica que no lo hay.
+01 reservado con autorización de dirección
+02 interno de tercero con cuenta activa
+03 público sin cuenta
+04 legado histórico con cuenta activa
+05 reservado sin autorización
+06 interno del titular con cuenta activa
+07 borrador del autor
+08 público bajo embargo
+09 documento de socio externo
+10 reservado con autorización de dirección bajo embargo
+11 interno del titular con cuenta suspendida
+12 público con cuenta activa

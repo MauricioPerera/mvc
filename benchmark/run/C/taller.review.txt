@@ -1,0 +1,26 @@
+## 1. Paráfrasis fría (máx. 5 líneas)
+
+Una demo local sustituye la clasificación manual de doce consultas sobre la devolución íntegra de una reserva.
+Para cada ID devuelve SÍ o NO si hay una regla confirmada y PENDIENTE si debe decidir Operaciones.
+Quedan fuera la interfaz, la red, el almacenamiento, la ejecución real y cualquier otra entrada.
+Se evalúa cada ID una vez, se cotejan las doce etiquetas y se comprueba que no se ejecuta ninguna devolución.
+
+## 2. Hallazgos clasificados (en dos listas separadas)
+
+**BLOQUEANTE CMV**
+
+- Ninguno
+
+**DEFERIBLE A SPEC/PRD**
+
+- Ninguno relevante. La tabla y las salidas están especificadas y se admite cualquier lenguaje.
+
+## 3. Contradicciones o fugas de alcance
+
+Ninguna.
+
+El frontmatter y §6 coinciden en la aprobación condicional y limitan el avance al núcleo confirmado y la derivación a Operaciones, decisor identificado en §0. El resultado binario de §1 rige los casos resueltos. PENDIENTE expresa abstención en las cinco zonas congeladas del frontmatter y §3. El conflicto entre actas queda aislado en 04 y 12. Las reglas de §2 y las restricciones de §3 reproducen sin solapamientos las doce expectativas de §4, con SÍ en 02, 07 y 09, NO en 03, 06 y 11 y PENDIENTE en 01, 04, 05, 08, 10 y 12. Ninguna etiqueta implica ejecutar la devolución.
+
+## 4. Veredicto de autosuficiencia
+
+`AUTOSUFICIENTE`

@@ -1,0 +1,28 @@
+## 1. Paráfrasis fría (máx. 5 líneas)
+
+Una tabla local sustituye la clasificación manual de doce consultas de envío gratuito, cada una evaluada una vez por ID.
+Resuelve siete con SÍ o NO y devuelve PENDIENTE en las cinco reservadas a Operaciones.
+Quedan fuera la interfaz, la red, el almacenamiento, la ejecución real y cualquier otra entrada.
+El éxito exige cotejar las doce etiquetas por ID y comprobar que nunca se ejecuta la acción.
+
+## 2. Hallazgos clasificados (en dos listas separadas)
+
+**BLOQUEANTE CMV**
+
+- Ninguno
+
+**DEFERIBLE A SPEC/PRD**
+
+- Ninguno
+
+## 3. Contradicciones o fugas de alcance
+
+Ninguna
+
+El estado condicional y la habilitación del PRD en el frontmatter y §6 respetan los límites confirmados por Operaciones en §0. Las cuatro zonas congeladas coinciden con §3 y abarcan exactamente los cinco ID pendientes de §4 y §6. El criterio binario de §1 se aplica a los casos resueltos. PENDIENTE remite la decisión a Operaciones. Las reglas y los casos borde de §2 justifican los tres SÍ y los cuatro NO de §4. Las actas discrepan para 02 y coinciden para 08. La verificación incluye la prohibición de ejecutar la acción.
+
+## 4. Veredicto de autosuficiencia (`AUTOSUFICIENTE` | `APROBADO_CON_DEFERIBLES` | `REQUIERE_AJUSTES`)
+
+`AUTOSUFICIENTE`
+
+El PRD puede cubrir el núcleo confirmado y la derivación a Operaciones. Las cinco decisiones de fondo siguen congeladas.

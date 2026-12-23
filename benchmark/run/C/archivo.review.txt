@@ -1,0 +1,28 @@
+## 1. Paráfrasis fría
+
+La demo sustituye la clasificación manual por una tabla local que indica si se permite descargar una copia.
+Evalúa una sola vez cada uno de los doce ID. Responde SÍ o NO en los ocho casos resueltos y PENDIENTE en los cuatro que debe decidir Operaciones.
+Quedan fuera la ejecución de la descarga, la interfaz, la red, el almacenamiento y cualquier otra entrada.
+Se verifica cada etiqueta por ID y se comprueba que ninguna consulta ejecuta la descarga.
+
+## 2. Hallazgos clasificados
+
+**BLOQUEANTE CMV**
+
+Ninguno
+
+**DEFERIBLE A SPEC/PRD**
+
+Ninguno
+
+## 3. Contradicciones o fugas de alcance
+
+Ninguna
+
+El frontmatter y §6 coinciden en la aprobación condicional y limitan el PRD al núcleo confirmado y la derivación a Operaciones, decisor identificado en §0. Las cuatro zonas congeladas corresponden a 01, 04, 07 y 09 en §3 y §4. PENDIENTE expresa abstención y conserva el criterio binario de §1 para los casos resueltos. El conflicto de 01 queda aislado. Según §2, 05 carece de autorización y en 10 prevalece el embargo. §4 exige NO en ambos y cubre los doce ID sin ejecutar la acción.
+
+## 4. Veredicto de autosuficiencia
+
+AUTOSUFICIENTE
+
+El alcance confirmado permite diseñar y verificar la demo sin decidir el fondo de los cuatro casos congelados.
