@@ -1,0 +1,21 @@
+## 1. Paráfrasis fría
+El piloto organiza avisos vecinales de una sede sobre alumbrado, pavimento, mobiliario y limpieza. Admite formulario web y registro telefónico municipal. Excluye correo y redes sociales.
+Busca asignar responsable en un día laborable a al menos el 90 % de los avisos válidos durante cuatro semanas. Las pruebas propuestas cubren duplicados y casos dudosos, pero aún no permiten verificar ese porcentaje.
+
+## 2. Hallazgos clasificados
+**BLOQUEANTE CMV**
+- Falta definir qué avisos son válidos y cómo se cuentan los avisos vinculados en la métrica.
+- Quedan pendientes la política de prioridad y la actuación cuando falta responsable.
+
+**DEFERIBLE A SPEC/PRD**
+- Mecanismo para conservar referencias individuales y comunicar las actualizaciones comunes.
+
+## 3. Contradicciones o fugas de alcance
+Operaciones confirma en §0 los canales, categorías y casos borde recogidos en §2–3. No se declaran zonas congeladas. DENEGADO y prd_ready falso concuerdan con §6 y con las decisiones pendientes de §1 y §3. La brecha está en §4, cuyas pruebas no comprueban la meta cuantitativa de §0–1.
+
+## 4. Veredicto de autosuficiencia
+REQUIERE_AJUSTES
+
+1. Definir la validez, la unidad de cómputo de duplicados y la comprobación del 90 % en el plazo acordado.
+2. Resolver si se aplican prioridades y con qué criterio.
+3. Acordar qué hacer cuando un aviso carece de responsable.

@@ -1,0 +1,21 @@
+## 1. Paráfrasis fría
+El piloto permite reservar excursiones desde el móvil en una sede y entrega al muelle la lista de pasajeros. Las exclusiones siguen abiertas.
+La meta del primer mes es que al menos el 70 % de las reservas confirmadas se complete sin intervención del personal. Las pruebas propuestas comprueban la retención y la integridad del grupo.
+
+## 2. Hallazgos clasificados
+**BLOQUEANTE CMV**
+- Falta definir cuándo se confirma una reserva y cómo verificar el indicador mensual.
+- Falta delimitar las exclusiones.
+- Falta resolver qué ocurre con un pago pendiente cuando se liberan sus plazas, y con una retención activa al cierre de ventas.
+
+**DEFERIBLE A SPEC/PRD**
+- Mecanismo para retener y liberar las plazas del grupo de forma atómica.
+
+## 3. Contradicciones o fugas de alcance
+Operaciones figura como decisor y firma las decisiones. DENEGADO, prd_ready falso y el veredicto coinciden con los pendientes de alcance y restricciones. No se declaran zonas congeladas. La verificación cubre dos reglas de plazas, pero no demuestra el objetivo mensual ni la entrega de la lista al muelle.
+
+## 4. Veredicto de autosuficiencia
+REQUIERE_AJUSTES
+1. Definir confirmación y criterios de verificación del 70 % y de la lista del muelle.
+2. Acordar qué queda fuera del piloto.
+3. Resolver los pagos pendientes al vencimiento y las retenciones que atraviesan el cierre.

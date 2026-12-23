@@ -1,0 +1,24 @@
+## 1. Paráfrasis fría
+En una sede, el museo quiere organizar las visitas y consultar la disponibilidad futura. Las exclusiones siguen abiertas.
+Solo confirma una visita la aceptación de un guía habilitado para su idioma. Cada sala admite hasta treinta personas simultáneas, incluidos los acompañantes.
+La meta es reducir a una por mes las visitas confirmadas que llegan sin figurar en la agenda. Las pruebas propuestas comprueban visibilidad y aforo.
+
+## 2. Hallazgos clasificados
+
+BLOQUEANTE CMV
+- Siguen sin decidirse las exclusiones, los permisos de modificación y la actuación ante grupos inesperados.
+- Falta el plazo de logro. Las pruebas funcionales no comprueban el resultado mensual.
+
+DEFERIBLE A SPEC/PRD
+- Ninguno.
+
+## 3. Contradicciones o fugas de alcance
+Ninguna. Operaciones confirma en §0 reglas coherentes con el objetivo, el alcance, las restricciones y las pruebas de §1–4. El frontmatter y §6 mantienen la denegación y el cierre del paso a PRD. No se declaran zonas congeladas.
+
+## 4. Veredicto de autosuficiencia
+REQUIERE_AJUSTES
+
+1. Delimitar qué queda fuera del piloto.
+2. Decidir quién puede modificar las visitas.
+3. Definir cómo debe actuar recepción cuando llega un grupo inesperado.
+4. Fijar desde qué mes debe cumplirse la meta y comprobarla mediante el recuento mensual de llegadas confirmadas ausentes de la agenda.

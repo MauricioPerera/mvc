@@ -1,0 +1,25 @@
+## 1. Paráfrasis fría
+
+Una sede quiere vender excursiones por móvil y taquilla con inventario compartido y saber a quién esperar. Las agencias externas quedan fuera. El éxito exige que al menos el 70 % de las reservas confirmadas del primer mes se complete sin ayuda del personal. Las pruebas propuestas cubren mal tiempo y aforo con bebés.
+
+## 2. Hallazgos clasificados
+
+**BLOQUEANTE CMV**
+
+- Se libera la reserva de plazas a los ocho minutos, pero falta decidir qué recibe el grupo si después se confirma el cobro.
+- La verificación omite el criterio cuantitativo del objetivo. Falta acordar qué cuenta como intervención y cómo comprobar la proporción sobre todas las reservas confirmadas del primer mes.
+
+**DEFERIBLE A SPEC/PRD**
+
+- Mecanismos para sincronizar el inventario de ambos canales y validar el uso único del QR.
+
+## 3. Contradicciones o fugas de alcance
+
+Operaciones figura como decisor y confirma las reglas de la sección 0. El alcance y las restricciones son compatibles con ellas. DENEGADO y prd_ready falso concuerdan con la sección 6. La cautela sobre plazas vencidas de la sección 3 no aparece en frozen_zones. La sección 4 prueba dos reglas de negocio, pero no demuestra el objetivo de la sección 1.
+
+## 4. Veredicto de autosuficiencia
+
+REQUIERE_AJUSTES
+
+1. Resolver el cobro tardío, incluso si ya se han vendido las plazas, y reflejar la restricción provisional en el gate mientras siga vigente.
+2. Precisar cuándo una reserva cuenta como autónoma y añadir la comprobación mensual del umbral del 70 %.

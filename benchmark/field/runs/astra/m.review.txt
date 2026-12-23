@@ -1,0 +1,18 @@
+## 1. Paráfrasis fría
+El piloto reúne en una sede avisos web y telefónicos sobre alumbrado, pavimento, mobiliario y limpieza en calles municipales para saber qué queda pendiente.
+Quedan fuera el correo, las redes sociales y las carreteras autonómicas.
+Durante cuatro semanas, al menos el 90 % de los avisos válidos debe tener responsable en un día laborable. Falta definir qué avisos cuentan.
+
+## 2. Hallazgos clasificados
+BLOQUEANTE CMV
+- Operaciones debe definir los datos mínimos de validez y el tratamiento de avisos incompletos. De ello dependen el rechazo y el denominador del indicador.
+
+DEFERIBLE A SPEC/PRD
+- Cómo registrar los tiempos de asignación y calcular el porcentaje una vez aprobado el criterio de validez.
+
+## 3. Contradicciones o fugas de alcance
+El estado DENEGADO y prd_ready en falso concuerdan con la decisión pendiente en §3. No se declaran zonas congeladas. Operaciones figura como decisor y confirma en §0 el alcance recogido en §2, aunque §6 vuelve a pedir su confirmación sin identificar qué parte sigue abierta. Las pruebas de §4 cubren duplicados y cierre, pero ninguna comprueba el objetivo cuantitativo de §1.
+
+## 4. Veredicto de autosuficiencia
+REQUIERE_AJUSTES
+1. Definir cuándo un aviso es válido, qué sucede si está incompleto y cuáles entran en el cómputo de las cuatro semanas. Incorporar esa regla a la verificación del 90 %.

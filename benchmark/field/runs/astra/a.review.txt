@@ -1,0 +1,24 @@
+## 1. Paráfrasis fría
+El piloto organiza turnos de riego por sector en una sede. Prioriza semilleros, hortalizas y olivos, y permite consultar y registrar tareas sin cobertura.
+El encargado confirma presencialmente aperturas y cierres. Se excluye el accionamiento automático.
+Se busca reducir un 15 % los litros por kilogramo sin aumentar las pérdidas por estrés hídrico. Las pruebas propuestas comprueban la sincronización sin duplicados y la ausencia de apertura automática.
+
+## 2. Hallazgos clasificados
+
+**BLOQUEANTE CMV**
+
+- Operaciones debe resolver si el piloto aplica límites de agua y cuándo la lluvia obliga a interrumpir o ajustar un turno.
+- Falta un criterio verificable para comparar consumo, cosecha y pérdidas por estrés hídrico con el periodo de referencia.
+
+**DEFERIBLE A SPEC/PRD**
+
+- Mecanismo de almacenamiento local, sincronización y deduplicación.
+
+## 3. Contradicciones o fugas de alcance
+Operaciones confirma un piloto en §0. DENEGADO, prd_ready=false y §6 coinciden en que las decisiones pendientes en §3 impiden avanzar. §2 recoge las prioridades y la operación manual. La cautela provisional sobre cupos y lluvia de §3 no figura en frozen_zones. El objetivo cuantitativo de §0–1 carece de prueba en §4.
+
+## 4. Veredicto de autosuficiencia
+REQUIERE_AJUSTES
+
+1. Decidir cómo afectan al alcance los límites de agua y la lluvia, o excluir ambos expresamente del piloto.
+2. Acordar cómo se comprobarán el ahorro y las pérdidas frente al mismo cultivo y periodo anterior.

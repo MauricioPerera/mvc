@@ -1,0 +1,23 @@
+## 1. Paráfrasis fría
+
+El piloto de una sede busca localizar cada portátil y permitir al cliente consultar su fase, fecha estimada y acciones pendientes, sin mostrar notas técnicas ni costes internos. Falta delimitar qué reparaciones entran. El éxito se mide al final del primer mes por una reducción del 30 % de llamadas de seguimiento por cien órdenes abiertas frente al mes anterior.
+
+## 2. Hallazgos clasificados
+
+BLOQUEANTE CMV
+- Operaciones debe definir las fases y el recorrido de una reparación, los tipos de reparación excluidos y qué verá el cliente cuando falte la fecha estimada.
+
+DEFERIBLE A SPEC/PRD
+- Concretar las pruebas del código caducado, la consulta de una orden ajena y la ubicación obligatoria.
+
+## 3. Contradicciones o fugas de alcance
+
+Ninguna. Operaciones confirma en §0 decisiones parciales compatibles con §1–3. No se declaran zonas congeladas. Las pruebas de §4 cubren parte de lo decidido, pero no verifican la meta de llamadas de §1. DENEGADO y prd_ready falso concuerdan con §6 y los pendientes de §2–3.
+
+## 4. Veredicto de autosuficiencia
+
+REQUIERE_AJUSTES
+
+1. Definir las fases y el recorrido entre ellas.
+2. Confirmar qué tipos de reparación cubre el piloto.
+3. Decidir qué mostrar si no hay fecha estimada.

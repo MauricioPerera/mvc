@@ -1,0 +1,29 @@
+## 1. Paráfrasis fría
+
+El museo quiere que recepción conozca las visitas confirmadas en una sede. El piloto gestiona solicitudes en plazo y exige la aceptación de un guía habilitado para el idioma y un aforo máximo de treinta personas por sala, incluidos los acompañantes. Las exclusiones siguen abiertas. La meta es reducir a una por mes las visitas confirmadas que llegan sin constar en la agenda. Las pruebas propuestas comprueban la confirmación y el aforo.
+
+## 2. Hallazgos clasificados
+
+**BLOQUEANTE CMV**
+
+1. Falta delimitar qué visitas quedan fuera del piloto.
+2. Falta decidir cómo tratar los grupos sin reserva y si cabe admitirlos excepcionalmente.
+3. Falta decidir qué ocurre con una visita confirmada si el guía cancela y cuándo procede reasignarla.
+4. Falta comprobar la meta mensual mediante el cotejo de las llegadas confirmadas con la agenda de recepción.
+
+**DEFERIBLE A SPEC/PRD**
+
+- El mecanismo técnico para cotejar las llegadas y la agenda.
+
+## 3. Contradicciones o fugas de alcance
+
+Operaciones figura como decisor y firma las decisiones. Confirmar el piloto en §0 es compatible con denegar el paso a desarrollo en §6 y en el frontmatter. No se declaran zonas congeladas. El alcance abierto de §2 y los casos pendientes de §3 justifican la denegación. Las pruebas de §4 cubren reglas de §0, pero dejan sin verificar el objetivo de §1.
+
+## 4. Veredicto de autosuficiencia
+
+REQUIERE_AJUSTES
+
+1. Enumerar las exclusiones.
+2. Resolver la admisión de grupos sin reserva.
+3. Resolver la cancelación del guía y la posible reasignación.
+4. Incorporar la comprobación mensual del objetivo de recepción.

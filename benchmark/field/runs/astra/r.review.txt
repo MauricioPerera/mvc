@@ -1,0 +1,16 @@
+## 1. Paráfrasis fría
+En una sede, el taller etiquetará y localizará los portátiles, registrará su custodia y exigirá aceptación del presupuesto vigente. Cada cliente verá la fase, entrega estimada y acciones pendientes de su orden. Las notas técnicas y los costes internos quedan fuera de esa vista. El éxito se mide al finalizar el primer mes por una reducción del 30 % en llamadas de seguimiento por cien órdenes abiertas frente al mes anterior.
+
+## 2. Hallazgos clasificados
+- BLOQUEANTE CMV
+  - Falta decidir qué fases de reparación verá el cliente. La sección 3 deja abierta esa decisión de negocio.
+- DEFERIBLE A SPEC/PRD
+  - Completar las pruebas de etiquetado sin serie, ubicación, acceso a la orden propia y ocultación de información interna. Trasladar a verificación la medición ya definida en el objetivo.
+
+## 3. Contradicciones o fugas de alcance
+Operaciones confirma el piloto en una sede, pero deja pendiente el recorrido visible. DENEGADO y prd_ready falso concuerdan con la sección 6. No se declaran zonas congeladas. El objetivo coincide con la decisión cuantitativa. El alcance recoge el ingreso sin serie, pero omite custodia y aceptación, ambas ya decididas y presentes en las pruebas. La verificación cubre esos controles sin comprobar directamente la reducción de llamadas.
+
+## 4. Veredicto de autosuficiencia
+REQUIERE_AJUSTES
+
+1. Acordar las fases de reparación que se mostrarán al cliente.

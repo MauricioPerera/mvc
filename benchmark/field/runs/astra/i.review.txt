@@ -1,0 +1,20 @@
+## 1. Paráfrasis fría
+El piloto en una sede busca reducir de 90 a 60 minutos la mediana semanal entre recepción y liberación. Prioriza por salida de camión, desempata por recepción y enlaza los relavados por rechazo. Calidad libera tras inspección visual y la cabina exige purga validada al pasar de cargas con alérgenos a cargas sin ellos. Las exclusiones siguen abiertas. Las pruebas propuestas cubren prioridad y bloqueo por purga.
+
+## 2. Hallazgos clasificados
+**BLOQUEANTE CMV**
+- Faltan las clases de contenedores cubiertas y las exclusiones del piloto.
+- Falta acordar qué evidencia acredita una purga válida para reabrir la cabina.
+- Las pruebas funcionales no comprueban si la mediana semanal alcanza la meta.
+
+**DEFERIBLE A SPEC/PRD**
+- Los campos y el formato de registro de la purga pueden diseñarse tras acordar la evidencia exigida.
+
+## 3. Contradicciones o fugas de alcance
+Operaciones figura como decisor y confirma las reglas de §0. El estado DENEGADO y el gate cerrado concuerdan con §6. El objetivo de §1 coincide con §0, pero §4 solo prueba dos reglas. §2 deja abiertas las exclusiones y §3 pide contener la cobertura y la validación mientras se aclaran, sin reflejar esa cautela en frozen_zones, que está vacío.
+
+## 4. Veredicto de autosuficiencia
+REQUIERE_AJUSTES
+1. Delimitar clases incluidas y exclusiones.
+2. Acordar qué evidencia autoriza el paso a cargas sin alérgenos.
+3. Incorporar al cierre del piloto la comparación de la mediana semanal observada con la meta de 60 minutos.

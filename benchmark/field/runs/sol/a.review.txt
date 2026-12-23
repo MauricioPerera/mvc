@@ -1,0 +1,20 @@
+## 1. Paráfrasis fría
+El piloto de una sede organiza el riego diario y prioriza semilleros, hortalizas y olivos, con desempate del agrónomo. Las exclusiones siguen abiertas. Se busca reducir un 15 % los litros por kilogramo frente al mismo cultivo y periodo anterior sin aumentar pérdidas por estrés hídrico. Las pruebas propuestas solo comprueban prioridades y empates.
+
+## 2. Hallazgos clasificados
+- BLOQUEANTE CMV
+  - Falta delimitar qué actividades quedan fuera del piloto.
+  - Faltan las reglas de dosis y suspensión y quién puede autorizar cambios.
+  - Falta concretar el periodo de evaluación y cómo se medirán el consumo por kilogramo y las pérdidas por estrés hídrico.
+- DEFERIBLE A SPEC/PRD
+  - Ninguno identificado.
+
+## 3. Contradicciones o fugas de alcance
+Ninguna. Operaciones confirma la meta y las prioridades en §0, recogidas en §1–2. El desempate está resuelto, pero faltan exclusiones y reglas en §2–3. No se declaran zonas congeladas. Las pruebas de §4 cubren el orden de atención y el empate, dejando sin verificar la meta. DENEGADO y prd_ready falso concuerdan con §6.
+
+## 4. Veredicto de autosuficiencia
+REQUIERE_AJUSTES
+
+1. Confirmar las exclusiones del piloto.
+2. Acordar las reglas de dosis, suspensión y autorización de cambios.
+3. Fijar el periodo y la comprobación de ambos criterios de éxito.

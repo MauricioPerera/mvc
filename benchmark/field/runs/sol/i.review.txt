@@ -1,0 +1,29 @@
+## 1. Paráfrasis fría
+
+El piloto coordina el lavado de contenedores en una sede y ordena la cola por salida de camión, con desempate por recepción. Las exclusiones siguen abiertas. Se busca bajar de 90 a 60 minutos la mediana semanal entre recepción y liberación. Las pruebas propuestas verifican prioridad, liberación por Calidad y bloqueo por alérgenos.
+
+## 2. Hallazgos clasificados
+
+**BLOQUEANTE CMV**
+
+1. Faltan las exclusiones del piloto.
+2. Falta identificar quién valida la purga.
+3. Falta decidir cómo atender una urgencia sin cabina compatible.
+4. Falta el plazo para alcanzar la mediana objetivo.
+
+**DEFERIBLE A SPEC/PRD**
+
+- Concretar el registro de tiempos y el cálculo semanal para verificar el objetivo cuantitativo.
+
+## 3. Contradicciones o fugas de alcance
+
+Ninguna. El estado DENEGADO, el cierre del paso a PRD y el §6 concuerdan con los pendientes de §§1–3. Operaciones figura como decisor y confirma §0. No se declaran zonas congeladas. Las pruebas de §4 respetan las reglas confirmadas, aunque por sí solas no verifican la mediana.
+
+## 4. Veredicto de autosuficiencia
+
+REQUIERE_AJUSTES
+
+1. Confirmar las exclusiones.
+2. Designar al validador de purga.
+3. Definir la actuación ante una urgencia sin cabina compatible.
+4. Fijar el plazo de logro.
