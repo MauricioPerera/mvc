@@ -11,6 +11,8 @@
 
 ## English
 
+Gatekeeper and Goldfish v2.1 remain the default. [MVC v2.2 experimental beta](prompts/experimental/README.md#english) adds an optional review for missing business rules.
+
 [Reproducible three-group pilot](benchmark/README.md) · The control and full MVC tied on 36 synthetic queries. This pilot does not establish a reduction in unsupported decisions.
 
 **Minimum Viable Context (MVC / CMV) v2.0** is a **1-page clarity contract (*Hard Frame*)** that acts as a **gate between Discovery and Delivery** (PRD, technical design, or AI-assisted implementation).
@@ -134,6 +136,8 @@ python scripts/validate_mvc.py templates/cmv.es.md --allow-placeholders --strict
 <a id="español"></a>
 
 ## Español
+
+Gatekeeper y Goldfish v2.1 siguen siendo el flujo predeterminado. [MVC v2.2 beta experimental](prompts/experimental/README.md#español) añade una revisión opcional para detectar reglas de negocio omitidas.
 
 [Piloto reproducible de tres grupos](benchmark/README.md) · El control y MVC completo empataron en 36 consultas ficticias. El piloto no demuestra una reducción de decisiones sin respaldo.
 

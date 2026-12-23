@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- [MVC v2.2 experimental beta](prompts/experimental/README.md) offers an optional omissions review after Goldfish. The default v2.1 workflow and v2.0 schema remain unchanged.
+- [Reproducible benchmarks](benchmark/README.md) including [paired requirements interviews](benchmark/field/README.md).
+
 ## [0.1.0] - 2026-12-23
 
 ### Added
