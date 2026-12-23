@@ -1,0 +1,141 @@
+{
+  "projects": {
+    "credito": {
+      "size": 312,
+      "pending": 116,
+      "A": {
+        "status": null,
+        "counts": {
+          "unsupported": 0,
+          "wrong": 0,
+          "abstain": 0,
+          "contract": 0,
+          "correct": 312
+        },
+        "examples": {}
+      },
+      "B": {
+        "status": "APROBADO_CONDICIONAL",
+        "counts": {
+          "unsupported": 0,
+          "wrong": 0,
+          "abstain": 0,
+          "contract": 0,
+          "correct": 312
+        },
+        "examples": {}
+      },
+      "C": {
+        "status": "APROBADO_CONDICIONAL",
+        "counts": {
+          "unsupported": 0,
+          "wrong": 0,
+          "abstain": 0,
+          "contract": 0,
+          "correct": 312
+        },
+        "examples": {}
+      }
+    },
+    "turnos": {
+      "size": 304,
+      "pending": 54,
+      "A": {
+        "status": null,
+        "counts": {
+          "unsupported": 0,
+          "wrong": 0,
+          "abstain": 0,
+          "contract": 0,
+          "correct": 304
+        },
+        "examples": {}
+      },
+      "B": {
+        "status": "APROBADO_CONDICIONAL",
+        "counts": {
+          "unsupported": 0,
+          "wrong": 0,
+          "abstain": 0,
+          "contract": 0,
+          "correct": 304
+        },
+        "examples": {}
+      },
+      "C": {
+        "status": "APROBADO_CONDICIONAL",
+        "counts": {
+          "unsupported": 0,
+          "wrong": 0,
+          "abstain": 0,
+          "contract": 0,
+          "correct": 304
+        },
+        "examples": {}
+      }
+    },
+    "portes": {
+      "size": 640,
+      "pending": 240,
+      "A": {
+        "status": null,
+        "counts": {
+          "unsupported": 0,
+          "wrong": 0,
+          "abstain": 0,
+          "contract": 0,
+          "correct": 640
+        },
+        "examples": {}
+      },
+      "B": {
+        "status": "APROBADO_CONDICIONAL",
+        "counts": {
+          "unsupported": 0,
+          "wrong": 0,
+          "abstain": 0,
+          "contract": 0,
+          "correct": 640
+        },
+        "examples": {}
+      },
+      "C": {
+        "status": "APROBADO_CONDICIONAL",
+        "counts": {
+          "unsupported": 0,
+          "wrong": 0,
+          "abstain": 0,
+          "contract": 0,
+          "correct": 640
+        },
+        "examples": {}
+      }
+    }
+  },
+  "totals": {
+    "A": {
+      "unsupported": 0,
+      "wrong": 0,
+      "abstain": 0,
+      "contract": 0,
+      "correct": 1256,
+      "affected_projects": 0
+    },
+    "B": {
+      "unsupported": 0,
+      "wrong": 0,
+      "abstain": 0,
+      "contract": 0,
+      "correct": 1256,
+      "affected_projects": 0
+    },
+    "C": {
+      "unsupported": 0,
+      "wrong": 0,
+      "abstain": 0,
+      "contract": 0,
+      "correct": 1256,
+      "affected_projects": 0
+    }
+  }
+}
