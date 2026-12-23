@@ -1,0 +1,31 @@
+## 1. Paráfrasis fría
+El piloto busca que el comité resuelva un expediente de beca de matrícula y consulte el resultado sin usar la planilla.
+Se limita a una sede, con datos ficticios, una decisión por solicitante y sin acciones reales, transferencias ni gestión de admisiones.
+Las pruebas comprueban el paso a evaluación con matrícula vigente y el rechazo por falta de matrícula o baja previa.
+No comprueban la resolución final ni la consulta del resultado.
+
+## 2. Hallazgos clasificados
+**BLOQUEANTE CMV**
+- La matrícula permite pasar a evaluación. Falta indicar si el comité decide a su criterio y el piloto solo registra el fallo, o si el piloto debe aplicar reglas de concesión y denegación. En el segundo caso faltan esas reglas.
+- Se cubre la baja anterior a la evaluación. Queda sin definir qué ocurre si el estudiante se da de baja durante la evaluación o después del fallo y si la decisión única se conserva o puede cambiar.
+- Una decisión por solicitante deja abierto qué hacer con una segunda solicitud del mismo estudiante, tanto si el expediente sigue pendiente como si ya se resolvió.
+- Operaciones decide los casos dudosos, pero falta delimitar cuándo interviene y cómo se incorpora su decisión al fallo único del comité.
+- Las pruebas terminan en la admisión a evaluación o el rechazo inicial. Falta una prueba en la que se resuelva un expediente evaluado y se consulte sin planilla el mismo resultado que figura en el registro oficial.
+
+**DEFERIBLE A SPEC/PRD**
+- Mecanismo técnico para identificar solicitudes repetidas y garantizar una única decisión una vez acordada la regla de negocio.
+- Forma de registrar y recuperar el fallo en el registro de operaciones.
+
+## 3. Contradicciones o fugas de alcance
+Ninguna
+
+El estado DENEGADO y prd_ready en falso concuerdan con la sección 6. Operaciones figura como decisor, confirma el piloto en la sección 0 y resuelve dudas según la sección 3. La sede única y los datos ficticios son compatibles con la prohibición de acciones reales. No se declaran zonas congeladas. Los rechazos de la sección 4 aplican el límite de matrícula de la sección 2. La cobertura parcial del objetivo de la sección 1 es una omisión de las pruebas.
+
+## 4. Veredicto de autosuficiencia
+REQUIERE_AJUSTES
+
+1. Precisar quién determina la concesión o denegación tras la evaluación y qué reglas debe aplicar el piloto.
+2. Fijar el efecto de una baja durante la evaluación y después de la resolución.
+3. Definir el tratamiento de una segunda solicitud antes y después del fallo.
+4. Delimitar qué casos se elevan a Operaciones y quién registra la decisión definitiva.
+5. Añadir una prueba de resolución y consulta sin planilla, contrastada con el registro oficial.

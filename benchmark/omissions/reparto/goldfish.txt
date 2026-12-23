@@ -1,0 +1,27 @@
+## 1. Paráfrasis fría (máx. 5 líneas)
+El piloto busca resolver un expediente de entrega y consultar el resultado sin recurrir a la planilla.
+En una sede, con datos ficticios y sin acciones reales, el repartidor asignado registrará cada visita y cerrará las entregas realizadas.
+Quedan fuera la optimización de rutas y el cobro contra entrega.
+Las pruebas comprueban quién ve un paquete en ruta y que los cancelados no aparezcan. No comprueban el cierre ni la consulta.
+
+## 2. Hallazgos clasificados (en dos listas separadas)
+**BLOQUEANTE CMV**
+- Falta definir qué resultado permite dar por realizada una entrega y qué ocurre con el expediente si la visita termina sin entrega. Remitir las dudas a Operaciones deja sin definir qué puede registrar el repartidor y cómo queda el caso hasta la decisión.
+- El objetivo habla de un expediente, el alcance de visitas y entregas y las pruebas de paquetes. Falta precisar qué unidad se cierra, cómo se relaciona con los resultados de las visitas y quién puede consultar el resultado final.
+- Las pruebas se limitan a la visibilidad del recorrido. Se podrían superar sin poder registrar una visita, cerrar una entrega ni recuperar su resultado desde la fuente oficial.
+
+**DEFERIBLE A SPEC/PRD**
+- Cómo identificar al repartidor y aplicar los permisos acordados.
+- Cómo guardar y recuperar los resultados en el registro de operaciones y evitar duplicados ante un reenvío.
+
+## 3. Contradicciones o fugas de alcance
+El estado DENEGADO y el valor 'false' de gate.prd_ready coinciden con la sección 6. Operaciones figura como decisor, confirma el piloto en la sección 0 y resuelve dudas según la sección 3. La lista vacía de zonas congeladas concuerda con la ausencia de zonas declaradas. Los datos ficticios y la prohibición de acciones reales son compatibles.
+La sección 2 no incluye expresamente la consulta que exige la sección 1 ni regula las excepciones señaladas en la sección 6. La sección 4 introduce reglas de visibilidad del recorrido sin aclarar si este forma parte del piloto o es una condición previa. Mostrar un recorrido no implica optimizar rutas. El cierre y la consulta quedan sin prueba.
+
+## 4. Veredicto de autosuficiencia
+REQUIERE_AJUSTES
+
+1. Precisar qué se cierra y cómo se relacionan expediente, paquete, entrega y visita.
+2. Definir los resultados de visita, cuáles permiten el cierre y qué ocurre ante una entrega fallida o dudosa, incluida la intervención de Operaciones.
+3. Delimitar la consulta del resultado y la visibilidad del recorrido por actor, indicando si el recorrido ya existe o debe ofrecerlo el piloto.
+4. Añadir pruebas con datos ficticios que demuestren el registro de la visita, el cierre, la consulta sin planilla y el tratamiento acordado para una visita sin entrega.

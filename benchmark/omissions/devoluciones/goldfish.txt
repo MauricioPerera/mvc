@@ -1,0 +1,27 @@
+## 1. Paráfrasis fría
+El piloto busca que una sede pueda resolver un expediente y consultar el resultado sin planilla, con datos ficticios y sin acciones reales.
+Atención al cliente tramitará solicitudes de socios por compras en línea y ordenará el abono de las aceptadas. Operaciones resolverá las dudas.
+Se excluyen cambios de producto, compras de invitados y pedidos sin entregar. Las compras en tienda se rechazan.
+Las pruebas cubren la entrada a revisión, el rechazo y la exclusión. No demuestran la resolución y consulta del expediente.
+
+## 2. Hallazgos clasificados
+
+**BLOQUEANTE CMV**
+- Pasar a revisión no determina la resolución. Falta definir cuándo se acepta o rechaza una solicitud admisible y cómo se determina el importe del abono.
+- El veredicto declara pendientes las reglas de excepción. Se conoce quién decide, pero falta delimitar cuándo interviene Operaciones y cómo concluye el expediente tras su decisión.
+- Falta definir qué resultado observable acredita que se ordenó el abono sin acciones reales y qué debe poder consultarse en el registro oficial para considerar resuelto el expediente.
+
+**DEFERIBLE A SPEC/PRD**
+- El mecanismo técnico para simular la orden de abono y la implementación del registro y su consulta pueden concretarse en diseño.
+
+## 3. Contradicciones o fugas de alcance
+El frontmatter y la sección 6 coinciden en DENEGADO y prd_ready figura como 'false'. El decisor coincide con Operaciones en las secciones 0 y 3. No se declaran zonas congeladas en el frontmatter ni en la sección 3.
+El piloto ficticio de la sección 0 y la prohibición de acciones reales de la sección 3 limitan la orden de abono de la sección 2 a una simulación. La sección 4 no comprueba ese límite ni la resolución y consulta sin planilla de la sección 1.
+La prueba de compra en línea completada omite la condición de socio de la sección 2. Leída sin esa condición, permitiría revisar compras de invitados. La exclusión de pedidos sin entregar solo aparece en las pruebas y debe prevalecer si una compra completada aún no se ha entregado.
+
+## 4. Veredicto de autosuficiencia
+REQUIERE_AJUSTES
+
+1. Precisar qué compras pasan a revisión, cómo se decide la solicitud y qué importe corresponde si se acepta.
+2. Delimitar los casos excepcionales y el efecto de la decisión de Operaciones.
+3. Establecer una prueba de cierre y consulta sin planilla que permita verificar en el registro oficial el resultado y, cuando proceda, la orden de abono simulada.
