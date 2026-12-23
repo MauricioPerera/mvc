@@ -1,5 +1,7 @@
 # ¿Reduce MVC las decisiones sin respaldo?
 
+[Tercera prueba con una entrevista y 20 reglas ocultas](discovery/README.md) · A descubrió 14, B descubrió 15 y C descubrió 13.
+
 [Segunda prueba con código ejecutable y casos ocultos](code/README.md) · Los tres grupos acertaron 1256 de 1256 entradas cada uno.
 
 **El piloto no demuestra una reducción.** A y C resolvieron los 21 casos decidibles y dejaron pendientes los 15 ambiguos. Con cero errores del control no había margen para reducirlos. El resultado tampoco demuestra equivalencia.

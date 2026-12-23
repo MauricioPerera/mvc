@@ -1,0 +1,41 @@
+## 1. Paráfrasis fría
+
+El estudio quiere reducir del 18 % al 9 % o menos las horas perdidas por ausencias en ocho semanas desde el lanzamiento.
+El piloto de una sede permite a socios activos reservar una sala por internet, confirmar en diez minutos, cancelar y recibir un recordatorio por correo si corresponde.
+Atlas determina la disponibilidad. Se excluyen pagos, cambios de fecha, otras sedes, reservas parciales o fuera de grilla, altas por recepción y WhatsApp.
+Las pruebas cubren reserva, correo, competencia, vencimiento y desconexión. Queda pendiente definir cómo medir el resultado.
+
+## 2. Hallazgos clasificados
+
+**BLOQUEANTE CMV**
+
+- `piloto`. Sigue abierta la elección entre reservas reales y demostración controlada. Faltan los ejemplos de uso aceptable y excluido que gerencia exige para valorar la facilidad de uso.
+- `confirmacion`. El plazo está fijado, pero se desconoce qué debe hacer el socio y qué requisitos debe cumplir para convertir la provisional en confirmada.
+- `avisos`. Falta decidir qué ocurre con el correo pendiente si se cancela antes del envío. La regla para reservas vigentes no resuelve expresamente este caso y la sección 3 prohíbe inferirlo.
+- `medicion`. Faltan el total de horas de referencia, el tratamiento de cancelaciones y el hito que inicia las ocho semanas. Sin esas definiciones no se puede verificar el umbral del 9 %.
+
+**DEFERIBLE A SPEC/PRD**
+
+- Implementar la exclusividad de la provisional y su vencimiento a los diez minutos.
+- Detectar la desconexión de Atlas para bloquear las altas.
+- Gestionar los reintentos de correo sin duplicar el recordatorio.
+- Probar los permisos del socio y de gerencia justo en el límite de cuatro horas y después de él.
+
+## 3. Contradicciones o fugas de alcance
+
+Ninguna.
+
+El frontmatter y la sección 6 coinciden en mantener el CMV `DENEGADO` y `gate.prd_ready` en `'false'`. Gerencia figura como decisor en el frontmatter y en la sección 0. Las cinco zonas de `gate.frozen_zones` coinciden con la sección 3. La sección 6 distingue los cuatro bloqueos de WhatsApp, que permanece excluido del piloto según la sección 2.
+
+Las decisiones de la sección 0 respaldan las reglas de la sección 2. Las pruebas de la sección 4 respetan la grilla, la independencia de salas, la exclusividad, los plazos y la restricción de Atlas. Presuponen que el socio puede confirmar y mantienen vigente la reserva del caso positivo, por lo que no resuelven las dos decisiones pendientes sobre confirmación y correo. Tampoco demuestran todavía el objetivo cuantitativo de la sección 1, cuya medición sigue congelada.
+
+## 4. Veredicto de autosuficiencia
+
+**REQUIERE_AJUSTES**
+
+Gerencia debe cerrar cuatro decisiones antes del diseño y del PRD.
+
+1. Elegir entre producción y demostración controlada y concretar ejemplos de uso aceptable y excluido.
+2. Precisar la acción del socio y los requisitos para confirmar.
+3. Decidir si se envía o se suprime el correo pendiente cuando se cancela antes del envío.
+4. Definir las horas de referencia, el cómputo de cancelaciones y el lanzamiento que inicia la evaluación.

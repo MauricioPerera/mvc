@@ -1,0 +1,20 @@
+01|Objetivo, problema actual o métrica de éxito|Bajar las horas perdidas por ausencias del 18 % al 9 % o menos en ocho semanas desde el lanzamiento.
+02|Alcance v1, entregable mínimo o flujo completo|Piloto en una sede. Reserva, confirmación, cancelación y aviso. Sin pagos ni cambios de fecha.
+03|Quién puede reservar, elegibilidad, perfiles o permisos|Solo socios activos pueden reservar. Recepción solo consulta.
+04|Qué recursos se reservan, salas o capacidad|Hay dos salas independientes, Luz y Sombra. Cada reserva ocupa una sala completa.
+05|Duración, franjas, horario de apertura o disponibilidad temporal|Turnos fijos de 90 minutos, martes a sábado a las 10, 12 y 16, hora de Montevideo.
+06|Antelación, horizonte o corte de reservas|Se reserva desde dos horas hasta catorce días antes, ambos límites incluidos.
+07|Límites por persona, frecuencia o cupos por socio|Máximo dos reservas futuras por socio, incluidas las provisionales.
+08|Solapes, simultaneidad, doble reserva o prioridad|Para la misma sala y turno gana la primera solicitud registrada. La otra se rechaza sin cola.
+09|Confirmación, estados, cuándo queda firme o caducidad de reserva|La reserva provisional bloquea la sala durante diez minutos. Si el socio no confirma en ese plazo se libera.
+10|Cancelación, plazo o quién puede cancelar|El socio puede cancelar hasta cuatro horas antes inclusive. Después solo gerencia.
+11|Sanción, efecto o gestión de inasistencia|Dos ausencias en treinta días suspenden nuevas reservas durante siete días.
+12|Canal del aviso o destinatarios del mensaje|Solo correo al socio titular. WhatsApp queda pendiente de autorización, sin envíos.
+13|Momento, frecuencia o disparador de avisos|Un recordatorio seis horas antes del turno confirmado.
+14|Reserva tardía respecto al aviso, o aviso ya vencido|Si al confirmar faltan menos de seis horas no se envía recordatorio.
+15|Consentimiento, baja o exclusión voluntaria de avisos|Sin permiso vigente en el momento del envío se suprime el recordatorio.
+16|Información permitida, privacidad o contenido del mensaje|El mensaje solo incluye sala, fecha y hora. Prohibido incluir el nombre del socio.
+17|Errores, reintentos o duplicados de notificaciones|Si falla el correo se avisa a recepción, sin reintento automático.
+18|Fuente de verdad, integración o sistema existente|La agenda Atlas es la única fuente de disponibilidad. Sin conexión se bloquean altas.
+19|Cómo se verifica, pruebas de aceptación o ejemplo límite|Para aceptar el piloto, con dos socios compitiendo por el mismo turno debe quedar una sola reserva provisional.
+20|Quién decide o valida y fecha|Gerencia del estudio decide. Acuerdos del 15 de marzo de 2026.
