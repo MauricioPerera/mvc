@@ -31,7 +31,7 @@ jobs:
         run: python scripts/validate_mvc.py templates/cmv.es.md --allow-placeholders --strict
 
   guide-browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
