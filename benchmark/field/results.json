@@ -1,0 +1,380 @@
+{
+  "models": {
+    "astra": {
+      "stable": {
+        "cases": {
+          "i": {
+            "first": 3,
+            "prior": 5,
+            "added": 1,
+            "gained_ids": [
+              5
+            ],
+            "final": 6,
+            "critical": 3,
+            "critical_added": 0,
+            "unmatched": 3,
+            "repeated": 0
+          },
+          "c": {
+            "first": 2,
+            "prior": 4,
+            "added": 0,
+            "gained_ids": [],
+            "final": 4,
+            "critical": 3,
+            "critical_added": 0,
+            "unmatched": 4,
+            "repeated": 0
+          },
+          "a": {
+            "first": 3,
+            "prior": 5,
+            "added": 2,
+            "gained_ids": [
+              7,
+              8
+            ],
+            "final": 7,
+            "critical": 2,
+            "critical_added": 0,
+            "unmatched": 1,
+            "repeated": 1
+          },
+          "m": {
+            "first": 4,
+            "prior": 7,
+            "added": 2,
+            "gained_ids": [
+              10,
+              15
+            ],
+            "final": 9,
+            "critical": 3,
+            "critical_added": 0,
+            "unmatched": 1,
+            "repeated": 1
+          },
+          "t": {
+            "first": 4,
+            "prior": 8,
+            "added": 2,
+            "gained_ids": [
+              3,
+              10
+            ],
+            "final": 10,
+            "critical": 4,
+            "critical_added": 1,
+            "unmatched": 1,
+            "repeated": 1
+          },
+          "r": {
+            "first": 4,
+            "prior": 7,
+            "added": 1,
+            "gained_ids": [
+              4
+            ],
+            "final": 8,
+            "critical": 3,
+            "critical_added": 1,
+            "unmatched": 3,
+            "repeated": 0
+          }
+        },
+        "totals": {
+          "first": 20,
+          "prior": 36,
+          "added": 8,
+          "final": 44,
+          "critical": 18,
+          "critical_added": 2,
+          "unmatched": 13,
+          "repeated": 3
+        }
+      },
+      "candidate": {
+        "cases": {
+          "i": {
+            "first": 3,
+            "prior": 5,
+            "added": 1,
+            "gained_ids": [
+              5
+            ],
+            "final": 6,
+            "critical": 3,
+            "critical_added": 0,
+            "unmatched": 2,
+            "repeated": 1
+          },
+          "c": {
+            "first": 2,
+            "prior": 4,
+            "added": 0,
+            "gained_ids": [],
+            "final": 4,
+            "critical": 3,
+            "critical_added": 0,
+            "unmatched": 4,
+            "repeated": 0
+          },
+          "a": {
+            "first": 3,
+            "prior": 5,
+            "added": 3,
+            "gained_ids": [
+              7,
+              8,
+              12
+            ],
+            "final": 8,
+            "critical": 2,
+            "critical_added": 0,
+            "unmatched": 1,
+            "repeated": 0
+          },
+          "m": {
+            "first": 4,
+            "prior": 7,
+            "added": 2,
+            "gained_ids": [
+              6,
+              11
+            ],
+            "final": 9,
+            "critical": 3,
+            "critical_added": 0,
+            "unmatched": 2,
+            "repeated": 0
+          },
+          "t": {
+            "first": 4,
+            "prior": 8,
+            "added": 2,
+            "gained_ids": [
+              3,
+              10
+            ],
+            "final": 10,
+            "critical": 4,
+            "critical_added": 1,
+            "unmatched": 1,
+            "repeated": 1
+          },
+          "r": {
+            "first": 4,
+            "prior": 7,
+            "added": 2,
+            "gained_ids": [
+              3,
+              4
+            ],
+            "final": 9,
+            "critical": 4,
+            "critical_added": 2,
+            "unmatched": 2,
+            "repeated": 0
+          }
+        },
+        "totals": {
+          "first": 20,
+          "prior": 36,
+          "added": 10,
+          "final": 46,
+          "critical": 19,
+          "critical_added": 3,
+          "unmatched": 12,
+          "repeated": 2
+        }
+      }
+    },
+    "sol": {
+      "stable": {
+        "cases": {
+          "i": {
+            "first": 3,
+            "prior": 4,
+            "added": 0,
+            "gained_ids": [],
+            "final": 4,
+            "critical": 3,
+            "critical_added": 0,
+            "unmatched": 4,
+            "repeated": 0
+          },
+          "c": {
+            "first": 1,
+            "prior": 3,
+            "added": 0,
+            "gained_ids": [],
+            "final": 3,
+            "critical": 3,
+            "critical_added": 0,
+            "unmatched": 4,
+            "repeated": 0
+          },
+          "a": {
+            "first": 2,
+            "prior": 2,
+            "added": 0,
+            "gained_ids": [],
+            "final": 2,
+            "critical": 1,
+            "critical_added": 0,
+            "unmatched": 3,
+            "repeated": 1
+          },
+          "m": {
+            "first": 3,
+            "prior": 5,
+            "added": 0,
+            "gained_ids": [],
+            "final": 5,
+            "critical": 1,
+            "critical_added": 0,
+            "unmatched": 3,
+            "repeated": 1
+          },
+          "t": {
+            "first": 2,
+            "prior": 5,
+            "added": 1,
+            "gained_ids": [
+              3
+            ],
+            "final": 6,
+            "critical": 4,
+            "critical_added": 1,
+            "unmatched": 3,
+            "repeated": 0
+          },
+          "r": {
+            "first": 2,
+            "prior": 5,
+            "added": 0,
+            "gained_ids": [],
+            "final": 5,
+            "critical": 1,
+            "critical_added": 0,
+            "unmatched": 4,
+            "repeated": 0
+          }
+        },
+        "totals": {
+          "first": 13,
+          "prior": 24,
+          "added": 1,
+          "final": 25,
+          "critical": 13,
+          "critical_added": 1,
+          "unmatched": 21,
+          "repeated": 2
+        }
+      },
+      "candidate": {
+        "cases": {
+          "i": {
+            "first": 3,
+            "prior": 4,
+            "added": 1,
+            "gained_ids": [
+              10
+            ],
+            "final": 5,
+            "critical": 3,
+            "critical_added": 0,
+            "unmatched": 3,
+            "repeated": 0
+          },
+          "c": {
+            "first": 1,
+            "prior": 3,
+            "added": 1,
+            "gained_ids": [
+              13
+            ],
+            "final": 4,
+            "critical": 3,
+            "critical_added": 0,
+            "unmatched": 3,
+            "repeated": 0
+          },
+          "a": {
+            "first": 2,
+            "prior": 2,
+            "added": 0,
+            "gained_ids": [],
+            "final": 2,
+            "critical": 1,
+            "critical_added": 0,
+            "unmatched": 3,
+            "repeated": 1
+          },
+          "m": {
+            "first": 3,
+            "prior": 5,
+            "added": 1,
+            "gained_ids": [
+              3
+            ],
+            "final": 6,
+            "critical": 2,
+            "critical_added": 1,
+            "unmatched": 3,
+            "repeated": 0
+          },
+          "t": {
+            "first": 2,
+            "prior": 5,
+            "added": 2,
+            "gained_ids": [
+              3,
+              12
+            ],
+            "final": 7,
+            "critical": 4,
+            "critical_added": 1,
+            "unmatched": 2,
+            "repeated": 0
+          },
+          "r": {
+            "first": 2,
+            "prior": 5,
+            "added": 2,
+            "gained_ids": [
+              3,
+              4
+            ],
+            "final": 7,
+            "critical": 3,
+            "critical_added": 2,
+            "unmatched": 2,
+            "repeated": 0
+          }
+        },
+        "totals": {
+          "first": 13,
+          "prior": 24,
+          "added": 7,
+          "final": 31,
+          "critical": 16,
+          "critical_added": 4,
+          "unmatched": 16,
+          "repeated": 1
+        }
+      }
+    }
+  },
+  "differences": {
+    "i": 0.5,
+    "c": 0.5,
+    "a": 0.5,
+    "m": 0.5,
+    "t": 0.5,
+    "r": 1.5
+  },
+  "mean_difference": 0.6666666666666666,
+  "p_two_sided": 0.03125
+}

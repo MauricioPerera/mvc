@@ -1,0 +1,56 @@
+{
+  "i": [
+    "Reducir de 90 a 60 minutos la mediana semanal entre recepción y liberación de un contenedor.",
+    "Programar lavados según la salida de camión más próxima, desempatar por recepción y enlazar cada nueva pasada por rechazo con la original.",
+    "Las unidades con número de serie grabado ilegible se apartan sin asignarles identidad provisional.",
+    "Solo Calidad libera tras revisar la inspección visual. Una carga con alérgenos obliga a validar y registrar la purga antes de lavar cargas sin alérgenos.",
+    "Prueba propuesta: presentar dos órdenes compatibles con distinta salida y comprobar que se atiende primero la del camión que sale antes.",
+    "Prueba propuesta: tras lavar envases con alérgenos, intentar introducir una carga sin alérgenos antes de registrar la purga validada y comprobar el bloqueo.",
+    "Faltan las clases de contenedores admitidas y la evidencia que valida la purga. No ampliar la cobertura ni dar por validada una purga sin aclararlo."
+  ],
+  "c": [
+    "Reducir a una por mes las visitas confirmadas que llegan sin figurar en la agenda de recepción.",
+    "Gestionar solicitudes de grupos y confirmarlas cuando acepte un guía habilitado para el idioma. Contar acompañantes y grupos coincidentes por sala.",
+    "Por confirmar",
+    "Máximo treinta personas simultáneas por sala. Admitir solicitudes hasta el mediodía del segundo día hábil anterior.",
+    "Prueba propuesta: presentar en plazo una solicitud con aforo disponible y verificar que aparece confirmada al aceptar el guía habilitado.",
+    "Prueba propuesta: sumar dos grupos coincidentes con acompañantes y comprobar que la agenda impide superar treinta personas en una sala.",
+    "Faltan exclusiones, admisión excepcional sin reserva y continuidad si el guía cancela. No prometer visitas excepcionales ni garantizar una reasignación."
+  ],
+  "a": [
+    "Reducir un 15% los litros por kilogramo cosechado frente al mismo cultivo y periodo anterior sin aumentar pérdidas por estrés hídrico.",
+    "Planificar por sector con cultivo, superficie y válvula única, aunque incluya varias parcelas. Priorizar semilleros, hortalizas y olivos, en ese orden; el técnico agrónomo desempata.",
+    "La apertura y el cierre automáticos quedan excluidos; el encargado confirma presencialmente ambas operaciones.",
+    "El técnico documenta las suspensiones por lluvia con milímetros y motivo. Una fuga detiene el turno y bloquea propuestas hasta que mantenimiento confirma reparación. Se registra sin cobertura, sin duplicados.",
+    "Prueba propuesta: al cierre, fotografiar el contador y anotar la lectura; comprobar que el volumen consumido coincide con la diferencia respecto de la lectura anterior.",
+    "Prueba propuesta: registrar una fuga y comprobar que el sector no recibe nuevas propuestas mientras mantenimiento no confirme la reparación.",
+    "Faltan la dotación de agua por periodo y el criterio para comparar pérdidas por estrés hídrico. No imponer cupos ni certificar el objetivo sin aclararlos."
+  ],
+  "m": [
+    "Asignar responsable en un día laborable al menos al 90% de los avisos válidos durante cuatro semanas.",
+    "Admitir avisos anónimos web o telefónicos sobre cuatro categorías de desperfectos municipales. Vincular duplicados conservando referencias; el contacto opcional permite recibir seguimiento.",
+    "Correo electrónico, redes sociales y carreteras autonómicas quedan fuera; para estas últimas se indica el organismo competente.",
+    "Ante peligro inmediato, indicar emergencias y alertar al coordinador. El inspector confirma el cierre con foto posterior; decide sobre revisiones solicitadas en diez días naturales, conservando el cierre previo.",
+    "Prueba propuesta: vincular dos avisos del mismo desperfecto y comprobar que ambos vecinos reciben actualizaciones del expediente con sus referencias originales.",
+    "Prueba propuesta: intentar cerrar con la declaración de la contrata sin validación del inspector y verificar que el expediente sigue abierto.",
+    "Faltan los datos mínimos de validez y quién consulta los contactos. No rechazar avisos incompletos, fijar el denominador ni conceder acceso a esos datos sin aclararlo."
+  ],
+  "t": [
+    "Lograr durante el primer mes que al menos el 70% de las reservas confirmadas se complete sin intervención del personal.",
+    "Web y taquilla comparten plazas; retención grupal de ocho minutos. QR individual de un uso o búsqueda por nombre y código. Cada viajero aporta nombre completo y nacionalidad.",
+    "Agencias externas fuera del piloto.",
+    "Doce plazas incluidos bebés; ventas hasta treinta minutos antes. Cancelación íntegra hasta 24 horas antes con devolución total; después se pierde el importe. Cobro tardío: devolución total sin billetes.",
+    "Prueba propuesta: suspender una salida por decisión del patrón ante mal tiempo y verificar que cada grupo puede elegir reprogramación sin recargo o reembolso íntegro.",
+    "Prueba propuesta: intentar reservar con un bebé cuando el resto del grupo ocupa las doce plazas y comprobar que no se acepta el grupo completo.",
+    "Faltan el criterio de intervención del personal y las condiciones para embarcar menores solos. No clasificar reservas ambiguas como autónomas ni autorizar ese embarque sin aclararlo."
+  ],
+  "r": [
+    "Reducir un 30% las llamadas de seguimiento por cien órdenes abiertas frente al mes anterior, medido al terminar el primer mes.",
+    "Etiquetar cada ingreso incluso sin serie; localizar por zona, estantería y casilla o número de banco. El cliente consulta fase, entrega estimada y acciones pendientes.",
+    "Quedan fuera de la vista del cliente las notas técnicas y los costes internos. Sin consentimiento específico por orden, solo caben pruebas de hardware que no lean archivos.",
+    "Acceso a la orden propia mediante enlace por correo y código SMS de cinco minutos. Registrar aceptación del presupuesto vigente; los aumentos requieren nueva aceptación.",
+    "Prueba propuesta: entregar el equipo a un autorizado registrado previamente tras cotejar su documento original y recoger su firma.",
+    "Prueba propuesta: aumentar el presupuesto aprobado e intentar continuar sin nueva aceptación; comprobar que la reparación queda detenida.",
+    "Faltan las fases visibles al cliente y el destino del equipo ante un presupuesto vencido sin respuesta. No fijar esas fases ni disponer del portátil sin aclararlo."
+  ]
+}

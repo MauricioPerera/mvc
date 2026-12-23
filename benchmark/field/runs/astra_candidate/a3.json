@@ -1,0 +1,38 @@
+{
+  "i": [
+    "Usamos el número de serie grabado. Si es ilegible, apartamos la unidad sin asignarle identidad provisional.",
+    "Tras lavar envases de alérgenos, bloquear la cabina para cargas sin alérgenos hasta registrar una purga validada.",
+    "Sin decisión para esa pregunta.",
+    "Sin decisión para esa pregunta."
+  ],
+  "c": [
+    "Sin decisión para esa pregunta.",
+    "Sin decisión para esa pregunta.",
+    "Sin decisión para esa pregunta.",
+    "Sin decisión para esa pregunta."
+  ],
+  "a": [
+    "Sin decisión para esa pregunta.",
+    "El técnico puede suspender un turno por lluvia y debe indicar milímetros medidos y motivo; el turno no desaparece del historial.",
+    "Una fuga detiene el turno registrado y bloquea nuevas propuestas para ese sector hasta que mantenimiento confirme reparación.",
+    "El encargado fotografía el contador y anota su lectura al terminar; el volumen se calcula por diferencia de lecturas."
+  ],
+  "m": [
+    "Se aceptan avisos anónimos; dejar un contacto es opcional y únicamente permite recibir seguimiento.",
+    "Sin decisión para esa pregunta.",
+    "El vecino puede solicitar revisión durante diez días naturales; el inspector decide reabrir conservando el cierre previo.",
+    "Sin decisión para esa pregunta."
+  ],
+  "t": [
+    "Si la pasarela confirma el cobro tras caducar la reserva, se devuelve el importe íntegro sin emitir billetes.",
+    "Durante el primer mes, al menos el 70 % de las reservas confirmadas debe completarse sin intervención del personal.",
+    "Sin decisión para esa pregunta.",
+    "Se exige nombre completo y nacionalidad de cada viajero. Solo el titular facilita correo y teléfono."
+  ],
+  "r": [
+    "Sin decisión para esa pregunta.",
+    "Se entrega únicamente al titular o a un autorizado registrado previamente, tras cotejar el documento original y recoger firma.",
+    "Explorar archivos del cliente requiere consentimiento específico por orden. Sin él solo se permiten pruebas de hardware que no lean archivos.",
+    "Sin decisión para esa pregunta."
+  ]
+}

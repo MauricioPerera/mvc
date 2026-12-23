@@ -1,0 +1,56 @@
+{
+  "i": [
+    "Reducir de 90 a 60 minutos la mediana semanal desde la recepción hasta la liberación del contenedor.",
+    "Programar lavados por salida de camión, desempatando por recepción. Identificar por serie grabada y enlazar cada relavado por rechazo con la pasada original.",
+    "Apartar las unidades con serie ilegible sin asignarles identidad provisional.",
+    "Solo Calidad libera tras revisar la inspección visual. Tras una carga con alérgenos se exige purga validada y registrada antes de lavar cargas sin alérgenos.",
+    "Prueba propuesta: con dos órdenes compatibles en espera, atender primero la de salida más próxima.",
+    "Prueba propuesta: intentar lavar una carga sin alérgenos tras otra con alérgenos sin registrar purga validada y comprobar el bloqueo.",
+    "Faltan clases de envases admitidas, evidencia de purga y cómputo de relavados. Evitar extender cobertura, declarar válida una purga o fijar ese cómputo por suposición."
+  ],
+  "c": [
+    "Reducir a una por mes las visitas confirmadas que llegan sin figurar en la agenda de recepción.",
+    "Gestionar solicitudes de grupos. Confirmar únicamente cuando acepte un guía habilitado para el idioma.",
+    "Por confirmar",
+    "Hasta treinta personas simultáneas por sala, incluidos acompañantes de todos los grupos. Admitir solicitudes hasta el mediodía del segundo día hábil anterior.",
+    "Prueba propuesta: tramitar en plazo una solicitud con aforo disponible y comprobar la confirmación en la agenda al aceptar el guía habilitado.",
+    "Prueba propuesta: sumar acompañantes de grupos coincidentes y comprobar que se impide superar treinta personas en una sala.",
+    "Faltan modalidades excluidas, admisión sin reserva, bajas del guía y registro de llegadas. Evitar admitir excepciones, reasignar automáticamente o declarar cumplida la meta sin cotejo."
+  ],
+  "a": [
+    "Reducir un 15 % los litros por kilogramo cosechado frente al mismo cultivo y periodo anterior sin aumentar pérdidas por estrés hídrico.",
+    "Planificar por sector con cultivo, superficie y válvula única, aunque abarque varias parcelas. Priorizar semilleros, hortalizas y olivos, en ese orden. Desempata el agrónomo.",
+    "La aplicación solo propone turnos. El encargado confirma presencialmente apertura y cierre.",
+    "Consultar y registrar sin cobertura, sincronizar sin duplicados. Al terminar, fotografiar el contador y anotar la lectura. Calcular volumen por diferencia de lecturas.",
+    "Prueba propuesta: suspender un turno por lluvia como técnico, registrar milímetros medidos y motivo, y comprobar que el turno permanece en el historial.",
+    "Prueba propuesta: registrar una ejecución sin cobertura y comprobar que al sincronizar no se contabiliza una segunda ejecución.",
+    "Faltan la dotación máxima de agua y el criterio para medir pérdidas por estrés hídrico. Evitar imponer un cupo o declarar éxito sin verificar las pérdidas."
+  ],
+  "m": [
+    "Asignar responsable al menos al 90 % de los avisos válidos en un día laborable durante cuatro semanas.",
+    "Recibir por web y teléfono avisos municipales de alumbrado, pavimento, mobiliario y limpieza. El coordinador resuelve dudas. Vincular duplicados conservando referencias y actualizaciones individuales.",
+    "Excluir correo, redes y carreteras autonómicas. Para estas últimas indicar el organismo competente sin abrir expediente municipal.",
+    "Excluir sábados, domingos y festivos locales del plazo. Después de las quince, contar desde el siguiente laborable. Ante peligro inmediato, mostrar teléfono de emergencias y alertar al coordinador.",
+    "Prueba propuesta: rechazar un aviso sin ubicación verificable o ajeno al servicio y comprobar que el informante ve el motivo.",
+    "Prueba propuesta: impedir el cierre basado solo en la declaración de la contrata sin fotografía posterior ni confirmación del inspector.",
+    "Falta delimitar qué datos personales del informante puede consultar la contrata. No concederle acceso a esos datos hasta acordarlo."
+  ],
+  "t": [
+    "Durante el primer mes, completar al menos el 70 % de las reservas confirmadas sin intervención del personal.",
+    "Web y taquilla comparten plazas. Retener al grupo ocho minutos al iniciar pago. Embarcar con QR individual de un uso o localizar por nombre y código.",
+    "Las agencias externas quedan fuera del piloto.",
+    "Doce pasajeros incluidos bebés. Ventas hasta treinta minutos antes. Cada viajero aporta nombre completo y nacionalidad. Solo el titular facilita correo y teléfono.",
+    "Prueba propuesta: suspender por mal tiempo como patrón y comprobar que cada grupo puede escoger reprogramación sin recargo o devolución íntegra.",
+    "Prueba propuesta: confirmar un cobro tras vencer la retención y comprobar devolución íntegra sin emisión de billetes.",
+    "Faltan el hecho que confirma la inclusión en el manifiesto y el criterio de intervención del personal. Evitar incorporar grupos o contabilizarlos como autónomos por suposición."
+  ],
+  "r": [
+    "Reducir un 30 % las llamadas de seguimiento por cien órdenes abiertas frente al mes anterior, medido al finalizar el primer mes.",
+    "Etiquetar cada ingreso aun sin serie. Localizar por zona, estantería y casilla o banco numerado. Mostrar al cliente fase, entrega estimada y acciones pendientes.",
+    "Excluir notas técnicas y costes internos de la vista del cliente.",
+    "Enlace por correo y código SMS válido cinco minutos para la orden propia. Al cambiar custodio, escanear etiqueta y credencial del receptor y conservar historial fechado con hora.",
+    "Prueba propuesta: entregar al titular o autorizado registrado previamente tras cotejar documento original y recoger firma.",
+    "Prueba propuesta: aumentar el presupuesto aceptado y comprobar que la reparación se detiene hasta obtener aceptación registrada de la versión vigente.",
+    "Faltan fases visibles, tratamiento del presupuesto rechazado y criterio para clasificar llamadas. Evitar publicar fases supuestas, cerrar por rechazo o incluir llamadas ambiguas en la métrica."
+  ]
+}
