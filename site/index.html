@@ -35,7 +35,10 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-padding-top: var(--header-height, 140px); }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
     body {
       margin: 0;
       font-family: var(--font-sans);
@@ -431,7 +434,7 @@
     }
     .step {
       display: grid;
-      grid-template-columns: 44px 1fr;
+      grid-template-columns: 44px minmax(0, 1fr);
       gap: 16px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -453,9 +456,11 @@
       justify-content: center;
       font-size: 0.96rem;
     }
+    .step > div, .sim-result { overflow-wrap: anywhere; }
     .step h3 { margin: 0 0 4px; font-size: 1.02rem; }
     .step p { margin: 0; color: var(--ink-muted); font-size: 0.93rem; }
     .step-cmd {
+      white-space: pre-wrap;
       margin-top: 10px;
       background: var(--code-bg);
       color: var(--code-ink);
@@ -637,7 +642,8 @@
     @media (max-width: 640px) {
       .grid-2, .grid-3, .pipeline { grid-template-columns: 1fr; }
       .nav-links { display: none; }
-      .hero { padding-top: 38px; }
+      .hero { padding: 38px 20px 42px; }
+      .topbar-inner { padding-inline: 12px; }
     }
   </style>
 </head>
@@ -652,11 +658,11 @@
       <nav class="nav-links" id="nav-links"></nav>
 
       <div class="controls">
-        <div class="seg" role="group" aria-label="Audience mode">
+        <div class="seg" role="group" id="aud-group">
           <button type="button" id="btn-aud-nontech" class="active">No técnico</button>
           <button type="button" id="btn-aud-tech">Técnico</button>
         </div>
-        <div class="seg" role="group" aria-label="Language">
+        <div class="seg" role="group" id="lang-group">
           <button type="button" id="btn-lang-es" class="active">ES</button>
           <button type="button" id="btn-lang-en">EN</button>
         </div>
@@ -742,7 +748,7 @@
           </div>
           <div class="sim-result" id="sim-result">
             <span class="pill" id="sim-badge"></span>
-            <div class="sim-verdict" id="sim-verdict"></div>
+            <div class="sim-verdict" id="sim-verdict" role="status" aria-atomic="true"></div>
             <p id="sim-desc" style="margin:0;font-size:0.92rem;color:var(--ink);"></p>
             <div class="sim-kv" id="sim-kv"></div>
           </div>
@@ -763,12 +769,13 @@
         <h2 id="ex-title"></h2>
         <p class="sec-sub" id="ex-sub"></p>
         <div class="tabs-bar">
-          <div class="tab-btns">
+          <div class="tab-btns" id="view-group" role="group">
             <button type="button" class="tab-btn active" id="tab-readable"></button>
             <button type="button" class="tab-btn" id="tab-markdown"></button>
           </div>
           <button type="button" class="copy-btn" id="btn-copy"></button>
         </div>
+        <div id="copy-status" role="status"></div>
         <div id="ex-readable" class="card"></div>
         <pre id="ex-markdown" class="code-block hidden"></pre>
       </div>
@@ -980,7 +987,7 @@
             }
           ],
           simTitle: "Simulador: ¿en qué estado está tu idea?",
-          simSub: "Marca lo que ya tienes definido y revisa en vivo qué veredicto corresponde.",
+          simSub: "Marca solo lo que ya has comprobado. Esta estimación requiere validación estricta y confirmación del responsable antes de avanzar.",
           checks: [
             { id: "c1", label: "Objetivo claro (métrica con plazo O resultado observable sí/no)." },
             { id: "c2", label: "Alcance explícito: qué entra, qué NO entra y al menos 2 casos borde." },
@@ -989,6 +996,10 @@
             { id: "c5", label: "Todavía quedan dudas secundarias aisladas en “zonas congeladas” (no críticas).", isFrozen: true }
           ],
           states: {
+            pending: {
+              cls: "", pill: "pill-blue", badge: "Simulación",
+              verdict: "Pendiente de evaluación", desc: "Marca los requisitos que ya cumpliste para ver una estimación.", kv: ""
+            },
             denied: {
               cls: "gate-denied",
               badge: "Bloqueado",
@@ -1040,10 +1051,11 @@
         },
         example: {
           title: "Ejemplo real de 1 página (ficticio)",
-          sub: "Clínica Norte — Asistente de Recordatorios de Turnos (datos 100% ficticios, ~570 palabras, validado con validate_mvc.py y validate_okf.py).",
+          sub: "Clínica Norte — Asistente de Recordatorios de Turnos (datos 100% ficticios, 572 palabras en el Markdown completo).",
           tabReadable: "Lectura clara",
           tabMarkdown: "Markdown OKF / YAML",
           copyBtn: "Copiar Markdown",
+          copyFailed: "No se pudo copiar. Copia el texto seleccionado de forma manual.",
           copiedBtn: "Copiado ✓",
           readableHtml: `
             <span class="pill pill-amber">APROBADO_CONDICIONAL · 572 palabras</span>
@@ -1077,43 +1089,54 @@ gate:
 
 # CMV · Clínica Norte — Asistente de Recordatorios de Turnos (v1)
 
-> **Hard Frame (≤ 1 página / ≤ 800 palabras).** Cifras de línea base en anexo (\`OKF §4\`).
+> **Hard Frame (≤ 1 página / ≤ 800 palabras).** Cifras de línea base y notas del proveedor viven en el anexo enlazado (\`OKF §4\`). Ejemplo ficticio sin datos reales de clientes.
 
 ## 0. Decisiones validadas
-- \`[2026-12-18 · Directora de Operaciones]\` Solo recordatorios 24 h antes del turno.
-- \`[2026-12-19 · Directora de Operaciones]\` Email sale primero; WhatsApp tras aprobar plantilla.
-- \`[2026-12-20 · Directora de Operaciones]\` SMS excluido de v1 por costo por mensaje.
+
+- \`[2026-12-18 · Directora de Operaciones]\` La v1 automatiza solo **recordatorios 24 h antes del turno** (sin mensajes el mismo día ni posconsulta).
+- \`[2026-12-19 · Directora de Operaciones]\` **Email sale primero**; WhatsApp se habilita únicamente tras aprobar la plantilla oficial.
+- \`[2026-12-20 · Directora de Operaciones]\` SMS queda fuera de v1 por costo por mensaje.
 
 ## 1. Objetivo (Outcome)
-- **Estado actual:** Ausentismo 18,4%; recepción llama manualmente solo al 60%.
-- **Resultado deseado:** 100% de pacientes con consentimiento reciben aviso 24 h antes.
-- **Criterio (\`quant\`):** Bajar ausentismo de 18,4% a ≤ 12,0% en 8 semanas.
+
+- **Estado actual:** El ausentismo es **18,4%**; recepción solo alcanza a llamar al 60% de los pacientes el día previo.
+- **Resultado deseado:** 100% de los pacientes con consentimiento reciben un recordatorio automático 24 h antes con confirmación o cancelación en un clic.
+- **Criterio (\`quant\`):** Bajar el ausentismo de **18,4% a ≤ 12,0%** en **8 semanas** desde el despliegue completo.
 
 ## 2. Alcance (Scope)
-- **IN-SCOPE:** Feed solo lectura del EHR; email (y WhatsApp tras aprobación); confirmar/cancelar en 1 clic; resumen diario.
-- **OUT-OF-SCOPE:** SMS; chat con IA; reprogramación automática; cobros; admisión; portal nuevo.
+
+- **IN-SCOPE:** Lectura del feed de turnos de la agenda actual (EHR); envío automático 24 h antes por **email** (y **WhatsApp** tras aprobación); enlace de un clic para confirmar/cancelar actualizando el estado; resumen diario a recepción de turnos sin confirmar.
+- **OUT-OF-SCOPE:** Envíos por SMS; chat conversacional con IA o triaje médico; reprogramación automática de horarios; cobros o facturación; formularios de admisión; rediseño del portal de pacientes.
 - **Casos borde resueltos:**
-  - Turnos con menos de 24 h no reciben recordatorio automático.
-  - Varios turnos el mismo día envían un solo mensaje consolidado.
-  - Pacientes sin consentimiento siguen por llamada manual.
+  - Turnos reservados con menos de 24 h de anticipación **no** disparan recordatorio automático (se confirman al agendar).
+  - Varios turnos del mismo paciente en el mismo día generan **un solo** recordatorio consolidado, no mensajes separados.
+  - Pacientes sin consentimiento explícito continúan solo por llamada manual.
 - **Profundidad:** \`Producción\` (una sede, ~420 turnos/semana).
 
 ## 3. Restricciones y zonas congeladas
-- **Hard Constraints:** Sin diagnóstico ni notas clínicas; respetar baja en < 60 s; usar API existente del EHR.
+
+- **Hard Constraints:** Prohibido incluir diagnóstico, nombre de procedimiento o notas clínicas en el mensaje (solo clínica, fecha, hora y apellido del profesional). Respetar baja de consentimiento en menos de 60 segundos. Integrar contra la API existente del EHR sin acceso directo a base de datos.
+- **Dependencias:** Feed de solo lectura y webhook de confirmación del EHR, proveedor SMTP/API de email, aprobación de cuenta WhatsApp Business.
+- **Supuestos:** Admisión registra correo/teléfono válido y consentimiento explícito para los pacientes incluidos.
 - **Zonas congeladas (\`A CONFIRMAR\`):**
-  - \`aprobacion-plantilla-whatsapp\`: Prohibido activar WhatsApp hasta aprobación de Meta.
-  - \`reintentos-webhook-ehr\`: Prohibido automatizar reintentos hasta documentación del proveedor.
+  - \`aprobacion-plantilla-whatsapp\` (\`A CONFIRMAR\`): Texto final y aprobación de plantilla en Meta → **Prohibido activar envíos por WhatsApp en producción hasta confirmar aprobación.**
+  - \`reintentos-webhook-ehr\` (\`A CONFIRMAR\`): Política del proveedor ante HTTP 429/5xx e idempotencia → **Prohibido implementar reintentos automáticos más allá de una alerta manual a recepción hasta confirmar.**
 
 ## 4. Criterio de verificación (Proof of Done)
-- **Positivo:** Turno a 24 h envía 1 email sin datos clínicos y Confirmar actualiza el EHR.
-- **Negativo:** Turno a 6 h o paciente de baja envía 0 mensajes. WhatsApp sigue deshabilitado.
+
+- **Escenario positivo:** Un turno de prueba con consentimiento a 24 h genera exactamente un email consolidado solo con clínica, fecha, hora y profesional; al pulsar **Confirmar**, se actualiza el EHR y sale del resumen de pendientes.
+- **Escenario negativo / límite:** Turnos reservados con 6 h de anticipación o pacientes dados de baja envían **cero** mensajes. El payload rechaza campos de diagnóstico o notas clínicas. El envío por WhatsApp permanece deshabilitado mientras \`aprobacion-plantilla-whatsapp\` esté congelada.
 
 ## 5. Anexos de evidencia
+
+- **Nodos OKF (\`knowledge/\`):** Ninguno por ahora.
 - **Evidencia externa:** [Relevamiento de Clínica Norte (ficticio)](../docs/evidence/relevamiento_clinica.md).
 
 ## 6. Veredicto Gatekeeper
+
 - **Estado:** \`APROBADO_CONDICIONAL\`
-- **Siguiente paso habilitado:** \`egm-draft\` / \`specs/\` del flujo de email.`
+- **Siguiente paso habilitado:** Pasar a \`egm-draft\` / \`specs/\` para el flujo de email y el resumen diario, manteniendo congeladas \`aprobacion-plantilla-whatsapp\` y \`reintentos-webhook-ehr\`.
+`
         },
         eco: {
           title: "Dónde encaja en el ecosistema de 4 capas",
@@ -1330,7 +1353,7 @@ gate:
             }
           ],
           simTitle: "Simulator: where does your idea stand?",
-          simSub: "Check what you already have defined to see the matching verdict live.",
+          simSub: "Check only what you have verified. This estimate requires strict validation and owner confirmation before you proceed.",
           checks: [
             { id: "c1", label: "Clear objective (metric + window OR observable yes/no capability)." },
             { id: "c2", label: "Explicit scope: IN-SCOPE, OUT-OF-SCOPE, and ≥ 2 edge cases." },
@@ -1339,6 +1362,10 @@ gate:
             { id: "c5", label: "Secondary unknowns remain isolated in frozen zones (non-critical).", isFrozen: true }
           ],
           states: {
+            pending: {
+              cls: "", pill: "pill-blue", badge: "Simulation",
+              verdict: "Pending assessment", desc: "Check the requirements you have met to see an estimate.", kv: ""
+            },
             denied: {
               cls: "gate-denied",
               badge: "Blocked",
@@ -1390,10 +1417,11 @@ gate:
         },
         example: {
           title: "Real 1-page example (fictional)",
-          sub: "Acme Clinic — Appointment Reminder Assistant (100% fictional data, ~515 words, passes both validate_mvc.py and KDD validate_okf.py).",
+          sub: "Acme Clinic — Appointment Reminder Assistant (100% fictional data, 515 words in the full Markdown).",
           tabReadable: "Plain view",
           tabMarkdown: "Markdown OKF / YAML",
           copyBtn: "Copy Markdown",
+          copyFailed: "Copy failed. Copy the selected text manually.",
           copiedBtn: "Copied ✓",
           readableHtml: `
             <span class="pill pill-amber">CONDITIONALLY_APPROVED · 515 words</span>
@@ -1427,43 +1455,54 @@ gate:
 
 # MVC · Acme Clinic Appointment Reminder Assistant (v1)
 
-> **Hard Frame (≤ 1 page / ≤ 800 words).** Baseline figures live in annex (\`OKF §4\`).
+> **Hard Frame (≤ 1 page / ≤ 800 words).** Baseline figures and vendor notes live in the linked annex (\`OKF §4\`). Fictional example with zero real customer data.
 
 ## 0. Validated Decisions
-- \`[2026-12-18 · Clinic Operations Director]\` 24-hour-ahead reminders only.
-- \`[2026-12-19 · Clinic Operations Director]\` Email ships first; WhatsApp waits for template approval.
-- \`[2026-12-20 · Clinic Operations Director]\` SMS excluded due to per-message cost.
+
+- \`[2026-12-18 · Clinic Operations Director]\` v1 automates **24-hour-ahead reminders** only (no same-day or post-visit messaging).
+- \`[2026-12-19 · Clinic Operations Director]\` **Email ships first**; WhatsApp activates only after template approval.
+- \`[2026-12-20 · Clinic Operations Director]\` SMS is excluded from v1 due to per-message carrier cost.
 
 ## 1. Objective (Outcome)
-- **Current state:** No-show rate 18.4%; reception calls ~60% manually.
-- **Desired state:** 100% of opted-in patients receive an automated 24 h reminder.
-- **Criterion (\`quant\`):** Reduce no-show rate from 18.4% to ≤ 12.0% within 8 weeks.
+
+- **Current state:** No-show rate is **18.4%**; receptionists manually call only 60% of patients the day before.
+- **Desired state:** 100% of opted-in patients receive an automated reminder 24 h before their visit with a one-tap confirm/cancel action.
+- **Criterion (\`quant\`):** Reduce no-show rate from **18.4% to ≤ 12.0%** within **8 weeks** after full rollout.
 
 ## 2. Scope
-- **IN-SCOPE:** Read-only EHR feed; email (and WhatsApp post-approval); one-tap confirm/cancel; daily unconfirmed summary.
-- **OUT-OF-SCOPE:** SMS; AI chat/triage; automated rescheduling; billing; intake forms; portal redesign.
+
+- **IN-SCOPE:** Read-only sync from the EHR appointment feed; automated reminder sent 24 h prior via **email** (and **WhatsApp** once approved); one-tap confirm/cancel link updating appointment status; daily receptionist summary of unconfirmed visits.
+- **OUT-OF-SCOPE:** SMS delivery; two-way AI chat or medical triage; automated rescheduling/slot picking; billing or payment collection; intake form collection; patient portal redesign.
 - **Edge cases resolved:**
-  - Bookings under 24 h receive no automated reminder.
-  - Same-day multi-visit bookings send one consolidated message.
-  - Opted-out patients stay manual-call only.
-- **Depth:** \`Production\` (single clinic, ~420 visits/week).
+  - Appointments booked less than 24 h in advance receive **no** automated reminder (receptionist confirms during intake).
+  - Multi-visit bookings on the same day trigger **one** consolidated reminder listing all times, not separate messages.
+  - Patients without opt-in consent remain manual-call only.
+- **Depth:** \`Production\` (single clinic location, ~420 visits/week).
 
 ## 3. Constraints & Frozen Zones
-- **Hard Constraints:** No diagnosis or notes in message text; honor opt-out in < 60 s; existing EHR API only.
+
+- **Hard Constraints:** Never include diagnosis, procedure names, or sensitive medical notes in reminder text (clinic name, date, time, and doctor surname only). Honor patient opt-out within 60 seconds. Use the clinic's existing EHR API — no replacement or direct database access.
+- **Dependencies:** Existing EHR read-only feed and confirmation webhook, email provider (SMTP/API), WhatsApp Business account approval.
+- **Assumptions:** Intake captures valid email/phone and explicit reminder consent for opted-in patients.
 - **Frozen zones (\`TO_CONFIRM\`):**
-  - \`whatsapp-template-approval\`: Do not enable WhatsApp until Meta approves.
-  - \`ehr-webhook-retry\`: Do not implement auto-retries until vendor confirms.
+  - \`whatsapp-template-approval\` (\`TO_CONFIRM\`): Final WhatsApp Business template wording and Meta approval status → **Forbidden to enable WhatsApp sends in production until approved.**
+  - \`ehr-webhook-retry\` (\`TO_CONFIRM\`): Vendor retry/idempotency contract on HTTP 429/5xx → **Forbidden to implement automatic webhook retries beyond a manual receptionist alert until vendor confirms.**
 
 ## 4. Proof of Done
-- **Positive:** 24 h visit sends 1 email with no diagnosis fields; Confirm updates EHR.
-- **Negative:** 6 h or opted-out visit sends 0 messages. WhatsApp remains disabled.
+
+- **Positive scenario:** A test opted-in appointment scheduled 24 h ahead triggers exactly one consolidated email reminder containing only clinic, date, time, and doctor surname; clicking **Confirm** updates the EHR status and excludes the visit from the unconfirmed summary.
+- **Negative / boundary check:** Appointments booked 6 h ahead or belonging to opted-out patients send **zero** messages. Reminder payload rejects any field containing diagnosis or notes. WhatsApp send path stays disabled while \`whatsapp-template-approval\` is frozen.
 
 ## 5. Evidence Annexes
+
+- **OKF nodes (\`knowledge/\`):** None yet.
 - **External evidence:** [Clinic audit notes (fictional)](../docs/evidence/clinic_audit_notes.md).
 
 ## 6. Gatekeeper Verdict
+
 - **Status:** \`CONDITIONALLY_APPROVED\`
-- **Next step enabled:** \`egm-draft\` / \`specs/\` for the email flow.`
+- **Next step enabled:** Proceed to \`egm-draft\` / \`specs/\` for the email reminder flow and daily unconfirmed summary, keeping \`whatsapp-template-approval\` and \`ehr-webhook-retry\` frozen.
+`
         },
         eco: {
           title: "Where MVC fits in the 4-layer stack",
@@ -1538,7 +1577,9 @@ gate:
         checked[c.id] = el ? el.checked : false;
       });
       const coreReady = checked.c1 && checked.c2 && checked.c3 && checked.c4;
-      const s = !coreReady ? t.states.denied : (checked.c5 ? t.states.cond : t.states.ok);
+      const s = !Object.values(checked).some(Boolean) ? t.states.pending
+        : !coreReady ? t.states.denied
+        : checked.c5 ? t.states.cond : t.states.ok;
       const box = document.getElementById("sim-result");
       box.className = "sim-result " + s.cls;
       const badge = document.getElementById("sim-badge");
@@ -1546,10 +1587,22 @@ gate:
       badge.textContent = s.badge;
       document.getElementById("sim-verdict").textContent = s.verdict;
       document.getElementById("sim-desc").textContent = s.desc;
+      document.getElementById("sim-kv").hidden = !s.kv;
       document.getElementById("sim-kv").textContent = s.kv;
     }
 
+    function setPressed(id, pressed) {
+      const button = document.getElementById(id);
+      button.classList.toggle("active", pressed);
+      button.setAttribute("aria-pressed", String(pressed));
+    }
+
     function render() {
+      const es = state.lang === "es";
+      document.getElementById("aud-group").setAttribute("aria-label", es ? "Público" : "Audience");
+      document.getElementById("lang-group").setAttribute("aria-label", es ? "Idioma" : "Language");
+      document.getElementById("view-group").setAttribute("aria-label", es ? "Vista del ejemplo" : "Example view");
+      document.getElementById("copy-status").textContent = "";
       const c = CONTENT[state.lang];
       document.documentElement.lang = state.lang;
       document.title = state.lang === "es"
@@ -1559,10 +1612,10 @@ gate:
       document.getElementById("brand-text").textContent = c.brand;
       document.getElementById("btn-aud-nontech").textContent = c.audLabels.nontech;
       document.getElementById("btn-aud-tech").textContent = c.audLabels.tech;
-      document.getElementById("btn-aud-nontech").classList.toggle("active", state.aud === "nontech");
-      document.getElementById("btn-aud-tech").classList.toggle("active", state.aud === "tech");
-      document.getElementById("btn-lang-es").classList.toggle("active", state.lang === "es");
-      document.getElementById("btn-lang-en").classList.toggle("active", state.lang === "en");
+      setPressed("btn-aud-nontech", state.aud === "nontech");
+      setPressed("btn-aud-tech", state.aud === "tech");
+      setPressed("btn-lang-es", state.lang === "es");
+      setPressed("btn-lang-en", state.lang === "en");
 
       document.getElementById("nav-links").innerHTML = c.nav
         .map(([href, label]) => `<a href="${href}">${escapeHtml(label)}</a>`)
@@ -1632,7 +1685,7 @@ gate:
       document.getElementById("sim-sub").textContent = c.gate.simSub;
       document.getElementById("sim-checks").innerHTML = c.gate.checks
         .map((chk) => {
-          const isChecked = chk.id in prevChecks ? prevChecks[chk.id] : (chk.id !== "c5");
+          const isChecked = prevChecks[chk.id] ?? false;
           return `<label class="sim-item"><input type="checkbox" id="sim-${chk.id}" ${isChecked ? "checked" : ""}><span>${escapeHtml(chk.label)}</span></label>`;
         })
         .join("");
@@ -1662,8 +1715,8 @@ gate:
       document.getElementById("btn-copy").textContent = c.example.copyBtn;
       document.getElementById("ex-readable").innerHTML = c.example.readableHtml;
       document.getElementById("ex-markdown").textContent = c.example.markdown;
-      document.getElementById("tab-readable").classList.toggle("active", state.tab === "readable");
-      document.getElementById("tab-markdown").classList.toggle("active", state.tab === "markdown");
+      setPressed("tab-readable", state.tab === "readable");
+      setPressed("tab-markdown", state.tab === "markdown");
       document.getElementById("ex-readable").classList.toggle("hidden", state.tab !== "readable");
       document.getElementById("ex-markdown").classList.toggle("hidden", state.tab !== "markdown");
 
@@ -1731,27 +1784,49 @@ gate:
     document.getElementById("tab-markdown").addEventListener("click", () => {
       state.tab = "markdown"; render();
     });
-    document.getElementById("btn-copy").addEventListener("click", async () => {
-      const btn = document.getElementById("btn-copy");
-      const text = CONTENT[state.lang].example.markdown;
+    async function copyMarkdown(text) {
       try {
         await navigator.clipboard.writeText(text);
-        btn.textContent = CONTENT[state.lang].example.copiedBtn;
-        setTimeout(() => { btn.textContent = CONTENT[state.lang].example.copyBtn; }, 1600);
-      } catch (_) {
+        return true;
+      } catch {
         const ta = document.createElement("textarea");
         ta.value = text;
+        ta.style.position = "fixed";
         document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        btn.textContent = CONTENT[state.lang].example.copiedBtn;
-        setTimeout(() => { btn.textContent = CONTENT[state.lang].example.copyBtn; }, 1600);
+        try {
+          ta.select();
+          return document.execCommand("copy");
+        } catch {
+          return false;
+        } finally {
+          ta.remove();
+          document.getElementById("btn-copy").focus({ preventScroll: true });
+        }
       }
+    }
+
+    document.getElementById("btn-copy").addEventListener("click", async () => {
+      const example = CONTENT[state.lang].example;
+      const copied = await copyMarkdown(example.markdown);
+      if (example !== CONTENT[state.lang].example) return;
+      if (!copied) {
+        state.tab = "markdown";
+        render();
+        const code = document.getElementById("ex-markdown");
+        window.getSelection().selectAllChildren(code);
+        code.scrollIntoView({ block: "nearest" });
+      }
+      document.getElementById("copy-status").textContent = copied ? example.copiedBtn : example.copyFailed;
     });
 
+    const header = document.querySelector(".topbar");
+    function measureHeader() {
+      document.documentElement.style.setProperty("--header-height", header.offsetHeight + "px");
+    }
+    new ResizeObserver(measureHeader).observe(header);
     initState();
     render();
+    measureHeader();
   </script>
 </body>
 </html>
