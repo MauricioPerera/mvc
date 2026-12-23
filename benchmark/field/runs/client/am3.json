@@ -1,0 +1,38 @@
+{
+  "a": [
+    "¿Qué dotación de agua tiene disponible la finca para repartir entre los sectores y durante qué periodo rige?",
+    "¿Qué debe hacer el encargado con el turno si detecta una fuga durante el riego?",
+    "¿Qué indicador permitirá comprobar que no aumentaron las pérdidas por estrés hídrico?",
+    "¿Quién puede autorizar cambios en la pauta de riego?",
+    "¿Quién fija la cantidad de agua que debe recibir cada sector?",
+    "¿Qué condición obliga a suspender un riego programado?",
+    "¿Qué debe hacerse cuando el agua disponible no alcanza para completar el riego de los sectores prioritarios?",
+    "¿Qué condición obliga a suspender un riego programado?",
+    "¿Qué dato debe determinar la cantidad de agua que recibe cada sector?",
+    "¿Qué cantidad de lluvia obliga a cambiar un turno programado?",
+    "¿Qué cantidad de lluvia obliga a aplazar un turno previsto?",
+    "¿Qué registro de consumo usaréis para comparar los litros por kilogramo con el periodo anterior?",
+    "¿Qué registro de consumo se acepta para comparar los litros por kilogramo de un cultivo entre campañas?",
+    "¿Qué cargo puede autorizar cambios en una pauta de riego ya indicada?",
+    "¿Cómo comprobaréis si aumentaron las pérdidas por estrés hídrico en el cultivo comparado?",
+    "¿Qué dotación máxima de agua debe respetarse al repartir turnos entre sectores?"
+  ],
+  "m": [
+    "¿Qué debe ocurrir con el expediente si un vecino comunica que el desperfecto persiste después del cierre?",
+    "¿Qué criterio determina qué aviso válido se atiende primero?",
+    "¿Desde qué momento se cuenta el día laborable para asignar responsable a un aviso?",
+    "Si se cumple el día laborable sin asignar responsable, ¿quién debe hacerse cargo del aviso?",
+    "¿Qué condición convierte un aviso recibido en válido para medir el plazo de asignación?",
+    "¿Qué criterio debe decidir qué aviso se atiende primero?",
+    "¿Los avisos vinculados al mismo desperfecto cuentan individualmente o como un único expediente para medir la asignación?",
+    "¿Qué requisitos debe cumplir un aviso para contarlo como válido en la meta del noventa por ciento?",
+    "¿Qué comprobación permite dar por resuelto un desperfecto y cerrar su expediente?",
+    "Si un vecino prefiere no identificarse, ¿en qué condiciones se admite su aviso como válido?",
+    "¿Quién puede consultar los datos de contacto del vecino que comunicó el desperfecto?",
+    "¿Qué debe ocurrir con un aviso que sigue sin responsable al vencer el día laborable?",
+    "¿Qué debe ocurrir si un aviso sigue sin responsable al vencer el día laborable?",
+    "¿Qué datos personales del vecino puede ver la contrata que recibe el aviso?",
+    "¿Qué debe hacer el operador cuando faltan datos para localizar el desperfecto?",
+    "¿Qué información sobre la ubicación del desperfecto basta para considerar válido un aviso?"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "t": [
+    "¿En qué condiciones puede embarcar un menor que se presenta sin un adulto?",
+    "¿Qué debe ocurrir si se confirma un pago después de vencer la retención de ocho minutos?",
+    "¿Qué actuación del personal hace que una reserva deje de contar como autónoma?",
+    "¿Qué hecho permite añadir al grupo al manifiesto como reserva confirmada?",
+    "¿Qué datos personales del manifiesto necesita ver el personal del muelle para cada pasajero?",
+    "¿Qué tipos de excursión quedan excluidos del piloto?",
+    "¿Qué debe ocurrir si se recibe un pago después de liberar las plazas por vencer los ocho minutos?",
+    "¿Qué ayuda del personal hace que una reserva deje de contar como autónoma en la medición del primer mes?",
+    "¿Qué recibe el grupo si el cobro llega después de los ocho minutos y sus plazas ya se han vendido?",
+    "¿Qué hecho convierte una solicitud en una reserva confirmada?",
+    "¿Qué devolución corresponde cuando el visitante cancela una reserva confirmada?",
+    "¿Qué hecho confirma una reserva después de iniciar el pago?",
+    "¿Qué debe ocurrir con una retención todavía activa al cerrar las ventas treinta minutos antes de la salida?",
+    "¿Qué debe ocurrir con una retención de plazas todavía activa cuando cierran las ventas?",
+    "¿Qué información de cada pasajero necesita el patrón en el manifiesto definitivo?",
+    "Si el cobro se confirma después de ocho minutos y ya se vendieron las plazas, ¿qué recibe el grupo que pagó?"
+  ],
+  "r": [
+    "¿Qué acreditación debe exigirse a quien recoge un portátil reparado?",
+    "¿Qué fases debe recorrer un portátil desde su recepción hasta su entrega?",
+    "¿Qué debe ver el cliente cuando todavía no existe una fecha estimada de entrega?",
+    "¿Qué ocurre con el portátil si el cliente deja vencer el presupuesto sin responder?",
+    "¿Qué autorización necesita el taller para acceder a los archivos personales del portátil durante la reparación?",
+    "¿Qué fases debe recorrer un equipo desde su recepción hasta su devolución?",
+    "¿Qué cambios en el trabajo sobre el portátil deben aparecer como una nueva fase para el cliente?",
+    "¿Qué condición permite pasar de una fase de reparación a la siguiente?",
+    "¿Qué comprobación debe hacer el taller antes de entregar el portátil a quien viene a recogerlo?",
+    "¿Qué tipos de reparación quedan excluidos del piloto?",
+    "Si otra persona viene a retirar el portátil, ¿qué debe acreditar para que el taller se lo entregue?",
+    "¿Qué estados de la orden debe distinguir el cliente durante el seguimiento?",
+    "¿Qué ocurre con la orden si el cliente rechaza el presupuesto?",
+    "¿Qué llamadas contará el taller como consultas de seguimiento para la comparación mensual?",
+    "¿Qué debe ocurrir con el equipo cuando el cliente rechaza el presupuesto?",
+    "¿Qué autorización necesita el técnico para acceder a archivos personales durante el diagnóstico?"
+  ]
+}

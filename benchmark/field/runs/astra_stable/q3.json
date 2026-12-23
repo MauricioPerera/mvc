@@ -1,0 +1,38 @@
+{
+  "i": [
+    "¿Qué tipos de envases retornables admite el piloto de lavado?",
+    "¿Qué evidencia permite dar por validada la purga de una cabina?",
+    "¿Cómo se identifica cada contenedor para seguirlo desde la recepción hasta la liberación?",
+    "¿Qué órdenes se incluyen al calcular la mediana semanal si un contenedor necesita varias pasadas?"
+  ],
+  "c": [
+    "¿Qué modalidad de visita queda excluida de la agenda del piloto?",
+    "¿Qué puede ofrecer recepción a un grupo que llega hoy sin una visita confirmada?",
+    "¿Qué ocurre con la confirmación del grupo si su guía deja de estar disponible?",
+    "¿Qué registro de llegadas debe contrastarse con la agenda para comprobar la meta mensual?"
+  ],
+  "a": [
+    "¿Qué dotación máxima de agua debe respetarse al repartir turnos entre sectores?",
+    "¿Qué cantidad de lluvia obliga a aplazar un turno previsto?",
+    "¿Qué registro de consumo usaréis para comparar los litros por kilogramo con el periodo anterior?",
+    "¿Cómo comprobaréis si aumentaron las pérdidas por estrés hídrico en el cultivo comparado?"
+  ],
+  "m": [
+    "¿Qué información sobre la ubicación del desperfecto basta para considerar válido un aviso?",
+    "¿Qué debe hacer el operador cuando faltan datos para localizar el desperfecto?",
+    "¿Desde qué momento se cuenta el día laborable para asignar responsable a un aviso?",
+    "¿Qué datos personales del vecino puede ver la contrata que recibe el aviso?"
+  ],
+  "t": [
+    "¿Qué recibe el grupo si el cobro llega después de los ocho minutos y sus plazas ya se han vendido?",
+    "¿Qué actuación del personal hace que una reserva deje de contar como autónoma?",
+    "¿Qué hecho permite añadir al grupo al manifiesto como reserva confirmada?",
+    "¿Qué información de cada pasajero necesita el patrón en el manifiesto definitivo?"
+  ],
+  "r": [
+    "¿Qué estados de la orden debe distinguir el cliente durante el seguimiento?",
+    "¿Qué comprobación debe hacer el taller antes de entregar el portátil a quien viene a recogerlo?",
+    "¿Qué ocurre con la orden si el cliente rechaza el presupuesto?",
+    "¿Qué llamadas contará el taller como consultas de seguimiento para la comparación mensual?"
+  ]
+}

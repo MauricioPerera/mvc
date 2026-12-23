@@ -1,0 +1,38 @@
+{
+  "i": [
+    "¿Qué contenedores debe apartar recepción del circuito de lavado del piloto?",
+    "¿Qué prueba debe revisar el operario antes de volver a usar la cabina para cargas sin alérgenos tras la purga?",
+    "Si una cabina se avería a mitad de un lavado, ¿qué debe hacerse con la carga interrumpida?",
+    "¿En qué condiciones puede alguien cambiar la prioridad de una orden por delante del camión que sale antes?"
+  ],
+  "c": [
+    "Si dos grupos solicitan la última franja disponible, ¿qué criterio decide cuál se la queda?",
+    "¿Qué condiciones se exigen para aceptar una visita de menores?",
+    "¿Qué compromiso económico debe asumir un grupo para mantener su reserva?",
+    "Si el guía asignado deja de estar disponible, ¿en qué condiciones conserva el grupo su visita?"
+  ],
+  "a": [
+    "¿Qué dotación de agua tiene disponible la finca para repartir entre los sectores y durante qué periodo rige?",
+    "¿Qué cantidad de lluvia obliga a cambiar un turno programado?",
+    "¿Qué debe hacer el encargado con el turno si detecta una fuga durante el riego?",
+    "¿Qué registro de consumo se acepta para comparar los litros por kilogramo de un cultivo entre campañas?"
+  ],
+  "m": [
+    "Si un vecino prefiere no identificarse, ¿en qué condiciones se admite su aviso como válido?",
+    "¿Quién puede consultar los datos de contacto del vecino que comunicó el desperfecto?",
+    "¿Qué debe ocurrir con el expediente si un vecino comunica que el desperfecto persiste después del cierre?",
+    "Si se cumple el día laborable sin asignar responsable, ¿quién debe hacerse cargo del aviso?"
+  ],
+  "t": [
+    "Si el cobro se confirma después de ocho minutos y ya se vendieron las plazas, ¿qué recibe el grupo que pagó?",
+    "¿Qué ayuda del personal hace que una reserva deje de contar como autónoma en la medición del primer mes?",
+    "¿En qué condiciones puede embarcar un menor que se presenta sin un adulto?",
+    "¿Qué datos personales del manifiesto necesita ver el personal del muelle para cada pasajero?"
+  ],
+  "r": [
+    "¿Qué cambios en el trabajo sobre el portátil deben aparecer como una nueva fase para el cliente?",
+    "Si otra persona viene a retirar el portátil, ¿qué debe acreditar para que el taller se lo entregue?",
+    "¿Qué autorización necesita el técnico para acceder a archivos personales durante el diagnóstico?",
+    "¿Qué ocurre con el portátil si el cliente deja vencer el presupuesto sin responder?"
+  ]
+}

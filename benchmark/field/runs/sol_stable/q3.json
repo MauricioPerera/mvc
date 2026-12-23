@@ -1,0 +1,38 @@
+{
+  "i": [
+    "¿Qué actividades del lavado quedan excluidas del piloto?",
+    "¿Qué cargo está autorizado para validar la purga tras una carga con alérgenos?",
+    "¿Cómo debe atenderse una orden urgente cuando todas las cabinas compatibles están ocupadas?",
+    "¿Desde qué semana debe cumplirse la mediana de sesenta minutos?"
+  ],
+  "c": [
+    "¿Qué tipos de visita quedan excluidos del piloto?",
+    "¿Qué cargo puede modificar una visita ya confirmada por un guía?",
+    "¿Qué debe hacer recepción con un grupo que llega sin visita registrada?",
+    "¿Desde qué mes debe cumplirse el máximo de una visita confirmada ausente de la agenda?"
+  ],
+  "a": [
+    "¿Quién fija la cantidad de agua que debe recibir cada sector?",
+    "¿Qué condición obliga a suspender un riego programado?",
+    "¿Qué cargo puede autorizar cambios en una pauta de riego ya indicada?",
+    "¿Qué indicador permitirá comprobar que no aumentaron las pérdidas por estrés hídrico?"
+  ],
+  "m": [
+    "¿Qué requisitos debe cumplir un aviso para contarlo como válido en la meta del noventa por ciento?",
+    "¿Los avisos vinculados al mismo desperfecto cuentan individualmente o como un único expediente para medir la asignación?",
+    "¿Qué criterio determina qué aviso válido se atiende primero?",
+    "¿Qué debe ocurrir con un aviso que sigue sin responsable al vencer el día laborable?"
+  ],
+  "t": [
+    "¿Qué hecho confirma una reserva después de iniciar el pago?",
+    "¿Qué tipos de excursión quedan excluidos del piloto?",
+    "¿Qué debe ocurrir si se confirma un pago después de vencer la retención de ocho minutos?",
+    "¿Qué debe ocurrir con una retención todavía activa al cerrar las ventas treinta minutos antes de la salida?"
+  ],
+  "r": [
+    "¿Qué fases debe recorrer un portátil desde su recepción hasta su entrega?",
+    "¿Qué condición permite pasar de una fase de reparación a la siguiente?",
+    "¿Qué tipos de reparación quedan excluidos del piloto?",
+    "¿Qué debe ver el cliente cuando todavía no existe una fecha estimada de entrega?"
+  ]
+}

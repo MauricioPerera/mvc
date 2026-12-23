@@ -1,0 +1,38 @@
+{
+  "i": [
+    "¿Qué prueba debe revisar el operario antes de volver a usar la cabina para cargas sin alérgenos tras la purga?",
+    "¿Qué debe ocurrir con un lavado interrumpido antes de completarse?",
+    "¿Qué debe ocurrir con un contenedor cuya inspección visual rechaza Calidad?",
+    "¿En qué condiciones puede alguien cambiar la prioridad de una orden por delante del camión que sale antes?",
+    "¿Cómo se identifica cada contenedor para seguirlo desde la recepción hasta la liberación?",
+    "¿Qué órdenes se incluyen al calcular la mediana semanal si un contenedor necesita varias pasadas?",
+    "¿Quién puede validar la purga que permite volver a lavar cargas sin alérgenos?",
+    "¿Desde qué semana debe cumplirse la mediana de sesenta minutos?",
+    "¿Qué contenedores debe apartar recepción del circuito de lavado del piloto?",
+    "¿Qué tipos de envases retornables admite el piloto de lavado?",
+    "¿Qué evidencia permite dar por validada la purga de una cabina?",
+    "Si una cabina se avería a mitad de un lavado, ¿qué debe hacerse con la carga interrumpida?",
+    "¿Qué actividades del lavado quedan excluidas del piloto?",
+    "¿Cómo debe atenderse una orden urgente cuando todas las cabinas compatibles están ocupadas?",
+    "¿Qué debe hacerse con una orden urgente cuando todas las cabinas compatibles están ocupadas?",
+    "¿Qué cargo está autorizado para validar la purga tras una carga con alérgenos?"
+  ],
+  "c": [
+    "¿Qué modalidad de visita queda excluida de la agenda del piloto?",
+    "¿Qué registro de llegadas debe contrastarse con la agenda para comprobar la meta mensual?",
+    "¿Qué ocurre con la confirmación del grupo si su guía deja de estar disponible?",
+    "¿Qué debe ocurrir con una visita confirmada si su guía deja de estar disponible?",
+    "¿Qué tipos de visita quedan excluidos del piloto?",
+    "¿Qué debe hacer recepción cuando llega un grupo sin visita registrada?",
+    "¿Desde qué mes debe cumplirse el máximo de una visita confirmada ausente de la agenda?",
+    "¿Quién puede modificar una visita ya confirmada?",
+    "¿Qué debe hacer recepción con un grupo que llega sin visita registrada?",
+    "¿Qué cargo puede modificar una visita ya confirmada por un guía?",
+    "¿Qué debe ocurrir si un grupo llega tarde y su entrada haría superar el aforo de una sala?",
+    "Si el guía asignado deja de estar disponible, ¿en qué condiciones conserva el grupo su visita?",
+    "¿Qué compromiso económico debe asumir un grupo para mantener su reserva?",
+    "Si dos grupos solicitan la última franja disponible, ¿qué criterio decide cuál se la queda?",
+    "¿Qué puede ofrecer recepción a un grupo que llega hoy sin una visita confirmada?",
+    "¿Qué condiciones se exigen para aceptar una visita de menores?"
+  ]
+}

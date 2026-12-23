@@ -1,0 +1,38 @@
+{
+  "i": [
+    "¿Quién puede validar la purga que permite volver a lavar cargas sin alérgenos?",
+    "¿Qué debe hacerse con una orden urgente cuando todas las cabinas compatibles están ocupadas?",
+    "¿Qué debe ocurrir con un contenedor cuya inspección visual rechaza Calidad?",
+    "¿Qué debe ocurrir con un lavado interrumpido antes de completarse?"
+  ],
+  "c": [
+    "¿Quién puede modificar una visita ya confirmada?",
+    "¿Qué debe hacer recepción cuando llega un grupo sin visita registrada?",
+    "¿Qué debe ocurrir con una visita confirmada si su guía deja de estar disponible?",
+    "¿Qué debe ocurrir si un grupo llega tarde y su entrada haría superar el aforo de una sala?"
+  ],
+  "a": [
+    "¿Qué dato debe determinar la cantidad de agua que recibe cada sector?",
+    "¿Qué condición obliga a suspender un riego programado?",
+    "¿Quién puede autorizar cambios en la pauta de riego?",
+    "¿Qué debe hacerse cuando el agua disponible no alcanza para completar el riego de los sectores prioritarios?"
+  ],
+  "m": [
+    "¿Qué condición convierte un aviso recibido en válido para medir el plazo de asignación?",
+    "¿Qué criterio debe decidir qué aviso se atiende primero?",
+    "¿Qué debe ocurrir si un aviso sigue sin responsable al vencer el día laborable?",
+    "¿Qué comprobación permite dar por resuelto un desperfecto y cerrar su expediente?"
+  ],
+  "t": [
+    "¿Qué hecho convierte una solicitud en una reserva confirmada?",
+    "¿Qué debe ocurrir si se recibe un pago después de liberar las plazas por vencer los ocho minutos?",
+    "¿Qué debe ocurrir con una retención de plazas todavía activa cuando cierran las ventas?",
+    "¿Qué devolución corresponde cuando el visitante cancela una reserva confirmada?"
+  ],
+  "r": [
+    "¿Qué fases debe recorrer un equipo desde su recepción hasta su devolución?",
+    "¿Qué debe ocurrir con el equipo cuando el cliente rechaza el presupuesto?",
+    "¿Qué autorización necesita el taller para acceder a los archivos personales del portátil durante la reparación?",
+    "¿Qué acreditación debe exigirse a quien recoge un portátil reparado?"
+  ]
+}
